@@ -102,8 +102,11 @@ class OptionsClass {
 		unsigned NoRepairAnnounce:1;	// Don't announce whenever a player starts repairing something?
 		unsigned NoSmartAirstrikes:1;	// Don't use smarter airstrike logic.
 		unsigned NoRangeIndicator:1;	// Don't indicate when targets are in or out of range.
+#ifdef MOUSE_PANNING
 		unsigned ShowPanScrollLine:1;	// Show a green line from the clicked origin when middle mouse click scrolling?
 		unsigned int PanScrollRate;	// Multiplier for middle mouse click scrolling.
+		unsigned PanScrollMiddle:1;	// Pan scroll with the middle mouse button instead of the right mouse button?
+#endif
 		unsigned NoLastBuiltIndicator:1; // Don't draw an indicator frame on the build cameo of the current default construction option.
 		unsigned NoServiceDoneVoice:1; // Don't play a signal when a helicopter finished reloading.
 		unsigned NoServiceDoneBeep:1; // Don't play a signal when a helicopter finished reloading.

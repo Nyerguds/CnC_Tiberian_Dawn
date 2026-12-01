@@ -250,7 +250,7 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Fixed the game not being able to parse the last line of an ini file if it doesn't end on a line break.
 * Fixed small misalignment on the click position of the Deploy cursor.
 * Fixed scrolling logic being tied to the game's frame rate. It is now capped at 60fps, making it consistent on any machine.
-* Added middle mouse button scrolling.
+* Added right / middle mouse button pan scrolling.
 * Fixed Scatter logic not working for units docked to a repair bay.
 * Fixed Scatter logic giving multiple move orders because it doesn't stop looking for locations after finding a valid spot to scatter to.
 * Fixed Scatter logic for vehicles always simply making them drive forward in the direction they're already facing.
@@ -351,3 +351,5 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Fixed the audio fade volume for sound effects that happen outside of the viewport; it was calculated as distance from the top left corner, making sounds that happen on the east or south side of the viewport much too faint.
 * Fixed the sidebar freezing forever when internal object limits are reached. It now greys out and gives an "Unable to build more" EVA voice, and any time an object of the affected type is removed from the game, the sidebar will refresh to show that it unlocked again.
 * When theater-specific graphics for overlay, structure or terrain types are not found, the game now tries to load theater-neutral fallback graphics.
+* Fixed radar activation and deactivation animations going too fast. They now go at a rate determined by the game speed.
+* Fixed the lack of radar shutdown animation when the player loses their Communications Center.

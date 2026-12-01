@@ -622,8 +622,11 @@ void OptionsClass::Load_Settings (void)
 	NoRepairAnnounce = WWGetPrivateProfileBool("Patch", "NoRepairAnnounce", false, buffer);
 	NoSmartAirstrikes = WWGetPrivateProfileBool("Patch", "NoSmartAirstrikes", false, buffer);
 	NoRangeIndicator = WWGetPrivateProfileBool("Patch", "NoRangeIndicator", false, buffer);
+#ifdef MOUSE_PANNING
 	PanScrollRate = MIN(64, MAX(0, WWGetPrivateProfileInt("Patch", "PanScrollRate", 4, buffer)));
+	PanScrollMiddle = WWGetPrivateProfileBool("Patch", "PanScrollMiddle", false, buffer);
 	ShowPanScrollLine = WWGetPrivateProfileBool("Patch", "ShowPanScrollLine", false, buffer);
+#endif
 	NoLastBuiltIndicator = WWGetPrivateProfileBool("Patch", "NoLastBuiltIndicator", false, buffer);
 	NoServiceDoneVoice = WWGetPrivateProfileBool("Patch", "NoServiceDoneVoice", false, buffer);
 	NoServiceDoneBeep = WWGetPrivateProfileBool("Patch", "NoServiceDoneBeep", false, buffer);

@@ -179,7 +179,7 @@ class DisplayClass: public MapClass
 		*/
 		virtual void Set_Tactical_Position(COORDINATE coord);
 		void  Refresh_Band(void);
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		void  Refresh_Pan(bool force);
 #endif
 		bool  Select_These(COORDINATE coord1, COORDINATE coord2, bool allowVoice = true, bool additive = false, RTTIType rttifilter = RTTI_NONE, int typefilter = -1);
@@ -226,10 +226,13 @@ class DisplayClass: public MapClass
 		virtual void Mouse_Left_Up(bool shadow, ObjectClass * object, ActionType action, bool held, bool wwsmall = false);
 		virtual void Mouse_Left_Held(int x, int y);
 		virtual void Mouse_Left_Release(CELL cell, int x, int y, ObjectClass * object, ActionType action, bool wwsmall = false);
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		virtual void Mouse_Middle_Press(int x, int y);
 		virtual void Mouse_Middle_Held(int x, int y);
 		virtual void Mouse_Middle_Release();
+		virtual void Mouse_Right_Press(int x, int y);
+		virtual void Mouse_Right_Held(int x, int y);
+		virtual void Mouse_Right_Release(void);
 #endif
 
 	public:
@@ -295,14 +298,13 @@ class DisplayClass: public MapClass
 		*/
 		unsigned IsTentative:1;
 
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		/*
 		**	The moment the right mouse button is held down, this flag gets set. If the
 		**	mouse is dragged a sufficient distance while held down, then true panning mode
-		**	can begin. Using a minimum distance prevents accidental panning
-		**	mode from being initiated when a deselect was intended.
+		**	can begin. Using a minimum distance prevents accidental panning mode from being
+		**	initiated when a deselect was intended.
 		*/
-		// TODO: implement this, so pan scroll can work on right mouse button.
 		unsigned IsTentativePan:1;
 
 		/*
@@ -325,7 +327,7 @@ class DisplayClass: public MapClass
 		*/
 		class TacticalClass : public GadgetClass {
 			public:
-				TacticalClass(void) : GadgetClass(0,0,0,0,LEFTPRESS|LEFTRELEASE|LEFTHELD|LEFTUP|RIGHTPRESS|MIDDLEPRESS|MIDDLERELEASE|MIDDLEHELD|MIDDLEUP,true) {};
+				TacticalClass(void) : GadgetClass(0,0,0,0,LEFTPRESS|LEFTRELEASE|LEFTHELD|LEFTUP|RIGHTPRESS|RIGHTRELEASE|RIGHTHELD|RIGHTUP|MIDDLEPRESS|MIDDLERELEASE|MIDDLEHELD|MIDDLEUP,true) {};
 
 			protected:
 				virtual int Action(unsigned flags, KeyNumType & key);

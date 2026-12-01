@@ -81,6 +81,8 @@ static bool FullRedraw = false;
 
 static GraphicBufferClass _IconStage(3,3);
 static GraphicBufferClass _TileStage(24,24);
+// Nyerguds's C&C Patch Project v1.04: Fix radar animation speed.
+static CountDownTimerClass RadarAnimTimer;
 
 /***********************************************************************************************
  * RadarClass::RadarClass -- Default constructor for RadarClass object.                        *
@@ -292,6 +294,8 @@ bool RadarClass::Radar_Activate(int control)
 				if (IsRadarActive && !IsRadarDeactivating) {
 					Sound_Effect(VOC_RADAR_OFF);
 					IsRadarDeactivating = true;
+					// Nyerguds's C&C Patch Project v1.04: Fix radar animation speed.
+					RadarAnimTimer.Set(Options.GameSpeed, true);
 					IsRadarActive = false;
 					if (IsRadarActivating == true) {
 						IsRadarActivating = false;
@@ -309,6 +313,8 @@ bool RadarClass::Radar_Activate(int control)
 				if (!IsRadarActivating && !IsRadarActive) {
 					Sound_Effect(VOC_RADAR_ON);
 					IsRadarActivating = true;
+					// Nyerguds's C&C Patch Project v1.04: Fix radar animation speed.
+					RadarAnimTimer.Set(Options.GameSpeed, true);
 					if (IsRadarDeactivating == true) {
 						IsRadarDeactivating = false;
 					} else {
@@ -331,6 +337,7 @@ bool RadarClass::Radar_Activate(int control)
 			IsRadarActive = false;
 			IsRadarActivating = false;
 			IsRadarDeactivating = false;
+			RadarAnimTimer.Stop();
 			break;
 
 		case 3:
@@ -340,15 +347,20 @@ bool RadarClass::Radar_Activate(int control)
 			IsRadarActive = true;
 			IsRadarActivating = false;
 			IsRadarDeactivating = false;
+			RadarAnimTimer.Stop();
 			break;
 
 		case 4:
-			IsRadarActive			= false;
-			IsRadarActivating		= false;
-			IsRadarDeactivating	= false;
-			DoesRadarExist 		= false;
-			Flag_To_Redraw(false);
-			IsToRedraw = true;
+			IsRadarActive = false;
+			IsRadarActivating = false;
+			DoesRadarExist = false;
+			// Nyerguds's C&C Patch Project v1.04: Fix radar animations.
+			// If radar is in the shutdown animation, let it run.
+			if (!IsRadarDeactivating) {
+				RadarAnimTimer.Stop();
+				Flag_To_Redraw(false);
+				IsToRedraw = true;
+			}
 			break;
 	}
 
@@ -1432,7 +1444,12 @@ void RadarClass::AI(KeyNumType & input, int x, int y)
 	/*
 	** Check goes here to see if there is enough power to run the radar
 	*/
-	if (IsRadarActivating) {
+	// Nyerguds's C&C Patch Project v1.04: Fix radar animation speed.
+	bool progress = RadarAnimTimer.Time() == 0;
+	if (progress) {
+		RadarAnimTimer.Set(Options.GameSpeed, true);
+	}
+	if (IsRadarActivating && progress) {
 		if (!DoesRadarExist) {
 			RadarAnimFrame++;
 			if (RadarAnimFrame < RADAR_ACTIVATED_FRAME) {
@@ -1452,14 +1469,17 @@ void RadarClass::AI(KeyNumType & input, int x, int y)
 			}
 		}
 	}
-	if (IsRadarDeactivating) {
+	if (IsRadarDeactivating && progress) {
 		RadarAnimFrame++;
 		if (RadarAnimFrame == MAX_RADAR_FRAMES) {
 			IsRadarDeactivating = false;
-		} else {
-			IsToRedraw = true;
-			Flag_To_Redraw(false);
+			// Nyerguds's C&C Patch Project v1.04: Fix radar animation speed.
+			RadarAnimTimer.Stop();
 		}
+		// Always redraw here. This means if the radar was
+		// removed, it immediately switches to the House logo.
+		IsToRedraw = true;
+		Flag_To_Redraw(false);
 	}
 
 	DisplayClass::AI(input, x, y);

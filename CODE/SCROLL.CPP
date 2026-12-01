@@ -66,7 +66,9 @@ ScrollClass::ScrollClass(void)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("ScrollClass::ScrollClass(void)");
 #endif
+#ifdef NYERPATCH_OBSOLETE
 	IsAutoScroll = true;
+#endif
 	Counter.Set(SCROLL_DELAY);
 	Inertia = 0;
 	Counter.Start();
@@ -102,14 +104,12 @@ void ScrollClass::AI(KeyNumType &input, int x, int y)
 	static DirType direction;
 	bool				player_scrolled=false;
 
-#ifdef MIDDLE_MOUSE_PANNING
-	// Nyerguds's C&C Patch Project v1.04: Middle mouse drag scroll.
+#ifdef MOUSE_PANNING
+	// Nyerguds's C&C Patch Project v1.04: Right or middle mouse drag scroll.
 	if (!IsRubberBand && IsPanDrag) {
 		Override_Mouse_Shape(MOUSE_PAN, false);
 		if (ScrollTimer.Time() == 0) {
 			ScrollTimer.Set(SCROLL_DELAY);
-			int deltaX = NewPanX - PanX;
-			int deltaY = NewPanY - PanY;
 			int distance = Distance(PanX, PanY, NewPanX, NewPanY) * Options.PanScrollRate;
 			direction = (DirType)Desired_Facing256(PanX, PanY, NewPanX, NewPanY);
 			// Snap to 32 angles to fix inaccuracies; "Desired_Facing256" gives bad values for straight east and south.
@@ -129,7 +129,7 @@ void ScrollClass::AI(KeyNumType &input, int x, int y)
 		*/
 		bool noscroll = false;
 		// Nyerguds's TUC Quick Fix Patch v1.02: scrolling
-		// fix use of hardocded EVA_WIDTH over dynamically initialised Eva_Width.
+		// fix use of hardcoded EVA_WIDTH over dynamically initialised Eva_Width.
 		if (Special.IsScrollMod && y == 0 && ((x > 3 && x < Eva_Width) || (x > SeenBuff.Get_Width()-Eva_Width && x < SeenBuff.Get_Width()-3))) {
 			noscroll = true;
 		}
@@ -220,7 +220,7 @@ void ScrollClass::AI(KeyNumType &input, int x, int y)
 					**	If the mouse button is pressed or auto scrolling is active, then scroll
 					**	the map if the delay counter indicates.
 					*/
-					if (Keyboard::Down(KN_LMOUSE) || IsAutoScroll) {
+					if (Keyboard::Down(KN_LMOUSE) || Options.AutoScroll) {
 						distance = _rate[rate];
 						if (ScrollTimer.Time() == 0) {
 							ScrollTimer.Set(SCROLL_DELAY);
@@ -248,6 +248,7 @@ void ScrollClass::AI(KeyNumType &input, int x, int y)
 }
 
 
+#ifdef NYERPATCH_OBSOLETE
 /***********************************************************************************************
  * ScrollClass::Set_Autoscroll -- Turns autoscrolling on or off.                               *
  *                                                                                             *
@@ -285,5 +286,6 @@ bool ScrollClass::Set_Autoscroll(int control)
 	}
 	return(old);
 }
+#endif
 
 

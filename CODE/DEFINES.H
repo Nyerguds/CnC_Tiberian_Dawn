@@ -229,8 +229,8 @@
  * New features added by Nyerguds's C&C Patch Project
  * that could be disabled.
  */
-// Allow scroll coasting with middle mouse button.
-#define MIDDLE_MOUSE_PANNING
+// Allow scroll coasting with right or middle mouse button.
+#define MOUSE_PANNING
 // Fix the bugged Concrete connection logic
 #define FIX_CONCRETE
 // When fixing the concrete edge pieces, prefer filling full iso squares.

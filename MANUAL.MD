@@ -47,7 +47,7 @@ General upgrades to selection and battlefield control:
 
 Other control upgrades:
 
-* Middle mouse click will allow quickly scrolling over the map, like the right-click scrolling available in the later games.
+* Holding down the right (or middle) mouse button will allow quickly scrolling over the map, as it is possible in the later games.
 * You can now press \[Escape\] to fast-forward the animations on the map selection screen and the score screen.
 * You can use the mouse scroll wheel to go through the sidebar items. This will scroll the specific strip you're hovering the mouse over.
 * Item lists such as the New Missions menu and the music list now support PageUp, PageDown, Home, End, and the mouse scroll wheel.
@@ -66,8 +66,9 @@ This patch adds a number of extra features into the game. These options can be t
 | Grenade sound | As part of the fixes done in this patch, the previously unused grenade throw sound is now played. | NoGrenadeToss=\[true/false\]<br/>This defaults to "false". |
 | Repair announcements | The game contains an unused voice clip to announce that repairs were started. This has been reactivated, for both unit and building repairs. | NoRepairAnnounce=\[true/false\]<br/>This defaults to "false". |
 | Screenshots | As previously mentioned, **\[Ctrl\]+\[S\]** will save a screenshot in the game folder, in PCX format. When a screenshot is made, a click sound will play, and a message will tell you what filename the screenshot is saved to. | NoScreenshotMessage=\[true/false\]<br/>This option disables the text message. It defaults to "false". |
-| Middle mouse scroll | When you the press middle mouse button, you can quickly scroll across the entire map. | PanScrollRate=[1-64]<br/>This defaults to 4. Set to 0 to disable the feature. |
-| | When middle mouse scrolling, a line can be drawn from the point where you originally clicked to the place you moved your mouse to, to give some indication of the scroll direction and speed. | ShowPanScrollLine=\[true/false\]<br/>This defaults to "false". |
+| Mouse pan scroll | When you hold down the right mouse button, you can quickly scroll across the entire map. | PanScrollRate=[1-64]<br/>This defaults to 4. Set to 0 to disable the feature. |
+| | When pan scrolling, a line can be drawn from the point where you originally clicked to the place you moved your mouse to, to give some indication of the scroll direction and speed. | ShowPanScrollLine=\[true/false\]<br/>This defaults to "false". |
+| | By default, scrolling is done by dragging with the right mouse button. This can be switched to the middle mouse button instead. | PanScrollMiddle=\[true/false\]<br/>This defaults to "false". |
 | Smarter airstrikes | With the added fixing to unit target priority, airstrikes now also look for targets more intelligently. However, this was quite a divisive ugrade in the remaster, so I provided an off-switch for it. | NoSmartAirstrikes=\[true/false\]<br/>This defaults to "false". |
 | Weapon range indication | The game now shows whether a target under the Attack cursor is in range of the selected units' weapons. | NoRangeIndicator=\[true/false\]<br/>This defaults to "false". |
 | Repeat last building construction | The game now has a hotkey 'B' to re-build the last built building, and to activate placement mode if it is ready. In the sidebar, a glowing frame will indicate which building is the one currently affected by this. | NoLastBuiltIndicator=\[true/false\]<br/>This option disables the indicator frame. It defaults to "false". |

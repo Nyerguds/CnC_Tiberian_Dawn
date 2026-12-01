@@ -1616,8 +1616,8 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadType wa
 		}
 
 		/*
-		**	Damage from an ion cannon against the Temple of Nod does more damage than
-		**	usual.
+		**	Damage from an ion cannon against the Temple of Nod in the campaign does
+		**	more damage than usual.
 		*/
 		if (GameToPlay == GAME_NORMAL && *this == STRUCT_TEMPLE && warhead == WARHEAD_PB) {
 			damage += damage/2;

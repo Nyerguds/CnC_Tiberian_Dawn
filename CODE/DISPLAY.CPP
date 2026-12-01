@@ -174,7 +174,7 @@ DisplayClass::DisplayClass(void)
 	IsTentative = false;
 	IsSellMode = false;
 	LastClickTick = -1;
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 	IsPanDrag = false;
 	IsTentativePan = false;
 #endif
@@ -323,7 +323,7 @@ void DisplayClass::Init_Clear(void)
 	LastClickTick = -1;
 	IsTentative = false;
 	IsSellMode = false;
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 	IsPanDrag = false;
 	IsTentativePan = false;
 #endif
@@ -1310,7 +1310,7 @@ void DisplayClass::AI(KeyNumType & input, int x, int y)
 	if (
 		// Nyerguds's C&C Patch Project v1.04: Abort panning when touching top or side bar.
 		// This solution isn't really ideal, but it'll do to prevent obvious problems.
-		(IsRubberBand || IsPanDrag) &&
+		(IsRubberBand || IsPanDrag || IsTentativePan) &&
 		(Get_Mouse_X() < TacPixelX ||
 		Get_Mouse_Y() < TacPixelY ||
 		Get_Mouse_X() >= (TacPixelX + Lepton_To_Pixel(TacLeptonWidth)) ||
@@ -1318,7 +1318,13 @@ void DisplayClass::AI(KeyNumType & input, int x, int y)
 			if (IsRubberBand) {
 				Mouse_Left_Release(-1, Get_Mouse_X(), Get_Mouse_Y(), NULL, ACTION_NONE);
 			}
-			if (IsPanDrag){
+			/*
+			**	IsTentativePan indicates this is right mouse pan that includes a tentative phase.
+			**	If panning is active without it, it is middle mouse panning.
+			*/
+			if (IsTentativePan) {
+				Mouse_Right_Release();
+			} else if (IsPanDrag) {
 				Mouse_Middle_Release();
 			}
 	}
@@ -2152,7 +2158,7 @@ void DisplayClass::Draw_It(bool forced)
 		**	redrawn.
 		*/
 		Refresh_Band();
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		Refresh_Pan(false);
 #endif
 
@@ -2434,11 +2440,9 @@ void DisplayClass::Draw_It(bool forced)
 		*/
 		if (IsRubberBand) {
 			LogicPage->Draw_Rect(BandX+TacPixelX, BandY+TacPixelY, NewX+TacPixelX, NewY+TacPixelY, WHITE);
-#ifdef MIDDLE_MOUSE_PANNING
-		} else if (IsPanDrag) {
-			if (Options.ShowPanScrollLine) {
-				LogicPage->Draw_Line(PanX+TacPixelX, PanY+TacPixelY, NewPanX+TacPixelX, NewPanY+TacPixelY, LTGREEN);
-			}
+#ifdef MOUSE_PANNING
+		} else if (IsPanDrag && Options.ShowPanScrollLine) {
+			LogicPage->Draw_Line(PanX+TacPixelX, PanY+TacPixelY, NewPanX+TacPixelX, NewPanY+TacPixelY, LTGREEN);
 #endif
 		}
 		/*
@@ -3201,7 +3205,7 @@ void DisplayClass::Refresh_Band(void)
  * HISTORY:                                                                                    *
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 void DisplayClass::Refresh_Pan(bool force)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
@@ -3468,9 +3472,19 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 		/*
 		**	A right mouse button press cancels the current action or selection.
 		*/
+#ifdef MOUSE_PANNING
+		/*
+		**	With right mouse panning, the press only flags a tentative pan. The actual
+		**	cancel/deselect happens on release, and only if no panning took place.
+		*/
+		if (flags & RIGHTPRESS) {
+			Map.Mouse_Right_Press(x, y);
+		}
+#else
 		if (flags & RIGHTPRESS) {
 			Map.Mouse_Right_Press();
 		}
+#endif
 
 		/*
 		**	Make sure that if the mouse button has been released and the map doesn't know about it,
@@ -3480,13 +3494,21 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 			flags |= LEFTRELEASE;
 		}
 
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		/*
-		**	Make sure that if the middle mouse button has been released and the map doesn't know about it,
-		**	then it must be informed. Do this by faking a mouse release event.
+		**	Make sure that if the pan button has been released and the map doesn't know about it,
+		**	then it must be informed. Do this by faking a mouse release event. IsTentativePan
+		**	indicates this is right mouse pan that includes a tentative phase. If panning is
+		**	active without it, it is middle mouse panning.
 		*/
-		if ((flags & MIDDLEUP) && Map.IsPanDrag) {
-			flags |= MIDDLERELEASE;
+		if (Map.IsTentativePan) {
+			if ((flags & RIGHTUP)) {
+				flags |= RIGHTRELEASE;
+			}
+		} else if (Map.IsPanDrag) {
+			if ((flags & MIDDLEUP)) {
+				flags |= MIDDLERELEASE;
+			}
 		}
 #endif
 
@@ -3495,7 +3517,7 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 		**	The shape changes depending on what object the mouse is currently over and what
 		**	object is currently selected.
 		*/
-		if (flags & LEFTUP && MIDDLEUP) {
+		if ((flags & (LEFTUP|RIGHTUP|MIDDLEUP)) == (LEFTUP|RIGHTUP|MIDDLEUP)) {
 			Map.Mouse_Left_Up(shadow, object, action, false);
 		}
 
@@ -3507,13 +3529,21 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 			Map.Mouse_Left_Release(cell, x, y, object, action);
 		}
 
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		/*
 		**	Normal actions occur when the middle mouse button is released.
 		**	This disables possible pan-drag mode.
 		*/
 		if (flags & MIDDLERELEASE) {
 			Map.Mouse_Middle_Release();
+		}
+
+		/*
+		**	On right mouse button release, stop panning, or if no panning
+		**	occurred, perform the cancel/deselect action.
+		*/
+		if (flags & RIGHTRELEASE) {
+			Map.Mouse_Right_Release();
 		}
 #endif
 
@@ -3526,7 +3556,7 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 		if (flags & LEFTPRESS) {
 			Map.Mouse_Left_Press(x, y);
 		}
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		if (flags & MIDDLEPRESS) {
 			Map.Mouse_Middle_Press(x, y);
 		}
@@ -3540,9 +3570,12 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 		if (flags & LEFTHELD) {
 			Map.Mouse_Left_Held(x, y);
 		}
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 		if (flags & MIDDLEHELD) {
 			Map.Mouse_Middle_Held(x, y);
+		}
+		if (flags & RIGHTHELD) {
+			Map.Mouse_Right_Held(x, y);
 		}
 #endif
 	}
@@ -4134,7 +4167,7 @@ void DisplayClass::Mouse_Left_Held(int x, int y)
 }
 
 
-#ifdef MIDDLE_MOUSE_PANNING
+#ifdef MOUSE_PANNING
 /***********************************************************************************************
  * DisplayClass::Mouse_Middle_Press -- Handles the middle mouse button press                   *
  *                                                                                             *
@@ -4155,7 +4188,7 @@ void DisplayClass::Mouse_Middle_Press(int x, int y)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void DisplayClass::Mouse_Middle_Press(int x, int y)");
 #endif
-	if (Options.PanScrollRate) {
+	if (Options.PanScrollRate && Options.PanScrollMiddle) {
 		IsRubberBand = false;
 		IsTentative = false;
 		IsPanDrag = true;
@@ -4226,6 +4259,109 @@ void DisplayClass::Mouse_Middle_Release()
 	if (Options.PanScrollRate) {
 		IsPanDrag = false;
 		Refresh_Pan(true);
+	}
+}
+
+/***********************************************************************************************
+ * DisplayClass::Mouse_Right_Press -- Handles the right mouse button press.                    *
+ *                                                                                             *
+ *    The right button cancels the current mode or deselects, but only on release and only if  *
+ *    no panning happened. A press therefore only flags a tentative pan and records the        *
+ *    position. Panning starts once the mouse has moved a minimum distance while held.         *
+ *                                                                                             *
+ * INPUT:   x,y   -- The mouse coordinates at the time of the press.                           *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *=============================================================================================*/
+void DisplayClass::Mouse_Right_Press(int x, int y)
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void DisplayClass::Mouse_Right_Press(int x, int y)");
+#endif
+	/*
+	**	If panning is assigned to the middle button, the right button keeps its
+	**	original behavior of cancelling/deselecting immediately on press.
+	*/
+	if (Options.PanScrollMiddle) {
+		Mouse_Right_Press();
+		return;
+	}
+
+	/*
+	**	Ignore if another pan or rubber band is already in progress.
+	*/
+	if (!IsPanDrag && !IsRubberBand) {
+		IsTentativePan = true;
+		PanX = x;
+		PanY = y;
+		NewPanX = x;
+		NewPanY = y;
+	}
+}
+
+/***********************************************************************************************
+ * DisplayClass::Mouse_Right_Held -- Handles the right button held down.                       *
+ *                                                                                             *
+ *    Starts panning when the mouse moves far enough from the press position, and updates      *
+ *    the pan while it is active.                                                              *
+ *                                                                                             *
+ * INPUT:   x,y   -- The mouse coordinate.                                                     *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *=============================================================================================*/
+void DisplayClass::Mouse_Right_Held(int x, int y)
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void DisplayClass::Mouse_Right_Held(int x, int y)");
+#endif
+	if (!IsTentativePan) {
+		return;
+	}
+	if (IsPanDrag) {
+		Mouse_Middle_Held(x, y);
+	} else if (Options.PanScrollRate && (ABS(x - PanX) > 4 || ABS(y - PanY) > 4)) {
+		IsRubberBand = false;
+		IsTentative = false;
+		IsPanDrag = true;
+		Set_Default_Mouse(MOUSE_NORMAL, false);
+		Help_Text(TXT_NONE);
+		NewPanX = Bound(x, 0, Lepton_To_Pixel(TacLeptonWidth)-1);
+		NewPanY = Bound(y, 0, Lepton_To_Pixel(TacLeptonHeight)-1);
+		Refresh_Pan(false);
+		IsToRedraw = true;
+		Flag_To_Redraw(false);
+	}
+}
+
+/***********************************************************************************************
+ * DisplayClass::Mouse_Right_Release -- Handles the right mouse button release.                *
+ *                                                                                             *
+ *    If panning was active, it just stops. Otherwise this was a plain click, so the normal    *
+ *    right click action (cancel mode or deselect all) is performed.                           *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *=============================================================================================*/
+void DisplayClass::Mouse_Right_Release()
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void DisplayClass::Mouse_Right_Release()");
+#endif
+	if (IsTentativePan) {
+		bool panned = IsPanDrag;
+		IsTentativePan = false;
+		if (panned) {
+			Mouse_Middle_Release();
+		} else {
+			Mouse_Right_Press();
+		}
 	}
 }
 #endif

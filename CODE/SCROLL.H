@@ -43,12 +43,14 @@
 
 class ScrollClass: public HelpClass
 {
+	#ifdef NYERPATCH_OBSOLETE
 		/*
 		**	If map scrolling is automatic, then this flag is true. Automatic scrolling will
 		**	cause the map to scroll if the mouse is in the scroll region, regardless of
 		**	whether or not the mouse button is held down.
 		*/
 		unsigned IsAutoScroll:1;
+#endif
 
 		/*
 		**	Scroll speed is regulated by this count down timer. When this value reaches zero,
@@ -78,8 +80,9 @@ class ScrollClass: public HelpClass
 	public:
 		ScrollClass(void);
 
+#ifdef NYERPATCH_OBSOLETE
 		bool Set_Autoscroll(int control);
-
+#endif
 		virtual void AI(KeyNumType &input, int x, int y);
 		virtual void Init_IO(void) {Counter.Set(0);ScrollTimer.Set(0); HelpClass::Init_IO();};
 
