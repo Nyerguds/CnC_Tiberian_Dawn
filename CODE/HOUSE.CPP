@@ -2495,9 +2495,9 @@ int * HouseClass::Get_Factory_Ptr(RTTIType type)
 	int * factory = 0;
 
 	switch (type) {
-		case RTTI_AIRCRAFT:
-		case RTTI_AIRCRAFTTYPE:
-			factory = &AircraftFactory;
+		case RTTI_INFANTRY:
+		case RTTI_INFANTRYTYPE:
+			factory = &InfantryFactory;
 			break;
 
 		case RTTI_UNIT:
@@ -2505,14 +2505,14 @@ int * HouseClass::Get_Factory_Ptr(RTTIType type)
 			factory = &UnitFactory;
 			break;
 
+		case RTTI_AIRCRAFT:
+		case RTTI_AIRCRAFTTYPE:
+			factory = &AircraftFactory;
+			break;
+
 		case RTTI_BUILDING:
 		case RTTI_BUILDINGTYPE:
 			factory = &BuildingFactory;
-			break;
-
-		case RTTI_INFANTRY:
-		case RTTI_INFANTRYTYPE:
-			factory = &InfantryFactory;
 			break;
 
 		//case RTTI_SPECIAL:
@@ -2520,6 +2520,44 @@ int * HouseClass::Get_Factory_Ptr(RTTIType type)
 		//	break;
 	}
 	return factory;
+}
+
+
+/***********************************************************************************************
+ * HouseClass::Get_Factories -- Gets the amount of factories the player has for this type.     *
+ *                                                                                             *
+ *    This routine is called to look up how many production factories the player has for a     *
+ *    specific type of production. It will return the amount of available factories.           *
+ *                                                                                             *
+ * INPUT:   type  -- The object type that the factory amount is requested for.                 *
+ *                                                                                             *
+ * OUTPUT:  The amount of factories available for the specified type.                          *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   03/12/2026 MM  : Created.                                                                 *
+ *=============================================================================================*/
+int HouseClass::Get_Factories(RTTIType type)
+{
+	switch (type) {
+		case RTTI_INFANTRY:
+		case RTTI_INFANTRYTYPE:
+			return InfantryFactories;
+
+		case RTTI_UNIT:
+		case RTTI_UNITTYPE:
+			return UnitFactories;
+
+		case RTTI_AIRCRAFT:
+		case RTTI_AIRCRAFTTYPE:
+			return AircraftFactories;
+
+		case RTTI_BUILDING:
+		case RTTI_BUILDINGTYPE:
+			return BuildingFactories;
+	}
+	return 0;
 }
 
 

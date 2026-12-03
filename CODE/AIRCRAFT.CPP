@@ -1207,7 +1207,7 @@ int AircraftClass::Mission_Unload(void)
 									**	Cargo planes announce reinforcements when they unload
 									**	their cargo.
 									*/
-									if (*this == AIRCRAFT_CARGO && House == PlayerPtr) {
+									if (*this == AIRCRAFT_CARGO && IsOwnedByPlayer) {
 										Speak(VOX_REINFORCEMENTS);
 									}
 									unit->IsALoaner = false;

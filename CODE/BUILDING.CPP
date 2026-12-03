@@ -3130,47 +3130,29 @@ ActionType BuildingClass::What_Action(ObjectClass * object) const
 	ActionType action = TechnoClass::What_Action(object);
 
 	if (action == ACTION_SELF) {
-		if (Class->IsFactory && PlayerPtr == House) {
-			switch (Class->ToBuild) {
-				case RTTI_AIRCRAFTTYPE:
-					if (House->AircraftFactories < 2) {
-						action = ACTION_NONE;
-					}
-					break;
-
-				case RTTI_INFANTRYTYPE:
-					if (House->InfantryFactories < 2) {
-						action = ACTION_NONE;
-					}
-					break;
-
-				case RTTI_UNITTYPE:
-					if (House->UnitFactories < 2) {
-						action = ACTION_NONE;
-					}
-					break;
-
-				case RTTI_BUILDINGTYPE:
-					if (House->BuildingFactories < 2) {
-						action = ACTION_NONE;
-					}
-					break;
-
-				default:
+		if (Class->IsFactory && IsOwnedByPlayer) {
+			if (Class->ToBuild != RTTI_NONE) {
+				int factories = House->Get_Factories(Class->ToBuild);
+				if (factories < 2) {
 					action = ACTION_NONE;
+				}
+			} else {
+					action = ACTION_NONE;
+					StructType thistype = this->Class->Type;
 					// Nyerguds's C&C Patch Project v1.04: Allow assigning a primary to non-producing buildings.
-					// If the building has IsFactory enabled, but has no ToBuild set, allow setting it as Leader
-					// if at least one other building of the same House and the same type exists.
-					// This means some other game logic could do something with non-production buildings marked
-					// as IsFactory. Currently no such functionality exists, but it can be added.
+					/*
+					**	If the building has IsFactory enabled, but has no ToBuild set, allow setting it as Leader
+					**	if at least one other building of the same House and the same type exists.
+					**	This means some other game logic could do something with non-production buildings marked
+					**	as IsFactory. Currently no such functionality exists, but it can be added.
+					*/
 					for (int index = 0; index < Buildings.Count(); ++index) {
 						BuildingClass * obj = Buildings.Ptr(index);
-						if (obj && !obj->IsInLimbo && obj->House == House && *obj == *this && obj != this) {
+						if (obj && obj != this && !obj->IsInLimbo && obj->House == House && obj->Class->Type == thistype) {
 							action = ACTION_SELF;
 							break;
 						}
 					}
-					break;
 			}
 
 		} else {

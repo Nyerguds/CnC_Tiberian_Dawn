@@ -1773,7 +1773,7 @@ bool UnitClass::Try_To_Deploy(void)
 			*/
 			Mark(MARK_UP);
 			if (!BuildingTypeClass::As_Reference(STRUCT_CONST).Legal_Placement(Coord_Cell(Adjacent_Cell(Center_Coord(), FACING_NW)), *House)) {
-				if (PlayerPtr == House) {
+				if (IsOwnedByPlayer) {
 					Speak(VOX_DEPLOY);
 				}
 				Mark(MARK_DOWN);
@@ -3800,9 +3800,9 @@ void UnitClass::Response_Attack(void)
 
 
 /***********************************************************************************************
- * AircraftClass::Response_Ready -- Handles the voice response when announcing readiness.      *
+ * UnitClass::Response_Ready -- Handles the voice response when announcing readiness.          *
  *                                                                                             *
- *    This routine is called when the aircraft has finished rearming or repairing.             *
+ *    This routine is called when the unit has finished rearming or repairing.                 *
  *                                                                                             *
  * INPUT:   none                                                                               *
  *                                                                                             *

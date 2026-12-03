@@ -2821,7 +2821,7 @@ ActionType TechnoClass::What_Action(ObjectClass * object) const
 		*/
  		// Nyerguds's C&C Patch Project v1.04: Don't restrict Deploy action to 1-unit selection.
 		// Don't disallow deploy just because more is selected. This is now checked afterwards.
-		if (object == this && /*CurrentObject.Count() == 1 &&*/ House == PlayerPtr) {
+		if (object == this && /*CurrentObject.Count() == 1 &&*/ IsOwnedByPlayer) {
 			return(ACTION_SELF);
 		}
 
@@ -2995,7 +2995,7 @@ bool TechnoClass::Can_Player_Move(void) const
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool TechnoClass::Can_Player_Move(void) const");
 #endif
-	return(PlayerPtr == House);
+	return(IsOwnedByPlayer);
 }
 
 
@@ -4948,7 +4948,7 @@ void TechnoClass::Draw_Pips(int x, int y, WindowNumberType window)
 	**	Nyerguds's C&C Patch Project v1.04: Show group numbers.
 	**	For player units, show whether they are in a Group.
 	*/
-	if (SmallScoreFontPtr && House == PlayerPtr
+	if (SmallScoreFontPtr && IsOwnedByPlayer
 		&& (tp == RTTI_INFANTRY || tp == RTTI_UNIT || tp == RTTI_AIRCRAFT)
 		&& ((FootClass *)this)->Group != (unsigned char)-1) {
 	

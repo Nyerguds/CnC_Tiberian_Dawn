@@ -408,6 +408,7 @@ class HouseClass {
 		ProdFailType  Suspend_Production(RTTIType type);
 		ProdFailType  Abandon_Production(RTTIType type);
 		FactoryClass * Get_Factory(RTTIType type);
+		int   Get_Factories(RTTIType type);
 		bool  Place_Object(RTTIType type, CELL cell);
 		bool  Manual_Place(BuildingClass * builder, BuildingClass * object);
 		void  Special_Weapon_AI(SpecialWeaponType id);
