@@ -449,47 +449,31 @@ short const * AnimClass::Overlap_List(bool /*redraw*/) const
  		REFRESH_EOL
 	};
 
+	if (Class->IsDirectionalRefresh) {
+		switch (Class->Facing) {
+			case DIR_N:
+				return(OverlapN);
+			case DIR_NE:
+				return(OverlapNE);
+			case DIR_E:
+				return(OverlapE);
+			case DIR_SE:
+				return(OverlapSE);
+			case DIR_S:
+				return(OverlapS);
+			case DIR_SW:
+				return(OverlapSW);
+			case DIR_W:
+				return(OverlapW);
+			case DIR_NW:
+				return(OverlapNW);
+		}
+	}
 	switch (Class->Type) {
-		case ANIM_CHEM_N:
-		case ANIM_FLAME_N:
-			return(OverlapN);
-
-		case ANIM_CHEM_NW:
-		case ANIM_FLAME_NW:
-			return(OverlapNW);
-
-		case ANIM_CHEM_W:
-		case ANIM_FLAME_W:
-			return(OverlapW);
-
-		case ANIM_CHEM_SW:
-		case ANIM_FLAME_SW:
-			return(OverlapSW);
-
-		case ANIM_CHEM_S:
-		case ANIM_FLAME_S:
-			return(OverlapS);
-
-		case ANIM_CHEM_SE:
-		case ANIM_FLAME_SE:
-			return(OverlapSE);
-
-		case ANIM_CHEM_E:
-		case ANIM_FLAME_E:
-			return(OverlapE);
-
-		case ANIM_CHEM_NE:
-		case ANIM_FLAME_NE:
-			return(OverlapNE);
-
 		case ANIM_ION_CANNON:
 			return(OverlapIon);
-
 		case ANIM_ATOM_BLAST:
 			return(OverlapAtom);
-
-		default:
-			break;
 	}
 	return(Coord_Spillage_List(Center_Coord(), Class->Size));
 }

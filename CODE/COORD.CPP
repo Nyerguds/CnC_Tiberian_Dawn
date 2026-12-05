@@ -98,7 +98,7 @@ short const * Coord_Spillage_List(COORDINATE coord, int maxsize)
 	int	x,y;
 
 	/*
-	**	For mondo-enourmo-gigundo objects, use a prebuilt mammoth table
+	**	For mondo-enormo-gigundo objects, use a prebuilt mammoth table
 	**	that covers a 5x5 square region.
 	*/
 	if (maxsize > ICON_PIXEL_W * 2) {

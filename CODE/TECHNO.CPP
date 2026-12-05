@@ -167,6 +167,7 @@ TechnoTypeClass::TechnoTypeClass(
 		bool is_twoshooter,
 		bool is_turret_equipped,
 		bool is_active_targeter,
+		bool is_ballistic_aim,
 		bool is_repairable,
 		bool is_buildable,
 		bool is_crew,
@@ -227,6 +228,7 @@ TechnoTypeClass::TechnoTypeClass(
 	IsRepairable = is_repairable;
 	IsTurretEquipped = is_turret_equipped;
 	IsActiveTargeter= is_active_targeter;
+	IsBallisticAim = is_ballistic_aim;
 	IsNominal = is_nominal;
 	IsSpy = is_spy;
 	IsSpyDetector = Is_spy_detector;
@@ -2601,28 +2603,25 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 		}
 
 		/*
-		**	Perform any animation effect for this weapon.
-		*/
-		AnimType a = weapon->Anim;
-
-		/*
 		**	If there is a special firing animation, then create and attach it
 		**	now.
 		*/
 		// Nyerguds's C&C Patch Project v1.04: Buildings take care of the animation themselves.
-		if (a != ANIM_NONE && this->What_Am_I() != RTTI_BUILDING) {
-			const AnimTypeClass animtype = AnimTypeClass::As_Reference(a);
+		if (weapon->Anim != ANIM_NONE && this->What_Am_I() != RTTI_BUILDING) {
+			AnimType anim = weapon->Anim;
 			// Nyerguds's C&C Patch Project v1.04: Made directional animations a specific type.
-			if (animtype.IsDirectional) {
-				a = (AnimType)(a + Dir_Facing(Fire_Direction()));
+			// Normally this should always have the north-facing one set, but if not, it does compensate.
+			FacingType facing = AnimTypeClass::As_Reference(anim).Facing;
+			if (facing != FACING_NONE) {
+				anim = (AnimType)(anim + (int)Dir_Facing(Fire_Direction()) - (int)facing);
 			}
 			// Nyerguds's C&C Patch Project v1.04: Fix double barrel units showing flash on wrong barrel.
 			// Don't call Fire_Coord() again; IsSecondShot has potentially changed. Use cached coords.
-			AnimClass * anim = new AnimClass(a, fire_coord);
-			if (anim) {
-				anim->Attach_To(this);
+			AnimClass * flash = new AnimClass(anim, fire_coord);
+			if (flash) {
+				flash->Attach_To(this);
 				// If fire spreads from this animation, this unit will be blamed for it.
-				anim->Set_Payback(this);
+				flash->Set_Payback(this);
 			}
 		}
 

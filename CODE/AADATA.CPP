@@ -372,6 +372,7 @@ AircraftTypeClass::AircraftTypeClass(
 										is_twoshooter,
 										false,
 										false,
+										false,
 										is_repairable,
 										is_buildable,
 										is_crew,

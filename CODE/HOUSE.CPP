@@ -2101,7 +2101,7 @@ void HouseClass::Make_Ally(HousesType house)
  *                                                                                             *
  * HISTORY:                                                                                    *
  *   05/08/1995 JLB : Created.                                                                 *
- *   07/27/1995 JLB : Making war is a bilateral aaction.                                       *
+ *   07/27/1995 JLB : Making war is a bilateral action.                                        *
  *=============================================================================================*/
 void HouseClass::Make_Enemy(HousesType house)
 {

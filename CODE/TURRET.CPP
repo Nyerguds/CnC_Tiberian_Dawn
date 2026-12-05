@@ -417,8 +417,8 @@ COORDINATE TurretClass::Fire_Coord(int which, bool forrange, COORDINATE coords) 
 
 	// Nyerguds's visual representation of coordinate adjustments, to give clarity to this mess.
 	// In this example, the unit is facing to the east, with its turret aimed towards the north-east.
-	// C = coord (unit center coords)
-	// S = TurretShift (Shift of turret coords towards front facing of unit)
+	// C = Coord (unit center coords)
+	// S = TurretShift (shift of turret coords towards front facing of unit; special case for the Gunboat)
 	// O = WeaponOffset (perspective shift of turret towards the north. The cause of all South Advantage bugs!)
 	// B = BarrelLength (barrel length; shift towards facing)
 	// L = BarrelLateral (adjustment to the left/right for double barreled units)
@@ -472,7 +472,7 @@ COORDINATE TurretClass::Fire_Coord(int which, bool forrange, COORDINATE coords) 
 
 
 /***********************************************************************************************
- * TurretClass::Unlimbo -- Unlimboes turret object.                                            *
+ * TurretClass::Unlimbo -- Unlimboes turret equipped object.                                   *
  *                                                                                             *
  *    This routine is called when a turret equipped unit unlimboes. It sets the turret to      *
  *    face the same direction as the body.                                                     *
@@ -524,7 +524,7 @@ DirType TurretClass::Fire_Direction(void) const
 	CCDebugFunc("DirType TurretClass::Fire_Direction(void) const");
 #endif
 	if (Class->IsTurretEquipped) {
-		if (*this == UNIT_SSM) {
+		if (Class->IsBallisticAim) {
 			int diff1 = SecondaryFacing.Difference(DIR_E);
 			int diff2 = SecondaryFacing.Difference(DIR_W);
 			diff1 = ABS(diff1);

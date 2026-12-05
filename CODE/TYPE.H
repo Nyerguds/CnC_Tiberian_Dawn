@@ -84,6 +84,13 @@ class WeaponTypeClass
 		int Range;
 
 		/*
+		**	When this weapon is handled by a unit that can crush its opponents,
+		**	this indicates that firing the weapon is probably more efficient
+		**	than trying to crush them.
+		*/
+		bool BetterThanCrushing;
+
+		/*
 		**	This is the typical sound generated when firing.
 		*/
 		VocType Sound;
@@ -618,6 +625,12 @@ class TechnoTypeClass : public ObjectTypeClass
 		**	for the secondary weapon will spawn. This distance is in leptons.
 		*/
 		int BarrelLengthSecondary;
+		
+		/*
+		**	True if projectiles fired by this unit are not simed straight forward,
+		**	but slightly upwards.
+		*/
+		bool IsBallisticAim;
 
 		//--------------------------------------------------------------------
 		TechnoTypeClass(
@@ -641,6 +654,7 @@ class TechnoTypeClass : public ObjectTypeClass
 				bool is_twoshooter,
 				bool is_turret_equipped,
 				bool is_active_targeter,
+				bool is_ballistic_aim,
 				bool is_repairable,
 				bool is_buildable,
 				bool is_crew,
@@ -1138,20 +1152,22 @@ class UnitTypeClass : public TechnoTypeClass
 		/*
 		**	This is the distance along the centerline heading in the direction the body
 		**	is facing used to reach the center point of the turret. This distance is
-		**	in leptons. (This is only used for the Gunboat.)
+		**	in leptons. This is normally only used for the Gunboat.
 		*/
 		int TurretShift;
 
 		/*
 		**	This is the lateral distance away from the center that the barrels of this
 		**	unit's primary weapon are offset, to distinguish the first and second shot
-		**	in a salvo. This distance is in leptons.
+		**	in a salvo. The two shots will shift this distance to opposite directions.
+		**	This distance is in leptons.
 		*/
 		int BarrelLateralPrimary;
 		/*
 		**	This is the lateral distance away from the center that the barrels of this
 		**	unit's secondary weapon are offset, to distinguish the first and second shot
-		**	in a salvo. This distance is in leptons.
+		**	in a salvo. The two shots will shift this distance to opposite directions.
+		**	This distance is in leptons.
 		*/
 		int BarrelLateralSecondary;
 
@@ -1197,6 +1213,7 @@ class UnitTypeClass : public TechnoTypeClass
 						bool is_turret_equipped,
 						bool is_active_targeter,
 						bool is_twoshooter,
+						bool is_ballistic_aim,
 						bool is_repairable,
 						bool is_buildable,
 						bool is_crew,
@@ -1821,11 +1838,18 @@ class AnimTypeClass : public ObjectTypeClass
 
 		/*
 		**	Added by Nyerguds's C&C Patch Project v1.04.
-		**	If this animation is the first in a series of eight, that need the direction
-		**	added to it to get the other seven, then this flag will be true. The other
-		**	animations MUST be behind this one in the list for this system to function!
+		**	If this animation is part of a directional series, this indicates the
+		**	specific facing of this instance. Directional animations MUST be
+		**	placed in the list in order of their facing, starting with FACING_N.
 		*/
-		unsigned IsDirectional:1;
+		FacingType Facing;
+
+		/*
+		**	Added by Nyerguds's C&C Patch Project v1.04.
+		**	If this animation is part of a directional series of eight, this indicates
+		**	that it needs to refresh a large area in a specific direction.
+		*/		
+		unsigned IsDirectionalRefresh:1;
 
 		/*
 		**	This specified the maximum dimension of the shape (edge to edge). This dimension
@@ -1915,7 +1939,8 @@ class AnimTypeClass : public ObjectTypeClass
 							bool issticky,
 							bool ground,
 							bool isflame,
-							bool isdirectional,
+							FacingType facing,
+							bool isdirectionalrefresh,
 							unsigned int damage,
 							int delaytime,
 							int start,

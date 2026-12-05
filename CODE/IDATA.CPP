@@ -1678,7 +1678,7 @@ InfantryTypeClass::InfantryTypeClass	(
 						MPHType maxspeed)
 	: TechnoTypeClass(type, name, ininame, level, pre,
 							is_leader, true, is_nominal, false, false, true, true, true, true, false, false,
-							is_theater, false, false, false, false, true, false, is_spy, false, is_civilian,
+							is_theater, false, false, false, false, false, true, false, is_spy, false, is_civilian,
 							ammo, strength, maxspeed, sightrange, cost,
 							scenario, risk, reward, ownable,
 							primary, secondary, weapoffs, 0, 0,

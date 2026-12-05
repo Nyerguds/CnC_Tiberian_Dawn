@@ -955,23 +955,24 @@ BulletClass * BuildingClass::Fire_At(TARGET target, int which)
 				samsmok->Attach_To(this);
 			}
 		}
-		// Nyerguds's C&C Patch Project v1.04: Made directional animations a specific type.
 		if (weapon->Anim != ANIM_NONE) {
 			AnimType anim = weapon->Anim;
-			const AnimTypeClass animtype = AnimTypeClass::As_Reference(anim);
-			if (animtype.IsDirectional) {
+			// Nyerguds's C&C Patch Project v1.04: Made directional animations a specific type.
+			// Normally this should always have the north-facing one set, but if not, it does compensate.
+			FacingType facing = AnimTypeClass::As_Reference(anim).Facing;
+			if (facing != FACING_NONE) {
 				DirType direction;
 				if (Class->IsTurretEquipped) {
 					direction = PrimaryFacing.Current();
 				} else {
 					direction = Direction(target);
 				}
-				anim = (AnimType)(anim + Dir_Facing(direction));
+				anim = (AnimType)(anim + (int)Dir_Facing(direction) - (int)facing);
 			}
-			AnimClass * shoot = new AnimClass(anim, Fire_Coord(which));
-			if (shoot) {
+			AnimClass * flash = new AnimClass(anim, Fire_Coord(which));
+			if (flash) {
 				// If fire spreads from this animation, this object will be blamed for it.
-				shoot->Set_Payback(this);
+				flash->Set_Payback(this);
 			}
 		}
 		if (weapon->Fires == BULLET_LASER) {

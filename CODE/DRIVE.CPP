@@ -191,6 +191,7 @@ int DriveClass::Tiberium_Load(void) const
  * HISTORY:                                                                                    *
  *   03/17/1995 JLB : Created.                                                                 *
  *   07/12/1995 JLB : Flamethrower tanks don't overrun -- their weapon is better.              *
+ *   12/03/2026 MM  : Generalized flame tank exception to be universally usable.               *
  *=============================================================================================*/
 void DriveClass::Approach_Target(void)
 {
@@ -207,9 +208,11 @@ void DriveClass::Approach_Target(void)
 		**	If this is for a unit that can crush infantry, and the target is
 		**	infantry, AND the infantry is pretty darn close, then just try
 		**	to drive over the infantry instead of firing on it.
+		**	Note that some weapons indicate that this just isn't worth it.
 		*/
 		TechnoClass * target = As_Techno(TarCom);
-		if (Class->Primary != WEAPON_FLAME_TONGUE && Class->IsCrusher && Distance(TarCom) < 0x0180 && target && ((TechnoTypeClass const &)(target->Class_Of())).IsCrushable) {
+		if (Class->IsCrusher && target && Distance(TarCom) < 0x0180 && ((TechnoTypeClass const &)(target->Class_Of())).IsCrushable
+			&& (Class->Primary == WEAPON_NONE || !Weapons[Class->Primary].BetterThanCrushing)) {
 			Assign_Destination(TarCom);
 			return;
 		}

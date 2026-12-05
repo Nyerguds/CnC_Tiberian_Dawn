@@ -52,7 +52,8 @@ static AnimTypeClass const TricDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	176,									// Starting frame number.
@@ -76,7 +77,8 @@ static AnimTypeClass const TRexDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	144,									// Starting frame number.
@@ -100,7 +102,8 @@ static AnimTypeClass const StegDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	176,									// Starting frame number.
@@ -124,7 +127,8 @@ static AnimTypeClass const RaptDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	144,									// Starting frame number.
@@ -148,7 +152,8 @@ static AnimTypeClass const SAMN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	true, 									// Is this the first of eight directional animations?
+	FACING_N,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*0,									// Starting frame number.
@@ -172,7 +177,8 @@ static AnimTypeClass const SAMNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NW,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*1,									// Starting frame number.
@@ -196,7 +202,8 @@ static AnimTypeClass const SAMW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_W,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*2,									// Starting frame number.
@@ -220,7 +227,8 @@ static AnimTypeClass const SAMSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SW,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*3,									// Starting frame number.
@@ -244,7 +252,8 @@ static AnimTypeClass const SAMS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_S,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*4,									// Starting frame number.
@@ -268,7 +277,8 @@ static AnimTypeClass const SAMSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SE,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*5,									// Starting frame number.
@@ -292,7 +302,8 @@ static AnimTypeClass const SAME(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_E,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*6,									// Starting frame number.
@@ -316,7 +327,8 @@ static AnimTypeClass const SAMNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NE,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18*7,									// Starting frame number.
@@ -340,7 +352,8 @@ static AnimTypeClass const LZSmoke(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -367,7 +380,8 @@ static AnimTypeClass const BurnSmall(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -391,7 +405,8 @@ static AnimTypeClass const BurnMed(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -415,7 +430,8 @@ static AnimTypeClass const BurnBig(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0018,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -443,7 +459,8 @@ static AnimTypeClass const OnFireSmall(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -467,7 +484,8 @@ static AnimTypeClass const OnFireMed(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -491,7 +509,8 @@ static AnimTypeClass const OnFireBig(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0018,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -518,7 +537,8 @@ static AnimTypeClass const FlameN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	true, 									// Is this the first of eight directional animations?
+	FACING_N,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -542,7 +562,8 @@ static AnimTypeClass const FlameNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NW,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -566,7 +587,8 @@ static AnimTypeClass const FlameW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_W,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -590,7 +612,8 @@ static AnimTypeClass const FlameSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SW,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -614,7 +637,8 @@ static AnimTypeClass const FlameS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_S,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -638,7 +662,8 @@ static AnimTypeClass const FlameSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SE,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -662,7 +687,8 @@ static AnimTypeClass const FlameE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_E,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -686,7 +712,8 @@ static AnimTypeClass const FlameNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NE,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -713,7 +740,8 @@ static AnimTypeClass const ChemN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	true, 									// Is this the first of eight directional animations?
+	FACING_N,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -737,7 +765,8 @@ static AnimTypeClass const ChemNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NW,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -761,7 +790,8 @@ static AnimTypeClass const ChemW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_W,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -785,7 +815,8 @@ static AnimTypeClass const ChemSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SW,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -809,7 +840,8 @@ static AnimTypeClass const ChemS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_S,								// Direction of this animation if it is directional.
+	true,										// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -833,7 +865,8 @@ static AnimTypeClass const ChemSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SE,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -857,7 +890,8 @@ static AnimTypeClass const ChemE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_E,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -881,7 +915,8 @@ static AnimTypeClass const ChemNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NE,								// Direction of this animation if it is directional.
+	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -905,7 +940,8 @@ static AnimTypeClass const Grenade(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -929,7 +965,8 @@ static AnimTypeClass const FBall1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -953,7 +990,8 @@ static AnimTypeClass const Frag1(
 	true, 									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -977,7 +1015,8 @@ static AnimTypeClass const Frag3(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1001,7 +1040,8 @@ static AnimTypeClass const VehHit1(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1025,7 +1065,8 @@ static AnimTypeClass const VehHit2(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1049,7 +1090,8 @@ static AnimTypeClass const VehHit3(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1073,7 +1115,8 @@ static AnimTypeClass const ArtExp1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1097,7 +1140,8 @@ static AnimTypeClass const Napalm1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1121,7 +1165,8 @@ static AnimTypeClass const Napalm2(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1145,7 +1190,8 @@ static AnimTypeClass const Napalm3(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1169,7 +1215,8 @@ static AnimTypeClass const SmokePuff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1193,7 +1240,8 @@ static AnimTypeClass const Piff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1217,7 +1265,8 @@ static AnimTypeClass const PiffPiff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1241,7 +1290,8 @@ static AnimTypeClass const Fire3(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1265,7 +1315,8 @@ static AnimTypeClass const Fire1(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1289,7 +1340,8 @@ static AnimTypeClass const Fire4(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1313,7 +1365,8 @@ static AnimTypeClass const Fire2(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1337,7 +1390,8 @@ static AnimTypeClass const OilFieldBurn(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1361,7 +1415,8 @@ static AnimTypeClass const Gunfire(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1386,7 +1441,8 @@ static AnimTypeClass const E1RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	28,										// Starting frame number.
@@ -1409,7 +1465,8 @@ static AnimTypeClass const E1RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	24,										// Starting frame number.
@@ -1432,7 +1489,8 @@ static AnimTypeClass const E1RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	16,										// Starting frame number.
@@ -1455,7 +1513,8 @@ static AnimTypeClass const E1RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	20,										// Starting frame number.
@@ -1479,7 +1538,8 @@ static AnimTypeClass const E2RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	28,										// Starting frame number.
@@ -1502,7 +1562,8 @@ static AnimTypeClass const E2RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	24,										// Starting frame number.
@@ -1525,7 +1586,8 @@ static AnimTypeClass const E2RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	16,										// Starting frame number.
@@ -1549,7 +1611,8 @@ static AnimTypeClass const E2RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	20,										// Starting frame number.
@@ -1573,7 +1636,8 @@ static AnimTypeClass const E3RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	28,										// Starting frame number.
@@ -1597,7 +1661,8 @@ static AnimTypeClass const E3RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	24,										// Starting frame number.
@@ -1621,7 +1686,8 @@ static AnimTypeClass const E3RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	16,										// Starting frame number.
@@ -1645,7 +1711,8 @@ static AnimTypeClass const E3RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	20,										// Starting frame number.
@@ -1669,7 +1736,8 @@ static AnimTypeClass const E4RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	28,										// Starting frame number.
@@ -1693,7 +1761,8 @@ static AnimTypeClass const E4RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	24,										// Starting frame number.
@@ -1717,7 +1786,8 @@ static AnimTypeClass const E4RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	16,										// Starting frame number.
@@ -1741,7 +1811,8 @@ static AnimTypeClass const E4RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	30,										// Delay between frames.
 	20,										// Starting frame number.
@@ -1766,7 +1837,8 @@ static AnimTypeClass const SmokeM(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1793,7 +1865,8 @@ static AnimTypeClass const GUNN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	true, 									// Is this the first of eight directional animations?
+	FACING_N,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -1817,7 +1890,8 @@ static AnimTypeClass const GUNNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NW,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	6,										// Starting frame number.
@@ -1841,7 +1915,8 @@ static AnimTypeClass const GUNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_W,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	12,										// Starting frame number.
@@ -1865,7 +1940,8 @@ static AnimTypeClass const GUNSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SW,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	18,										// Starting frame number.
@@ -1889,7 +1965,8 @@ static AnimTypeClass const GUNS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_S,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	24,										// Starting frame number.
@@ -1913,7 +1990,8 @@ static AnimTypeClass const GUNSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_SE,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	30,										// Starting frame number.
@@ -1937,7 +2015,8 @@ static AnimTypeClass const GUNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_E,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	36,										// Starting frame number.
@@ -1961,7 +2040,8 @@ static AnimTypeClass const GUNNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NE,								// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	42,										// Starting frame number.
@@ -1985,7 +2065,8 @@ static AnimTypeClass const IonCannon(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2009,7 +2090,8 @@ static AnimTypeClass const AtomBomb(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2033,7 +2115,8 @@ static AnimTypeClass const AtomDoor(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2057,7 +2140,8 @@ static AnimTypeClass const CDeviator(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2081,7 +2165,8 @@ static AnimTypeClass const CDollar(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2105,7 +2190,8 @@ static AnimTypeClass const CEarth(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2129,7 +2215,8 @@ static AnimTypeClass const CEmpulse(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2153,7 +2240,8 @@ static AnimTypeClass const CInvun(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2177,7 +2265,8 @@ static AnimTypeClass const CMine(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2201,7 +2290,8 @@ static AnimTypeClass const CRapid(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2225,7 +2315,8 @@ static AnimTypeClass const CStealth(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2249,7 +2340,8 @@ static AnimTypeClass const CMissile(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	2,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2273,7 +2365,8 @@ static AnimTypeClass const MoveFlash(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2297,7 +2390,8 @@ static AnimTypeClass const ChemBall(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	1,										// Delay between frames.
 	0,										// Starting frame number.
@@ -2322,7 +2416,8 @@ static AnimTypeClass const Squishy(
 	false,									// Sticks to unit in square?
 	true,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
-	false,									// Is this the first of eight directional animations?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
 	0x40,									// Delay between frames.
 	0,										// Starting frame number.
@@ -2453,8 +2548,8 @@ AnimTypeClass const * const AnimTypeClass::Pointers[ANIM_COUNT] = {
  *   08/23/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int biggest, TransType trans,
-		bool isnormal, bool isscorcher, bool iscrater, bool issticky, bool ground,
-		bool isflame, bool isdirectional, unsigned int damage,
+		bool isnormal, bool isscorcher, bool iscrater, bool issticky, bool ground, bool isflame,
+		FacingType facing, bool isdirectionalrefresh, unsigned int damage,
 		int delaytime, int start, int loopstart, int loopend, int stages, int loops,
 		VocType sound, AnimType chainto) :
 	ObjectTypeClass(true, false, false, true, false, false, true, true, TXT_NONE, name, ARMOR_NONE, 0)
@@ -2472,7 +2567,8 @@ AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int bigg
 	IsNormalized = isnormal;
 	IsScorcher = isscorcher;
 	IsSticky = issticky;
-	IsDirectional = isdirectional;
+	Facing = facing;
+	IsDirectionalRefresh = isdirectionalrefresh;
 	Translucency = trans;
 	LoopEnd = loopend;
 	LoopStart = loopstart;

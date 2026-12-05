@@ -75,6 +75,7 @@ static UnitTypeClass const UnitVisceroid(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -143,6 +144,7 @@ static UnitTypeClass const UnitFTank(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		true, 			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -209,6 +211,7 @@ static UnitTypeClass const UnitSTank(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		true, 			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -275,6 +278,7 @@ static UnitTypeClass const UnitLTank(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -341,6 +345,7 @@ static UnitTypeClass const UnitMTank(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -407,6 +412,7 @@ static UnitTypeClass const UnitHTank(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		true, 			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -473,6 +479,7 @@ static UnitTypeClass const UnitMHQ(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -541,6 +548,7 @@ static UnitTypeClass const UnitHover(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -608,6 +616,7 @@ static UnitTypeClass const UnitSSM(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		true, 			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -675,6 +684,7 @@ static UnitTypeClass const UnitArty(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -741,6 +751,7 @@ static UnitTypeClass const UnitHarvester(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -809,6 +820,7 @@ static UnitTypeClass const UnitMCV(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -876,6 +888,7 @@ static UnitTypeClass const UnitJeep(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -942,6 +955,7 @@ static UnitTypeClass const UnitBuggy(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -1008,6 +1022,7 @@ static UnitTypeClass const UnitBike(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -1078,6 +1093,7 @@ static UnitTypeClass const UnitMLRS(
 		true, 			// Is it equipped with a combat turret?
 		true, 			// Does this unit have a special active state when a target is in range?
 		true, 			// Fires multiple shots in quick succession?
+		true, 			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -1145,6 +1161,7 @@ static UnitTypeClass const UnitAPC(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true, 			// Can it be repaired in a repair facility?
 		true, 			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -1212,6 +1229,7 @@ static UnitTypeClass const UnitGunBoat(
 		true, 			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		true, 			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		true, 			// Is there a crew inside?
@@ -1279,6 +1297,7 @@ static UnitTypeClass const UnitTric(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -1338,6 +1357,7 @@ static UnitTypeClass const UnitTrex(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -1397,6 +1417,7 @@ static UnitTypeClass const UnitRapt(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -1456,6 +1477,7 @@ static UnitTypeClass const UnitSteg(
 		false,			// Is it equipped with a combat turret?
 		false,			// Does this unit have a special active state when a target is in range?
 		false,			// Fires multiple shots in quick succession?
+		false,			// Do this unit's projectiles fly upwards when fired?
 		true,				// Can it be repaired in a repair facility?
 		false,			// Can the player construct or order this unit?
 		false,			// Is there a crew inside?
@@ -1561,6 +1583,7 @@ UnitTypeClass::UnitTypeClass(UnitType type,
 				bool is_turret_equipped,
 				bool is_active_targeter,
 				bool is_twoshooter,
+				bool is_ballistic_aim,
 				bool is_repairable,
 				bool is_buildable,
 				bool is_crew,
@@ -1617,6 +1640,7 @@ UnitTypeClass::UnitTypeClass(UnitType type,
 										is_twoshooter,
 										is_turret_equipped,
 										is_active_targeter,
+										is_ballistic_aim,
 										is_repairable,
 										is_buildable,
 										is_crew,
