@@ -353,3 +353,4 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * When theater-specific graphics for overlay, structure or terrain types are not found, the game now tries to load theater-neutral fallback graphics.
 * Fixed radar activation and deactivation animations going too fast. They now go at a rate determined by the game speed.
 * Fixed the lack of radar shutdown animation when the player loses their Communications Center.
+* Fixed the diagonals on range calculation. The range calculation is still octagonal, but now at least it's a regular octagon.

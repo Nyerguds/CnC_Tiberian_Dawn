@@ -2569,8 +2569,12 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 		bullet->Assign_Target(target);
 		bullet->Set_Payback(this);
 		bullet->Strength = weapon->Attack;
-		// Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
-		// Add actual range as max scatter range, to fix attacks against buildings falling short.
+		/*
+		**	Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
+		**	Add actual range as max scatter range, to fix attacks against buildings falling short.
+		**	The real origin is also given, to avoid more South Advantage nonsense.
+		*/
+		bullet->RealOrigin = Coord;
 		bullet->MaxScatterRange = Weapon_Range(which, true, target);
 
 		/*

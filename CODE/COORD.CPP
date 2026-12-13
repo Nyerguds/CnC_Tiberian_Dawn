@@ -578,3 +578,115 @@ void Move_Point(short &x, short &y, register DirType dir, unsigned short distanc
 //	asm add [word ptr start+2],ax
 
 }
+
+
+/***********************************************************************************************
+ * Distance -- Finds the distance between two arbitrary points.                                *
+ *                                                                                             *
+ *    This finds the (Dragon Strike) distance between two arbitrary points in flat space.      *
+ *    It does this by adding 1/2 the smaller absolute axis difference to the other absolute    *
+ *    axis distance. The result is rough but quick to calculate.                               *
+ *                                                                                             *
+ * INPUT:   x1,y1 -- Coordinate location for point 1.                                          *
+ *                                                                                             *
+ *          x2,y2 -- Coordinate location for point 2.                                          *
+ *                                                                                             *
+ * OUTPUT:  Returns with the rough distance between the two points. The value returned is      *
+ *          expressed in the same units as the parameters were specified in.                   *
+ *                                                                                             *
+ * WARNINGS:   When this is used for range calculations, the actual shape of the range         *
+ *             produced by this is octagonal, not circular.                                    *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/27/1994 JLB : Created.                                                                 *
+ *   09/30/1996 JLB : Converted to c++                                                         *
+ *=============================================================================================*/
+int Distance(int x1, int y1, int x2, int y2)
+{
+	// Nyerguds's C&C Patch Project v1.04: Migrated RA version of Distance function.
+	int diff1 = y1 - y2;
+	if (diff1 < 0) diff1 = -diff1;
+	int diff2 = x1 - x2;
+	if (diff2 < 0) diff2 = -diff2;
+#ifdef NYERPATCH_OBSOLETE
+	if (diff1 > diff2) {
+		return(diff1 + (diff2/2));
+	}
+	return(diff2 + (diff1/2));
+#endif
+	// Nyerguds's C&C Patch Project v1.04: Corrected diagonals on range calculation.
+	if (diff1 > diff2) {
+    		return(diff1 + (((long)diff2 * 0x1A83L) >> 14));
+	}
+	return(diff2 + (((long)diff1 * 0x1A83L) >> 14));
+}
+
+
+/***********************************************************************************************
+ * Distance -- Determines the lepton distance between two coordinates.                         *
+ *                                                                                             *
+ *    This routine is used to determine the distance between two coordinates. It uses the      *
+ *    Dragon Strike method of distance determination and thus it is very fast.                 *
+ *                                                                                             *
+ * INPUT:   coord1   -- First coordinate.                                                      *
+ *                                                                                             *
+ *          coord2   -- Second coordinate.                                                     *
+ *                                                                                             *
+ * OUTPUT:  Returns the lepton distance between the two coordinates.                           *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/27/1994 JLB : Created.                                                                 *
+ *=============================================================================================*/
+#ifdef NYERPATCH_OBSOLETE
+// Replaced, because it uses inline assembly instead of C++.
+int Distance_Coord(COORDINATE coord1, COORDINATE coord2);
+#pragma aux Distance_Coord parm [eax] [ebx] \
+	modify [edx ebx] \
+	value [eax]		= 				\
+	"mov	dx,ax"			\
+	"sub	dx,bx"			\
+	"jg	okx"				\
+	"neg	dx"				\
+	"okx:"					\
+	"shr	eax,16"			\
+	"shr	ebx,16"			\
+	"sub	ax,bx"			\
+	"jg	oky"				\
+	"neg	ax"				\
+	"oky:"					\
+	"cmp	ax,dx"			\
+	"jg	ok"				\
+	"xchg	ax,dx"			\
+	"ok:"						\
+	"shr	dx,1"				\
+	"add	ax,dx"
+#endif
+
+int Distance(COORDINATE coord1, COORDINATE coord2)
+{
+	return(Distance(Coord_X(coord1), Coord_Y(coord1), Coord_X(coord2), Coord_Y(coord2)));
+}
+
+
+/***********************************************************************************************
+ * Distance -- Determines the cell distance between two cells.                                 *
+ *                                                                                             *
+ *    Use this routine to determine the distance between the two cells specified. The distance *
+ *    is returned in cells.                                                                    *
+ *                                                                                             *
+ * INPUT:   cell1, cell2   -- The two cells to determine the distance between.                 *
+ *                                                                                             *
+ * OUTPUT:  Returns with the distance between the two cells in units of cell size.             *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/23/1994 JLB : Created.                                                                 *
+ *=============================================================================================*/
+int Distance(CELL coord1, CELL coord2)
+{
+	return(Distance(Cell_X(coord1), Cell_Y(coord1), Cell_X(coord2), Cell_Y(coord2)));
+}
+

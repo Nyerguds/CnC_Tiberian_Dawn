@@ -2932,3 +2932,27 @@ ObjectClass * CellClass::Cell_Occupier(void) const
 
 	return(ptr);
 }
+
+
+/***********************************************************************************************
+ * CellClass::Cell_Number -- Returns the cell ID number for this cell object.                  *
+ *                                                                                             *
+ *    Call this routine if you wish to determine what the cell number ID is for the currrent   *
+ *    cell object. This ID number is the index number into the cell array.                     *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns with the cell number for this cell object.                                 *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   03/19/1995 JLB : Created.                                                                 *
+ *=============================================================================================*/
+CELL CellClass::Cell_Number(void) const
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("CELL CellClass::Cell_Number(void) const");
+#endif
+	return(Map.ID(this));
+}

@@ -117,6 +117,7 @@ BulletClass::BulletClass(void) :
 	CCDebugFunc("BulletClass::BulletClass(void)");
 #endif
 	Payback = TARGET_NONE;
+	Owner = HOUSE_NONE;
 	IsToAnimate = false;
 	Altitude = 0;
 	Riser = 0;
@@ -124,6 +125,8 @@ BulletClass::BulletClass(void) :
 	Strength = 0;
 	IsLocked = true;
 	IsInaccurate = false;
+	RealOrigin = 0;
+	MaxScatterRange = 0;
 }
 
 
@@ -214,10 +217,13 @@ BulletClass::BulletClass(BulletType id) :
 	IsLocked = true;
 //	IsLocked = false;
 	IsToAnimate = false;
+	Owner = HOUSE_NONE;
 	Payback = TARGET_NONE;
 	Riser = 0;
 	Strength = Class->MaxStrength;
 	TarCom = TARGET_NONE;
+	RealOrigin = 0;
+	MaxScatterRange = 0;
 }
 
 
@@ -699,8 +705,18 @@ bool BulletClass::Unlimbo(COORDINATE coord, DirType dir)
 		**	turrets or anti-tank missiles are fired at infantry. Indirect
 		**	fire is inherently inaccurate.
 		*/
+		WarheadType wh = Class->Warhead;
 		if (IsInaccurate || Class->IsInaccurate ||
-			((Is_Target_Cell(TarCom) || Is_Target_Infantry(TarCom)) && (Class->Warhead == WARHEAD_AP || Class->IsFueled))) {
+			((Is_Target_Cell(TarCom) || Is_Target_Infantry(TarCom)) && ((wh != WARHEAD_NONE && Warheads[wh].IsInfantryInaccurate) || Class->IsFueled))) {
+
+			/*
+			**	Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
+			**	If a real origin was provided, use that, so the north shift does not affect this.
+			*/
+			COORDINATE origin = coord;
+			if (RealOrigin != 0) {
+				origin = RealOrigin;
+			}
 
 			/*
 			**	Inaccuracy for low velocity or homing projectiles manifests itself as a standard
@@ -708,11 +724,11 @@ bool BulletClass::Unlimbo(COORDINATE coord, DirType dir)
 			**	just overshoot the target by extending the straight line flight.
 			*/
 			if (Class->IsHoming || Class->IsArcing) {
-				int scatterdist = ::Distance(coord, tcoord)/3;
+				int scatterdist = ::Distance(origin, tcoord)/3;
 				scatterdist = MIN(scatterdist, 0x0200);
 
 				if (*this == BULLET_GRENADE) {
-					scatterdist = ::Distance(coord, tcoord)/4;
+					scatterdist = ::Distance(origin, tcoord)/4;
 					scatterdist = MIN(scatterdist, 0x0080);
 				}
 
@@ -728,9 +744,9 @@ bool BulletClass::Unlimbo(COORDINATE coord, DirType dir)
 			// Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
 			// Add actual range as max scatter range, to fix attacks against buildings falling short.
 			if (MaxScatterRange) {
-				int overflow = Distance(tcoord) - MaxScatterRange;
+				int overflow = ::Distance(origin, tcoord) - MaxScatterRange;
 				if (overflow > 0) {
-					tcoord = Coord_Move(tcoord, ::Direction(tcoord, Coord), overflow);
+					tcoord = Coord_Move(tcoord, ::Direction(tcoord, origin), overflow);
 				}
 			}
 		}

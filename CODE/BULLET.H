@@ -74,9 +74,16 @@ class BulletClass :	public ObjectClass,
 		FacingClass PrimaryFacing;
 
 		/*
+		**	Real origin of the fired projectile, to accurately determine the scatter distance.
+		**	This prevents the north perspective shift from influencing the scatter range.
 		**	Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
+		*/
+		int RealOrigin;
+
+		/*
 		**	Maximum range this bullet can go when fired at a specific target.
 		**	This value is used to limit the scatter distance.
+		**	Nyerguds's C&C Patch Project v1.04: Fix grenade range vs buildings falling short.
 		*/
 		int MaxScatterRange;
 

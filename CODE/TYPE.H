@@ -153,16 +153,23 @@ class WarheadTypeClass
 		bool IsTiberiumDestroyer;
 
 		/*
+		**	Is this warhead inherently inaccurate versus infantry? Such warheads
+		**	also get inaccuracy applied when targeted at bare map cells.
+		**	Nyerguds's C&C Patch Project v1.04: Migrate exceptions to stats.
+		*/
+		bool IsInfantryInaccurate;
+
+		// Nyerguds's TUC Quick Fix Patch v1.03: warheads
+		// Allow 100% values in warheads.
+		/*
 		**	The warhead damage is reduced depending on the the type of armor the
 		**	defender has. This table is what gives weapons their "character".
 		*/
-		// Nyerguds's TUC Quick Fix Patch v1.03: warheads
-		// Allow 100% values in warheads.
 		unsigned short Modifier[ARMOR_COUNT];
 
 		/*
-		**	Nyerguds's C&C Patch Project v1.04: Infantry death anims.
 		**	Which infantry death animation should this use?
+		**	Nyerguds's C&C Patch Project v1.04: Infantry death anims.
 		*/
 		DeathType InfantryDeath;
 };
