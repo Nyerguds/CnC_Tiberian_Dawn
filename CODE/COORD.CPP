@@ -584,8 +584,9 @@ void Move_Point(short &x, short &y, register DirType dir, unsigned short distanc
  * Distance -- Finds the distance between two arbitrary points.                                *
  *                                                                                             *
  *    This finds the (Dragon Strike) distance between two arbitrary points in flat space.      *
- *    It does this by adding 1/2 the smaller absolute axis difference to the other absolute    *
- *    axis distance. The result is rough but quick to calculate.                               *
+ *    It does this by adding (sqrt(2) - 1) times the smaller absolute axis difference to       *
+ *    the other absolute axis distance. The result is octangular rather than round, but        *
+ *    quick to calculate.                                                                      *
  *                                                                                             *
  * INPUT:   x1,y1 -- Coordinate location for point 1.                                          *
  *                                                                                             *
@@ -600,8 +601,9 @@ void Move_Point(short &x, short &y, register DirType dir, unsigned short distanc
  * HISTORY:                                                                                    *
  *   05/27/1994 JLB : Created.                                                                 *
  *   09/30/1996 JLB : Converted to c++                                                         *
+ *   12/13/2026 MM  : Adjusted correction from .5 to value closer to real (sqrt(2) - 1).       *
  *=============================================================================================*/
-int Distance(int x1, int y1, int x2, int y2)
+int Distance(short x1, short y1, short x2, short y2)
 {
 	// Nyerguds's C&C Patch Project v1.04: Migrated RA version of Distance function.
 	int diff1 = y1 - y2;
@@ -614,13 +616,22 @@ int Distance(int x1, int y1, int x2, int y2)
 	}
 	return(diff2 + (diff1/2));
 #endif
-	// Nyerguds's C&C Patch Project v1.04: Corrected diagonals on range calculation.
+	/*
+	**	Nyerguds's C&C Patch Project v1.04: Corrected diagonals on Distance calculation.
+	**	The correct formula is to multiply the smallest part by [sqrt(2) - 1], or 0.414213562373,
+	**	but the original code simplified that to "multiplying by 0.5" (as "/2"). This fix gives a
+	**	better approximation, by multiplying by 0x3505 and then dividing by 0x8000 (as ">> 15").
+	**	The result, 0.414215087891, is accurate to five decimal places, which should be enough.
+	*/
 	if (diff1 > diff2) {
-    		return(diff1 + (((long)diff2 * 0x1A83L) >> 14));
+		return(diff1 + (((unsigned long)diff2 * 0x3505L) >> 15));
 	}
-	return(diff2 + (((long)diff1 * 0x1A83L) >> 14));
+	return(diff2 + (((unsigned long)diff1 * 0x3505L) >> 15));
 }
 
+int Distance(int x1, int y1, int x2, int y2) {
+	return(Distance((short)min(x1, 0x7FFF), (short)min(y1, 0x7FFF), (short)min(x2, 0x7FFF), (short)min(y2, 0x7FFF)));
+}
 
 /***********************************************************************************************
  * Distance -- Determines the lepton distance between two coordinates.                         *
@@ -666,7 +677,7 @@ int Distance_Coord(COORDINATE coord1, COORDINATE coord2);
 
 int Distance(COORDINATE coord1, COORDINATE coord2)
 {
-	return(Distance(Coord_X(coord1), Coord_Y(coord1), Coord_X(coord2), Coord_Y(coord2)));
+	return(Distance(SCoord_X(coord1), SCoord_Y(coord1), SCoord_X(coord2), SCoord_Y(coord2)));
 }
 
 
@@ -687,6 +698,6 @@ int Distance(COORDINATE coord1, COORDINATE coord2)
  *=============================================================================================*/
 int Distance(CELL coord1, CELL coord2)
 {
-	return(Distance(Cell_X(coord1), Cell_Y(coord1), Cell_X(coord2), Cell_Y(coord2)));
+	return(Distance(SCell_X(coord1), SCell_Y(coord1), SCell_X(coord2), SCell_Y(coord2)));
 }
 

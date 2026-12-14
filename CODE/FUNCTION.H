@@ -733,8 +733,12 @@ inline CELL XY_Cell(int x, int y) {return ((CELL)(((y)<<MAP_CELL_MAX_X_BITS)|(x)
 inline COORDINATE XY_Coord(int x, int y) {return ((COORDINATE)MAKE_LONG(y, x));}
 inline int Coord_X(COORDINATE coord) {return (short)(LOW_WORD(coord));}
 inline int Coord_Y(COORDINATE coord) {return (short)(HIGH_WORD(coord));}
+inline short SCoord_X(COORDINATE coord) {return (short)(LOW_WORD(coord));}
+inline short SCoord_Y(COORDINATE coord) {return (short)(HIGH_WORD(coord));}
 inline int Cell_X(CELL cell) {return (int)(((unsigned)cell) & MAP_CELL_X_MASK);}
 inline int Cell_Y(CELL cell) {return (int)(((unsigned)cell) >> MAP_CELL_MAX_X_BITS);}
+inline short SCell_X(CELL cell) {return (short)(((unsigned)cell) & MAP_CELL_X_MASK);}
+inline short SCell_Y(CELL cell) {return (short)(((unsigned)cell) >> MAP_CELL_MAX_X_BITS);}
 inline COORDINATE Coord_Center(int cellsx, int cellsy) {return ((COORDINATE)MAKE_LONG((cellsy << 7) - (cellsy % 2 ? 0 : 1), (cellsx << 7)  - (cellsx % 2 ? 0 : 1)));}
 inline int Dir_Diff(DirType dir1, DirType dir2) {return (int)(*((signed char*)&dir2) - *((signed char*)&dir1));}
 inline CELL Coord_XLepton(COORDINATE coord) {return (CELL)(*((unsigned char*)&coord));}
@@ -833,6 +837,7 @@ extern int Load_Interpolated_Palettes(char const *filename, BOOL add=FALSE);
 #define	CELL_DRAW_ONLY	2
 
 int Distance(int x1, int y1, int x2, int y2);
+int Distance(short x1, short y1, short x2, short y2);
 int Distance(COORDINATE coord1, COORDINATE coord2);
 int Distance(CELL coord1, CELL coord2);
 
