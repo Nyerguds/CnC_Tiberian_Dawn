@@ -602,6 +602,7 @@ void Move_Point(short &x, short &y, register DirType dir, unsigned short distanc
  *   05/27/1994 JLB : Created.                                                                 *
  *   09/30/1996 JLB : Converted to c++                                                         *
  *   12/13/2026 MM  : Adjusted correction from .5 to value closer to real (sqrt(2) - 1).       *
+ *   12/14/2026 MM  : Changed input type to short to enforce overflow protection.              *
  *=============================================================================================*/
 int Distance(short x1, short y1, short x2, short y2)
 {
