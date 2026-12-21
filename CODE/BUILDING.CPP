@@ -969,7 +969,9 @@ BulletClass * BuildingClass::Fire_At(TARGET target, int which)
 				}
 				anim = (AnimType)(anim + (int)Dir_Facing(direction) - (int)facing);
 			}
-			AnimClass * flash = new AnimClass(anim, Fire_Coord(which));
+			// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+			// Feed the target and color values for the laser into the anim.
+			AnimClass * flash = new AnimClass(anim, Fire_Coord(which), 0, 1, target, 0x7F, 0x7D);
 			if (flash) {
 				// If fire spreads from this animation, this object will be blamed for it.
 				flash->Set_Payback(this);
@@ -2825,6 +2827,9 @@ COORDINATE BuildingClass::Fire_Coord(int which, bool forrange, COORDINATE coords
 	// For range calculations, remove the north shift
 	if (Class->WeaponOffset && !forrange) {
 		coord = Coord_Move(coord, DIR_N, Class->WeaponOffset);
+	}
+	if (!forrange && Class->Type == STRUCT_OBELISK) {
+		coord = Coord_Move(coord, DIR_W, 0x0024);
 	}
 	if (which == 0) {
 		barrellen = Class->BarrelLengthPrimary;

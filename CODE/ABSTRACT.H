@@ -44,6 +44,7 @@ int  Distance(int x1, int y1, int x2, int y2);
 int  Distance(short x1, short y1, short x2, short y2);
 int  Distance(COORDINATE coord1, COORDINATE coord2);
 int  Distance(CELL coord1, CELL coord2);
+bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, short* buffer, int capacity, int& count);
 COORDINATE  As_Coord(TARGET target);
 
 class AbstractTypeClass;

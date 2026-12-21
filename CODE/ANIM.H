@@ -51,7 +51,7 @@ class AnimClass : public ObjectClass, private StageClass {
 		static void * AnimClass::operator new(size_t size);
 		static void AnimClass::operator delete(void *ptr);
 		AnimClass(void) : Class(0) {Owner=HOUSE_NONE;Object=0;};		// Default constructor does nothing.
-		AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay=0, unsigned char loop=1/*, bool alt=false*/);
+		AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay=0, unsigned char loop=1, TARGET target = TARGET_NONE, unsigned char colormain = 0x0F, unsigned char coloredge = 0x0F);
 		virtual ~AnimClass(void);
 		operator AnimType(void) const {return Class->Type;};
 		virtual RTTIType What_Am_I(void) const {return RTTI_ANIM;};
@@ -80,7 +80,7 @@ class AnimClass : public ObjectClass, private StageClass {
 
 		virtual void Set_Payback(TechnoClass * payback, HousesType house = HOUSE_NONE);
 		virtual void Set_Payback(TARGET payback, HousesType house = HOUSE_NONE);
-
+		virtual bool Is_Laser(void) const { return Class->IsLaser; }
 		/*
 		**	File I/O.
 		*/
@@ -120,10 +120,26 @@ class AnimClass : public ObjectClass, private StageClass {
 		*/
 		unsigned char Loops;
 
+		/*
+		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+		**	Laser target coordinates. These indicate that this animation is a laser that
+		**	just draws a beam from the animation's center coordinates to the end point.
+		*/
+		COORDINATE LaserEnd;
+
+		/*
+		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+		**	Laser colors. These indicate the edge and brighter center of the laser beams,
+		**	as palette indices.
+		*/
+		unsigned char LaserColorMain, LaserColorEdge;
+
 	protected:
 		void Middle(void);
 		void Start(void);
 		bool Object_Has_Other_Anims(ObjectClass * object, bool damaging);
+		void Get_Laser_Lines(COORDINATE source, COORDINATE dest, int& x1, int& y1, int& x1a, int& y1a, int& x1b, int& y1b, int& x2, int& y2) const;
+		void Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char centercol, unsigned char edgecol, WindowNumberType window);
 
 	private:
 		/*

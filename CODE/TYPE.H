@@ -1838,6 +1838,14 @@ class AnimTypeClass : public ObjectTypeClass
 		unsigned IsSticky:1;
 
 		/*
+		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+		**	If this is not a real animation, but instead a beam drawing from one
+		**	point to another, then this flag is enabled. This type also has a
+		**	special refresh logic.
+		*/
+		unsigned IsLaser:1;
+
+		/*
 		**	This is the type number for this animation kind. It can be used as
 		**	a unique identifier for animation types.
 		*/
@@ -1946,6 +1954,7 @@ class AnimTypeClass : public ObjectTypeClass
 							bool issticky,
 							bool ground,
 							bool isflame,
+							bool islaser,
 							FacingType facing,
 							bool isdirectionalrefresh,
 							unsigned int damage,
@@ -1960,6 +1969,7 @@ class AnimTypeClass : public ObjectTypeClass
 		virtual RTTIType  What_Am_I(void) const {return RTTI_ANIMTYPE;};
 
 		static AnimTypeClass const &  As_Reference(AnimType type) {return *Pointers[type];};
+		static AnimTypeClass const *  As_Pointer(AnimType a);
 		static void Init(TheaterType) {};
 		static void After_Init(void) {};
 		static void One_Time(void);

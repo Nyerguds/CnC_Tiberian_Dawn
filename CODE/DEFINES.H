@@ -1607,7 +1607,8 @@ typedef enum AnimType {
 	ANIM_STEG_DIE,
 	ANIM_RAPT_DIE,
 	ANIM_CHEM_BALL,				// Chemical warrior explosion.
-	ANIM_SQUISH,					// Crushed corpse. Added by Nyerguds's C&C Patch Project v1.04.
+	ANIM_SQUISH,				// Crushed corpse. Added by Nyerguds's C&C Patch Project v1.04.
+	ANIM_LASER,					// Special Laser animation. Added by Nyerguds's C&C Patch Project v1.04.
 
 	ANIM_COUNT,
 	ANIM_FIRST=0

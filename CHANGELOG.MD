@@ -153,7 +153,7 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Item lists such as the New Missions menu and the music list now support PageUp, PageDown, Home, End, and the mouse scroll wheel.
 * The prefix shown on items in the New Missions menu now always automatically matches the player set in the mission file.
 * Items in the New Missions menu now load missions for campaign side "J" too, from SCJ20EA to SCJ99EA.
-* Added proper constraint checks on the fetching of translated text from the loaded strings file; any unknown text indices now return "&lt;&lt;UNKNOWN STRING&gt;&gt;".
+* \[Internal\] Added proper constraint checks on the fetching of translated text from the loaded strings file; any unknown text indices now return "&lt;&lt;UNKNOWN STRING&gt;&gt;".
 * The behavior for computer controlled units to run from incoming threats is now enabled at BuildLevel 8, rather than at Scenario 8, making it equivalent to other difficulty increase tweaks that happen at that level.
 * Units that are damaged below 50% will not start smoking again when attacked by a weapon that deals no damage to them (e.g. tank vs Technician gun or Blossom Tree).
 * Clicking to place down a building, activating Repair or Sell mode, or clicking the icon of a charged superweapon, will now always properly cancel any other such special targeting mode if it was active, rather than setting the mouse in a strange state where multiple such modes are active at the same time. This bug caused strange behavior where you had to right-click multiple times to cancel the targeting.
@@ -354,3 +354,4 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Fixed radar activation and deactivation animations going too fast. They now go at a rate determined by the game speed.
 * Fixed the lack of radar shutdown animation when the player loses their Communications Center.
 * Fixed the diagonals on range calculation. The range calculation is still octagonal, but now at least it's a regular octagon.
+* Changed the laser beam into an animation that lasts 5 game ticks. It now also draws correctly when crossing the screen edge.

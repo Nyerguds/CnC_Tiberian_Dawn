@@ -2621,7 +2621,9 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 			}
 			// Nyerguds's C&C Patch Project v1.04: Fix double barrel units showing flash on wrong barrel.
 			// Don't call Fire_Coord() again; IsSecondShot has potentially changed. Use cached coords.
-			AnimClass * flash = new AnimClass(anim, fire_coord);
+			// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+			// Feed the target and color values for the laser into the anim.
+			AnimClass * flash = new AnimClass(anim, fire_coord, 0, 1, target, 0x7F, 0x7D);
 			if (flash) {
 				flash->Attach_To(this);
 				// If fire spreads from this animation, this unit will be blamed for it.
@@ -2642,11 +2644,13 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 			Arm = Rearm_Delay(false);
 		}
 
+#ifdef NYERPATCH_OBSOLETE
 		// Nyerguds's C&C Patch Project v1.04: Draw the laser beam in TechnoClass.
 		if (weapon->Fires == BULLET_LASER) {
 			Draw_Laser(target, which);
 			new SmudgeClass(Random_Pick(SMUDGE_SCORCH1, SMUDGE_SCORCH6), As_Coord(target) );
 		}
+#endif
 
 		/*
 		**	Firing will in all likelihood, require the unit to be redraw. Flag it to be
@@ -2677,63 +2681,6 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 	}
 
 	return(bullet);
-}
-
-
-/***********************************************************************************************
- * TechnoClass::Draw_Laser -- draws the laser beam                                             *
- *                                                                                             *
- *    This routine is called for calling the special laser beam effect when a laser            *
- *    weapon is fired.                                                                         *
- *                                                                                             *
- * INPUT:   target   -- The target to fire upon.                                               *
- *                                                                                             *
- *          which    -- Which weapon is the laser that is firing. 0=primary, 1=secondary.      *
- *                                                                                             *
- * OUTPUT:  none                                                                               *
- *                                                                                             *
- * WARNINGS:   none                                                                            *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   07/01/2025 MM : Migrated from BuildingClass::Fire_At, added directional offsets           *
- *=============================================================================================*/
-void TechnoClass::Draw_Laser(TARGET target, int which) {
-#ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void TechnoClass::Draw_Laser(TARGET target, int which)");
-#endif
-	//                                             N   NE  E   SE  S   SW  W   NW
-	static const char _nudge_x1a[FACING_COUNT] = { -1, -1,  0,  0,  1,  1,  0,  0};
-	static const char _nudge_y1a[FACING_COUNT] = {  0,  0, -1, -1,  0,  0,  1,  1};
-	static const char _nudge_x1b[FACING_COUNT] = {  1,  0,  0, -1, -1,  0,  0,  1};
-	static const char _nudge_y1b[FACING_COUNT] = {  0,  1,  1,  0,  0, -1, -1,  0};
-
-	COORDINATE source, dest;
-	source = Fire_Coord(which);
-	dest = As_Coord(target);
-	if (Map.Push_Onto_TacMap(source, dest) && SpecialDialog == SDLG_NONE) {
-		int x1,y1,x1a,y1a,x1b,y1b,x2,y2;
-		Map.Coord_To_Pixel(source, x1, y1);
-		Map.Coord_To_Pixel(dest, x2, y2);
-		x1 += Map.TacPixelX;
-		y1 += Map.TacPixelY;
-		x2 += Map.TacPixelX;
-		y2 += Map.TacPixelY;
-		x1a = x1b = x1;
-		y1a = y1b = y1;
-		// Spread out the beam according to the direction of the target so it always looks nice.
-		FacingType facing = Facing_To_8((DirType)Desired_Facing8(x1, y1, x2, y2));
-		x1a += _nudge_x1a[facing];
-		y1a += _nudge_y1a[facing];
-		x1b += _nudge_x1b[facing];
-		y1b += _nudge_y1b[facing];
-		Set_Logic_Page(SeenBuff);
-		// Should technically check if the extra lines are inside TacMap too...
-		LogicPage->Draw_Line(x1a, y1a, x2, y2, 0x7D);
-		LogicPage->Draw_Line(x1b, y1b, x2, y2, 0x7D);
-		LogicPage->Draw_Line(x1, y1, x2, y2, 0x7F);
-		Delay(1);	// Make sure line is visible briefly
-		Map.Flag_To_Redraw(true);
-	}
 }
 
 

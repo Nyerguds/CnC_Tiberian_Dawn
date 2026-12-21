@@ -554,7 +554,7 @@ static BuildingTypeClass const ClassObelisk(
 	0,											// POWER:		Power points required.
 	150,										// DRAIN:		Power points required.
 //	BSIZE_12, 								// SIZE:			Building size.
-	0xA8,										// Weapon perspective offset from body towards the north.
+	0xC4,										// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths.
 	NULL,										// Preferred exit cell list.
 	(short const *)List12_01,			// OCCUPYLIST:	List of active foundation squares.

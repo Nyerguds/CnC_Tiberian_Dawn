@@ -2027,6 +2027,27 @@ bool DisplayClass::Coord_To_Pixel(COORDINATE coord, int &x, int &y)
 }
 
 
+/*
+** Cohen-Sutherland clipping region codes.
+*/
+enum {
+	CLIP_INSIDE = 0,
+	CLIP_LEFT   = 1,
+	CLIP_RIGHT  = 2,
+	CLIP_TOP    = 4,
+	CLIP_BOTTOM = 8
+};
+
+static int TacMap_OutCode(int x, int y, int left, int right, int top, int bottom)
+{
+	int code = 0;
+	if (x < left)   code |= CLIP_LEFT;
+	if (x > right)  code |= CLIP_RIGHT;
+	if (y < top)    code |= CLIP_TOP;
+	if (y > bottom) code |= CLIP_BOTTOM;
+	return code;
+}
+
 /***********************************************************************************************
  * DisplayClass::Push_Onto_TacMap -- Moves x & y coords to being on tactical map               *
  *                                                                                             *
@@ -2056,10 +2077,11 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 	int x2 = Coord_X(dest);
 	int y2 = Coord_Y(dest);
 	int left = Coord_X(TacticalCoord);
-	int right = Coord_X(TacticalCoord) + TacLeptonWidth;
+	int right = left + TacLeptonWidth - 1;
 	int top = Coord_Y(TacticalCoord);
-	int bottom = Coord_Y(TacticalCoord) + TacLeptonHeight;
+	int bottom = top + TacLeptonHeight - 1;
 
+#ifdef NYERPATCH_OBSOLETE
 	if (x1 < left && x2 < left) return(false);
 	if (x1 > right && x2 > right) return(false);
 	if (y1 < top && y2 < top) return(false);
@@ -2073,6 +2095,80 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 	source = XY_Coord(x1, y1);
 	dest = XY_Coord(x2, y2);
 	return(true);
+#endif
+
+	/*
+	** Clip the line against the tactical viewport.
+	*/
+	int code1 = TacMap_OutCode(x1, y1, left, right, top, bottom);
+	int code2 = TacMap_OutCode(x2, y2, left, right, top, bottom);
+	bool accept = false;
+	for (;;) {
+		if ((code1 | code2) == 0) {
+			/*
+			**	Both endpoints are inside; accept and exit loop.
+			*/
+			accept = true;
+			break;
+		} else if ((code1 & code2) != 0) {
+			/*
+			**	Both endpoints are outside on the same side.
+			**	The line cannot intersect the viewport.
+			*/
+			return(false);
+		}
+
+		/*
+		** Select whichever endpoint is outside.
+		*/
+		int code = code1 ? code1 : code2;
+
+		int x = 0;
+		int y = 0;
+
+		/*
+		** Calculate the actual intersection with the
+		** appropriate viewport boundary.
+		*/
+		if (code & CLIP_TOP) {
+			y = top;
+			x = x1 + (int)(((long)(x2 - x1) * (top - y1)) / (y2 - y1));
+		}
+		else if (code & CLIP_BOTTOM) {
+			y = bottom;
+			x = x1 + (int)(((long)(x2 - x1) * (bottom - y1)) / (y2 - y1));
+		}
+		else if (code & CLIP_RIGHT) {
+			x = right;
+			y = y1 + (int)(((long)(y2 - y1) * (right - x1)) / (x2 - x1));
+		}
+		else if (code & CLIP_LEFT) {
+			x = left;
+			y = y1 + (int)(((long)(y2 - y1) * (left - x1)) / (x2 - x1));
+		}
+
+		/*
+		** Replace the outside endpoint with the intersection.
+		*/
+		if (code == code1) {
+			x1 = x;
+			y1 = y;
+			code1 = TacMap_OutCode(x1, y1, left, right, top, bottom);
+		} else {
+			x2 = x;
+			y2 = y;
+			code2 = TacMap_OutCode(x2, y2, left, right, top, bottom);
+		}
+	}
+
+	/*
+	** Both endpoints now describe the clipped line.
+	*/
+	if (accept) {
+		source = XY_Coord(x1, y1);
+		dest   = XY_Coord(x2, y2);
+	}
+	return(accept);
 }
 
 
@@ -3194,7 +3290,7 @@ void DisplayClass::Refresh_Band(void)
 }
 
 /***********************************************************************************************
- * DisplayClass::Refresh_Pan -- Causes all cells under the pan indicator to be redrawn.        *
+ * DisplayClass::Refresh_Pan -- Causes the cells under the pan indicator line to be redrawn.   *
  *                                                                                             *
  * INPUT:   none                                                                               *
  *                                                                                             *
@@ -3214,13 +3310,39 @@ void DisplayClass::Refresh_Pan(bool force)
 	if (Options.ShowPanScrollLine && (IsPanDrag || force)) {
 
 		/*
-		**	In pan mode, mark all cells under the "pan area" to be
-		**	redrawn.
+		**	In pan mode, mark the cells under the indicator line to be redrawn.
 		*/
-		int x1 = PanX+TacPixelX;
-		int y1 = PanY+TacPixelY;
-		int x2 = NewPanX+TacPixelX;
-		int y2 = NewPanY+TacPixelY;
+		int x1,y1, x2,y2;
+		CELL cell;
+/*
+		// Experimental. Doesn't seem to function right so far. The Build_Line_Overlap_List might need adjusting.
+		static short OverlapLine[64 + 1];
+		int count = 0;
+		short const *list = &OverlapLine[0];
+		// convert from screen pixels to absolute coords
+		COORDINATE p1 = Pixel_To_Coord(PanX, PanY);
+		COORDINATE p2 = Pixel_To_Coord(NewPanX, NewPanY);
+		// convert from screen coords to absolute pixels
+		x1 = Lepton_To_Pixel(Coord_X(p1));
+		y1 = Lepton_To_Pixel(Coord_Y(p1));
+		x2 = Lepton_To_Pixel(Coord_X(p2));
+		y2 = Lepton_To_Pixel(Coord_Y(p2));
+		// Build an overlap list for the line.
+		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, OverlapLine, sizeof(OverlapLine) / sizeof(short), count)) {
+			cell = Coord_Cell(p1);
+			while (*list != REFRESH_EOL) {
+				CELL newcell = cell + *list++;
+				if ((unsigned)newcell < MAP_CELL_TOTAL) {
+					(*this)[newcell].Redraw_Objects();
+				}
+			}
+		} else {
+*/
+		// brute force it for the whole square.
+		x1 = PanX+TacPixelX;
+		y1 = PanY+TacPixelY;
+		x2 = NewPanX+TacPixelX;
+		y2 = NewPanY+TacPixelY;
 
 		if (x1 > x2) {
 			int temp = x1;
@@ -3233,7 +3355,6 @@ void DisplayClass::Refresh_Pan(bool force)
 			y2 = temp;
 		}
 
-		CELL cell;
 		for (int y = y1; y <= y2+CELL_PIXEL_H; y += CELL_PIXEL_H) {
 			for (int x = x1; x <= x2+CELL_PIXEL_W; x += CELL_PIXEL_W) {
 				cell = Click_Cell_Calc(Bound(x, 0, TacPixelX+Lepton_To_Pixel(TacLeptonWidth)), y);

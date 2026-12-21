@@ -280,7 +280,7 @@ bool Sound_Effect(VocType voc, COORDINATE coord, int variation)
 		} else {
 			distance = OFFSCREEN_VOLUME	- (distance * (OFFSCREEN_VOLUME - MIN_VOLUME) / FADE_DISTANCE);
 		}
-#ifdef OBSOLETE_NYERPATCH
+#ifdef NYERPATCH_OBSOLETE
 		distance = Map.Cell_Distance(cell_pos, Coord_Cell(Map.TacticalCoord));
 		distance = (unsigned int)MIN((int)distance, (int)MAP_CELL_W);
 		distance = Cardinal_To_Fixed(MAP_CELL_W, distance);

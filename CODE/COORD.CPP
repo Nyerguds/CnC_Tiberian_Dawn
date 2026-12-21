@@ -702,3 +702,131 @@ int Distance(CELL coord1, CELL coord2)
 	return(Distance(SCell_X(coord1), SCell_Y(coord1), SCell_X(coord2), SCell_Y(coord2)));
 }
 
+// .
+
+
+/***********************************************************************************************
+ * Add_Line_Overlap_Cell -- Helper function for Build_Line_Overlap_List.                       *
+ *                                                                                             *
+ *    This routine converts the given pixel coordinates into a cell number, checks if it       *
+ *    already exists in the given list, and adds it if not.                                    *
+ *                                                                                             *
+ * INPUT:   x, y      -- The pixel coordinates to add as cell.                                 *
+ *          x0, y0    -- The origin pixel coordinates to make the points relative to.          *
+ *          buffer    -- The output buffer to store the relative cells into.                   *
+ *          capacity  -- Maxi;u; capacity of the buffer.                                       *
+ *          count     -- Yhe current fill level of the buffer. Gets increased as it fills.     *
+ *                                                                                             *
+ * OUTPUT:  Returns false if the operation was aborted when the capacity was reached.          *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/20/2026 MM  : Created.                                                                 *
+ *=============================================================================================*/
+bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, short* buffer, int capacity, int& count)
+{
+	int cell_x      = x / CELL_PIXEL_W;
+	int cell_y      = y / CELL_PIXEL_H;
+	int base_cell_x = x0 / CELL_PIXEL_W;
+	int base_cell_y = y0 / CELL_PIXEL_H;
+
+	int offset = (cell_y - base_cell_y) * MAP_CELL_W + (cell_x - base_cell_x);
+
+	// Don't add cells that are already in the list, but act as if adding was a success.
+	for (int i = 0; i < count; i++) {
+		if (buffer[i] == offset) {
+			return(true);
+		}
+	}
+	// Leave room for REFRESH_EOL.
+	if (count >= capacity - 1) {
+		return(false);
+	}
+
+	buffer[count++] = (short)offset;
+	return(true);
+}
+
+
+/***********************************************************************************************
+ * Build_Line_Overlap_List -- Creates a refresh list for a drawn line.                         *
+ *                                                                                             *
+ *    This routine generates a list of points for a line drawn on the UI to know what          *
+ *    area needs to be refreshed.                                                              *
+ *                                                                                             *
+ * INPUT:   x1, y1    -- The map pixel coordinates of the start point of the line.             *
+ *          x2, y2    -- The map pixel coordinates of the end point of the line.               *
+ *          base_x, base_y  -- The map pixel coordinates to make the points relative to.       *
+ *          buffer    -- The output buffer to store the relative cells into.                   *
+ *          capacity  -- Maximum capacity of the buffer.                                       *
+ *          count     -- Yhe current fill level of the buffer. Gets increased as it fills.     *
+ *                                                                                             *
+ * OUTPUT:  Returns false if the operation was aborted when the capacity was reached.          *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/20/2026 MM  : Created.                                                                 *
+ *=============================================================================================*/
+bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, short* buffer, int capacity, int& count)
+{
+	if (capacity <= 0) {
+		return false;
+	}
+	int dx = x2 - x1;
+	int dy = y2 - y1;
+
+	int nx = ABS(dx);
+	int ny = ABS(dy);
+
+	int sx = dx < 0 ? -1 : 1;
+	int sy = dy < 0 ? -1 : 1;
+
+	int ix = 0;
+	int iy = 0;
+
+	int x = x1;
+	int y = y1;
+
+	if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, buffer, capacity, count)) {
+		buffer[capacity-1] = REFRESH_EOL;
+		return(false);
+	}
+	// Bresenham-based supercover line algorithm
+	while (ix < nx || iy < ny) {
+		long decision = (1 + 2 * ix) * ny - (1 + 2 * iy) * nx;
+		if (decision == 0) {
+			// The line crosses a corner.
+			// Include both adjacent cells as well.
+			if (!Add_Line_Overlap_Cell(x + sx, y, base_x, base_y, buffer, capacity, count)) {
+				buffer[capacity-1] = REFRESH_EOL;
+				return(false);
+			}
+			if (!Add_Line_Overlap_Cell(x, y + sy, base_x, base_y, buffer, capacity, count)) {
+				buffer[capacity-1] = REFRESH_EOL;
+				return(false);
+			}
+			x += sx;
+			y += sy;
+			ix++;
+			iy++;
+		} else if (decision < 0) {
+			x += sx;
+			ix++;
+		} else {
+			y += sy;
+			iy++;
+		}
+		if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, buffer, capacity, count)) {
+			buffer[capacity-1] = REFRESH_EOL;
+			return(false);
+		}
+	}
+	if (count >= capacity) {
+		buffer[capacity-1] = REFRESH_EOL;
+		return false;
+	}
+	buffer[count++] = REFRESH_EOL;
+	return(true);
+}

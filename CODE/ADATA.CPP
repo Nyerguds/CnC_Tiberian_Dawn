@@ -52,6 +52,7 @@ static AnimTypeClass const TricDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -59,7 +60,7 @@ static AnimTypeClass const TricDie(
 	176,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	20,										// Number of animation stages.
+	20,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_DINODIE1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -77,6 +78,7 @@ static AnimTypeClass const TRexDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -84,7 +86,7 @@ static AnimTypeClass const TRexDie(
 	144,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	40,										// Number of animation stages.
+	40,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_DINODIE1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -102,6 +104,7 @@ static AnimTypeClass const StegDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -109,7 +112,7 @@ static AnimTypeClass const StegDie(
 	176,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	22,										// Number of animation stages.
+	22,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_DINODIE1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -127,6 +130,7 @@ static AnimTypeClass const RaptDie(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -134,7 +138,7 @@ static AnimTypeClass const RaptDie(
 	144,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	40,										// Number of animation stages.
+	40,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_DINODIE1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -152,6 +156,7 @@ static AnimTypeClass const SAMN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_N,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -159,7 +164,7 @@ static AnimTypeClass const SAMN(
 	18*0,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -177,6 +182,7 @@ static AnimTypeClass const SAMNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NW,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -184,7 +190,7 @@ static AnimTypeClass const SAMNW(
 	18*1,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -202,6 +208,7 @@ static AnimTypeClass const SAMW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_W,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -209,7 +216,7 @@ static AnimTypeClass const SAMW(
 	18*2,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -227,6 +234,7 @@ static AnimTypeClass const SAMSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SW,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -234,7 +242,7 @@ static AnimTypeClass const SAMSW(
 	18*3,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -252,6 +260,7 @@ static AnimTypeClass const SAMS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_S,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -259,7 +268,7 @@ static AnimTypeClass const SAMS(
 	18*4,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -277,6 +286,7 @@ static AnimTypeClass const SAMSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SE,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -284,7 +294,7 @@ static AnimTypeClass const SAMSE(
 	18*5,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -302,6 +312,7 @@ static AnimTypeClass const SAME(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_E,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -309,7 +320,7 @@ static AnimTypeClass const SAME(
 	18*6,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -327,6 +338,7 @@ static AnimTypeClass const SAMNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NE,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -334,7 +346,7 @@ static AnimTypeClass const SAMNE(
 	18*7,									// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	18,										// Number of animation stages.
+	18,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -352,6 +364,7 @@ static AnimTypeClass const LZSmoke(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -359,7 +372,7 @@ static AnimTypeClass const LZSmoke(
 	0,										// Starting frame number.
 	72,										// Loop start frame number.
 	91,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	255,									// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -380,6 +393,7 @@ static AnimTypeClass const BurnSmall(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
@@ -387,7 +401,7 @@ static AnimTypeClass const BurnSmall(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -405,6 +419,7 @@ static AnimTypeClass const BurnMed(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
@@ -412,7 +427,7 @@ static AnimTypeClass const BurnMed(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -430,6 +445,7 @@ static AnimTypeClass const BurnBig(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0018,									// Damage to apply per tick (fixed point).
@@ -437,7 +453,7 @@ static AnimTypeClass const BurnBig(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -459,6 +475,7 @@ static AnimTypeClass const OnFireSmall(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
@@ -466,7 +483,7 @@ static AnimTypeClass const OnFireSmall(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_SMOKE_M
@@ -484,6 +501,7 @@ static AnimTypeClass const OnFireMed(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
@@ -491,7 +509,7 @@ static AnimTypeClass const OnFireMed(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_ON_FIRE_SMALL
@@ -509,6 +527,7 @@ static AnimTypeClass const OnFireBig(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0018,									// Damage to apply per tick (fixed point).
@@ -516,7 +535,7 @@ static AnimTypeClass const OnFireBig(
 	0,										// Starting frame number.
 	30,										// Loop start frame number.
 	62,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	4,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_ON_FIRE_MED
@@ -537,6 +556,7 @@ static AnimTypeClass const FlameN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_N,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -544,7 +564,7 @@ static AnimTypeClass const FlameN(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -562,6 +582,7 @@ static AnimTypeClass const FlameNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NW,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -569,7 +590,7 @@ static AnimTypeClass const FlameNW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -587,6 +608,7 @@ static AnimTypeClass const FlameW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_W,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -594,7 +616,7 @@ static AnimTypeClass const FlameW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -612,6 +634,7 @@ static AnimTypeClass const FlameSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SW,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -619,7 +642,7 @@ static AnimTypeClass const FlameSW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -637,6 +660,7 @@ static AnimTypeClass const FlameS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_S,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -644,7 +668,7 @@ static AnimTypeClass const FlameS(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -662,6 +686,7 @@ static AnimTypeClass const FlameSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SE,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -669,7 +694,7 @@ static AnimTypeClass const FlameSE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -687,6 +712,7 @@ static AnimTypeClass const FlameE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_E,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -694,7 +720,7 @@ static AnimTypeClass const FlameE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -712,6 +738,7 @@ static AnimTypeClass const FlameNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	true, 									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NE,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -719,7 +746,7 @@ static AnimTypeClass const FlameNE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -740,6 +767,7 @@ static AnimTypeClass const ChemN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_N,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -747,7 +775,7 @@ static AnimTypeClass const ChemN(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -765,6 +793,7 @@ static AnimTypeClass const ChemNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NW,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -772,7 +801,7 @@ static AnimTypeClass const ChemNW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -790,6 +819,7 @@ static AnimTypeClass const ChemW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_W,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -797,7 +827,7 @@ static AnimTypeClass const ChemW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -815,6 +845,7 @@ static AnimTypeClass const ChemSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SW,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -822,7 +853,7 @@ static AnimTypeClass const ChemSW(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -840,6 +871,7 @@ static AnimTypeClass const ChemS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_S,								// Direction of this animation if it is directional.
 	true,										// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -847,7 +879,7 @@ static AnimTypeClass const ChemS(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -865,6 +897,7 @@ static AnimTypeClass const ChemSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SE,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -872,7 +905,7 @@ static AnimTypeClass const ChemSE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -890,6 +923,7 @@ static AnimTypeClass const ChemE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_E,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -897,7 +931,7 @@ static AnimTypeClass const ChemE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -915,6 +949,7 @@ static AnimTypeClass const ChemNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NE,								// Direction of this animation if it is directional.
 	true,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -922,7 +957,7 @@ static AnimTypeClass const ChemNE(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -940,6 +975,7 @@ static AnimTypeClass const Grenade(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -947,7 +983,7 @@ static AnimTypeClass const Grenade(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_GUN20,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -965,6 +1001,7 @@ static AnimTypeClass const FBall1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -972,7 +1009,7 @@ static AnimTypeClass const FBall1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOS,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -990,6 +1027,7 @@ static AnimTypeClass const Frag1(
 	true, 									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -997,7 +1035,7 @@ static AnimTypeClass const Frag1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOBIG4,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1015,6 +1053,7 @@ static AnimTypeClass const Frag3(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1022,7 +1061,7 @@ static AnimTypeClass const Frag3(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOBIG6,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1040,6 +1079,7 @@ static AnimTypeClass const VehHit1(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1047,7 +1087,7 @@ static AnimTypeClass const VehHit1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOS,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1065,6 +1105,7 @@ static AnimTypeClass const VehHit2(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1072,7 +1113,7 @@ static AnimTypeClass const VehHit2(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOS,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1090,6 +1131,7 @@ static AnimTypeClass const VehHit3(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1097,7 +1139,7 @@ static AnimTypeClass const VehHit3(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOS,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1115,6 +1157,7 @@ static AnimTypeClass const ArtExp1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1122,7 +1165,7 @@ static AnimTypeClass const ArtExp1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_XPLOSML2,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1140,6 +1183,7 @@ static AnimTypeClass const Napalm1(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1147,7 +1191,7 @@ static AnimTypeClass const Napalm1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_FLAMER1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1165,6 +1209,7 @@ static AnimTypeClass const Napalm2(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1172,7 +1217,7 @@ static AnimTypeClass const Napalm2(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_FLAMER1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1190,6 +1235,7 @@ static AnimTypeClass const Napalm3(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1197,7 +1243,7 @@ static AnimTypeClass const Napalm3(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_FLAMER1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1215,6 +1261,7 @@ static AnimTypeClass const SmokePuff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1222,7 +1269,7 @@ static AnimTypeClass const SmokePuff(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1240,6 +1287,7 @@ static AnimTypeClass const Piff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1247,7 +1295,7 @@ static AnimTypeClass const Piff(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1265,6 +1313,7 @@ static AnimTypeClass const PiffPiff(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1272,7 +1321,7 @@ static AnimTypeClass const PiffPiff(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1290,6 +1339,7 @@ static AnimTypeClass const Fire3(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
@@ -1297,7 +1347,7 @@ static AnimTypeClass const Fire3(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	2,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1315,6 +1365,7 @@ static AnimTypeClass const Fire1(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
@@ -1322,7 +1373,7 @@ static AnimTypeClass const Fire1(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	3,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1340,6 +1391,7 @@ static AnimTypeClass const Fire4(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0008,									// Damage to apply per tick (fixed point).
@@ -1347,7 +1399,7 @@ static AnimTypeClass const Fire4(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	3,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1365,6 +1417,7 @@ static AnimTypeClass const Fire2(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0010,									// Damage to apply per tick (fixed point).
@@ -1372,7 +1425,7 @@ static AnimTypeClass const Fire2(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	3,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1390,6 +1443,7 @@ static AnimTypeClass const OilFieldBurn(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1397,7 +1451,7 @@ static AnimTypeClass const OilFieldBurn(
 	0,										// Starting frame number.
 	33,										// Loop start frame number.
 	99,										// Ending frame of loop back.
-	66,										// Number of animation stages.
+	66,										// Number of animation stages. (-1 = read from sprite)
 	65535,									// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1415,6 +1469,7 @@ static AnimTypeClass const Gunfire(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1422,7 +1477,7 @@ static AnimTypeClass const Gunfire(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	1,										// Number of animation stages.
+	1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1441,6 +1496,7 @@ static AnimTypeClass const E1RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1448,7 +1504,7 @@ static AnimTypeClass const E1RotFire(
 	28,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1465,6 +1521,7 @@ static AnimTypeClass const E1RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1472,7 +1529,7 @@ static AnimTypeClass const E1RotGrenade(
 	24,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1489,6 +1546,7 @@ static AnimTypeClass const E1RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1496,7 +1554,7 @@ static AnimTypeClass const E1RotGun(
 	16,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1513,6 +1571,7 @@ static AnimTypeClass const E1RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1520,7 +1579,7 @@ static AnimTypeClass const E1RotExp(
 	20,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1538,6 +1597,7 @@ static AnimTypeClass const E2RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1545,7 +1605,7 @@ static AnimTypeClass const E2RotFire(
 	28,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1562,6 +1622,7 @@ static AnimTypeClass const E2RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1569,7 +1630,7 @@ static AnimTypeClass const E2RotGrenade(
 	24,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1586,6 +1647,7 @@ static AnimTypeClass const E2RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1593,7 +1655,7 @@ static AnimTypeClass const E2RotGun(
 	16,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1611,6 +1673,7 @@ static AnimTypeClass const E2RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1618,7 +1681,7 @@ static AnimTypeClass const E2RotExp(
 	20,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1636,6 +1699,7 @@ static AnimTypeClass const E3RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1643,7 +1707,7 @@ static AnimTypeClass const E3RotFire(
 	28,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1661,6 +1725,7 @@ static AnimTypeClass const E3RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1668,7 +1733,7 @@ static AnimTypeClass const E3RotGrenade(
 	24,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1686,6 +1751,7 @@ static AnimTypeClass const E3RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1693,7 +1759,7 @@ static AnimTypeClass const E3RotGun(
 	16,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1711,6 +1777,7 @@ static AnimTypeClass const E3RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1718,7 +1785,7 @@ static AnimTypeClass const E3RotExp(
 	20,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1736,6 +1803,7 @@ static AnimTypeClass const E4RotFire(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1743,7 +1811,7 @@ static AnimTypeClass const E4RotFire(
 	28,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1761,6 +1829,7 @@ static AnimTypeClass const E4RotGrenade(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1768,7 +1837,7 @@ static AnimTypeClass const E4RotGrenade(
 	24,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1786,6 +1855,7 @@ static AnimTypeClass const E4RotGun(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1793,7 +1863,7 @@ static AnimTypeClass const E4RotGun(
 	16,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1811,6 +1881,7 @@ static AnimTypeClass const E4RotExp(
 	true, 									// Ground level animation?
 	false,									// Translucent colors in this animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1818,7 +1889,7 @@ static AnimTypeClass const E4RotExp(
 	20,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	4,										// Number of animation stages.
+	4,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1837,6 +1908,7 @@ static AnimTypeClass const SmokeM(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1844,7 +1916,7 @@ static AnimTypeClass const SmokeM(
 	0,										// Starting frame number.
 	67,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	6,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1865,6 +1937,7 @@ static AnimTypeClass const GUNN(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_N,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1872,7 +1945,7 @@ static AnimTypeClass const GUNN(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1890,6 +1963,7 @@ static AnimTypeClass const GUNNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NW,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1897,7 +1971,7 @@ static AnimTypeClass const GUNNW(
 	6,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1915,6 +1989,7 @@ static AnimTypeClass const GUNW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_W,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1922,7 +1997,7 @@ static AnimTypeClass const GUNW(
 	12,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1940,6 +2015,7 @@ static AnimTypeClass const GUNSW(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SW,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1947,7 +2023,7 @@ static AnimTypeClass const GUNSW(
 	18,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1965,6 +2041,7 @@ static AnimTypeClass const GUNS(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_S,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1972,7 +2049,7 @@ static AnimTypeClass const GUNS(
 	24,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -1990,6 +2067,7 @@ static AnimTypeClass const GUNSE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_SE,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -1997,7 +2075,7 @@ static AnimTypeClass const GUNSE(
 	30,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2015,6 +2093,7 @@ static AnimTypeClass const GUNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_E,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2022,7 +2101,7 @@ static AnimTypeClass const GUNE(
 	36,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2040,6 +2119,7 @@ static AnimTypeClass const GUNNE(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NE,								// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2047,7 +2127,7 @@ static AnimTypeClass const GUNNE(
 	42,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	6,										// Number of animation stages.
+	6,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2065,6 +2145,7 @@ static AnimTypeClass const IonCannon(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2072,7 +2153,7 @@ static AnimTypeClass const IonCannon(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	15,										// Number of animation stages.
+	15,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_ION_CANNON,							// Sound effect to play.
 	ANIM_ART_EXP1								// Follow up animation.
@@ -2090,6 +2171,7 @@ static AnimTypeClass const AtomBomb(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2097,7 +2179,7 @@ static AnimTypeClass const AtomBomb(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NUKE_EXPLODE,						// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2115,6 +2197,7 @@ static AnimTypeClass const AtomDoor(
 	true, 									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2122,7 +2205,7 @@ static AnimTypeClass const AtomDoor(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2140,6 +2223,7 @@ static AnimTypeClass const CDeviator(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2147,7 +2231,7 @@ static AnimTypeClass const CDeviator(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2165,6 +2249,7 @@ static AnimTypeClass const CDollar(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2172,7 +2257,7 @@ static AnimTypeClass const CDollar(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2190,6 +2275,7 @@ static AnimTypeClass const CEarth(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2197,7 +2283,7 @@ static AnimTypeClass const CEarth(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2215,6 +2301,7 @@ static AnimTypeClass const CEmpulse(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2222,7 +2309,7 @@ static AnimTypeClass const CEmpulse(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2240,6 +2327,7 @@ static AnimTypeClass const CInvun(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2247,7 +2335,7 @@ static AnimTypeClass const CInvun(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2265,6 +2353,7 @@ static AnimTypeClass const CMine(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2272,7 +2361,7 @@ static AnimTypeClass const CMine(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2290,6 +2379,7 @@ static AnimTypeClass const CRapid(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2297,7 +2387,7 @@ static AnimTypeClass const CRapid(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2315,6 +2405,7 @@ static AnimTypeClass const CStealth(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2322,7 +2413,7 @@ static AnimTypeClass const CStealth(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2340,6 +2431,7 @@ static AnimTypeClass const CMissile(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2347,7 +2439,7 @@ static AnimTypeClass const CMissile(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2365,6 +2457,7 @@ static AnimTypeClass const MoveFlash(
 	false,									// Sticks to unit in square?
 	true, 									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2372,7 +2465,7 @@ static AnimTypeClass const MoveFlash(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	0,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2390,6 +2483,7 @@ static AnimTypeClass const ChemBall(
 	false,									// Sticks to unit in square?
 	false,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2397,7 +2491,7 @@ static AnimTypeClass const ChemBall(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	1,										// Number of times the animation loops.
 	VOC_FLAMER1,							// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
@@ -2416,6 +2510,7 @@ static AnimTypeClass const Squishy(
 	false,									// Sticks to unit in square?
 	true,									// Ground level animation?
 	false,									// Is this a flame thrower animation?
+	false,									// Is this a Laser beam?
 	FACING_NONE,							// Direction of this animation if it is directional.
 	false,									// Does this need to refresh a large area in its specific direction?
 	0x0000,									// Damage to apply per tick (fixed point).
@@ -2423,8 +2518,35 @@ static AnimTypeClass const Squishy(
 	0,										// Starting frame number.
 	0,										// Loop start frame number.
 	-1,										// Ending frame of loop back.
-	-1,										// Number of animation stages.
+	-1,										// Number of animation stages. (-1 = read from sprite)
 	8,										// Number of times the animation loops.
+	VOC_NONE,								// Sound effect to play.
+	ANIM_NONE								// Follow up animation.
+);
+
+// Nyerguds's C&C Patch Project v1.04: laser beam made into an animation.
+static AnimTypeClass const LaserBeam(
+	ANIM_LASER,							// Animation number.
+	"LASERANM",								// Data name of animation.
+	0,										// Maximum dimension of animation.
+	0,										// Biggest animation stage.
+	TRANS_NONE,								// Translucency for this animation?
+	false,									// Normalized animation rate?
+	true,									// Scorches the ground?
+	false,									// Forms a crater?
+	false,									// Sticks to unit in square?
+	false,									// Ground level animation?
+	false,									// Is this a flame thrower animation?
+	true,									// Is this a Laser beam?
+	FACING_NONE,							// Direction of this animation if it is directional.
+	false,									// Does this need to refresh a large area in its specific direction?
+	0x0000,									// Damage to apply per tick (fixed point).
+	0x5,									// Delay between frames.
+	0,										// Starting frame number.
+	0,										// Loop start frame number.
+	0,										// Ending frame of loop back.
+	1,										// Number of animation stages. (-1 = read from sprite)
+	0,										// Number of times the animation loops.
 	VOC_NONE,								// Sound effect to play.
 	ANIM_NONE								// Follow up animation.
 );
@@ -2528,7 +2650,8 @@ AnimTypeClass const * const AnimTypeClass::Pointers[ANIM_COUNT] = {
 	&StegDie,
 	&RaptDie,
 	&ChemBall,
-	&Squishy
+	&Squishy,
+	&LaserBeam
 };
 
 
@@ -2549,7 +2672,7 @@ AnimTypeClass const * const AnimTypeClass::Pointers[ANIM_COUNT] = {
  *=============================================================================================*/
 AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int biggest, TransType trans,
 		bool isnormal, bool isscorcher, bool iscrater, bool issticky, bool ground, bool isflame,
-		FacingType facing, bool isdirectionalrefresh, unsigned int damage,
+		bool islaser, FacingType facing, bool isdirectionalrefresh, unsigned int damage,
 		int delaytime, int start, int loopstart, int loopend, int stages, int loops,
 		VocType sound, AnimType chainto) :
 	ObjectTypeClass(true, false, false, true, false, false, true, true, TXT_NONE, name, ARMOR_NONE, 0)
@@ -2567,6 +2690,7 @@ AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int bigg
 	IsNormalized = isnormal;
 	IsScorcher = isscorcher;
 	IsSticky = issticky;
+	IsLaser = islaser;
 	Facing = facing;
 	IsDirectionalRefresh = isdirectionalrefresh;
 	Translucency = trans;
@@ -2578,6 +2702,34 @@ AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int bigg
 	Stages = stages;
 	Start = start;
 	Type = anim;
+}
+
+
+/***********************************************************************************************
+ * AnimTypeClass::As_Pointer -- Fetches a pointer to the aircraft type class specified.        *
+ *                                                                                             *
+ *    This routine will fetch a pointer to the AnimTypeClass as indicated by the animation     *
+ *    type number specified.                                                                   *
+ *    AnimTypeClass::As_Pointer - Created for Nyerguds's C&C Patch Project v1.04.              *
+ *                                                                                             *
+ * INPUT:   type  -- The aircraft type number to convert into a AircraftTypeClass object       *
+ *                   pointer.                                                                  *
+ *                                                                                             *
+ * OUTPUT:  Returns with a pointer to the aircraft type class object specified.                *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   06/14/2026 MM  : Created.                                                                 *
+ *=============================================================================================*/
+AnimTypeClass const * AnimTypeClass::As_Pointer(AnimType type)
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("AnimTypeClass const * AnimTypeClass::As_Pointer(AnimType type)");
+#endif
+	if ((unsigned)type >= ANIM_COUNT)
+		return (NULL);
+	return(Pointers[type]);
 }
 
 
@@ -2604,15 +2756,23 @@ void AnimTypeClass::One_Time(void)
 	AnimType index;
 
 	for (index = ANIM_FIRST; index < ANIM_COUNT; index++) {
+		AnimTypeClass * aclass = (AnimTypeClass *)As_Pointer(index);
+
+		// laser is a generated animation, not a graphic.
+		if (aclass->IsLaser) {
+			aclass->ImageData = NULL;
+			continue;
+		}
+
 		char fullname[_MAX_FNAME+_MAX_EXT];
 
-		_makepath(fullname, NULL, NULL, As_Reference(index).IniName, ".SHP");
+		_makepath(fullname, NULL, NULL, aclass->IniName, ".SHP");
 
 		RawFileClass file(fullname);
 		if (file.Is_Available()) {
-			((void const *&)As_Reference(index).ImageData) = Load_Alloc_Data(file);
+			aclass->ImageData = Load_Alloc_Data(file);
 		} else {
-			((void const *&)As_Reference(index).ImageData) = MixFileClass::Retrieve(fullname);
+			aclass->ImageData = MixFileClass::Retrieve(fullname);
 		}
 	}
 }
