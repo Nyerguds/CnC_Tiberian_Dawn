@@ -1727,6 +1727,32 @@ typedef struct {
 } DoInfoStruct;
 
 
+/**
+ *	This structure is used for drawing lines, and reporting if the
+ *	line construction was successful and the line should be drawn.
+ */
+struct DrawLineStruct {
+	int orig_x, orig_y;  // Origin point, typically in pixel coordinates on the screen.
+	int dest_x, dest_y;  // Destination point, typically in pixel coordinates on the screen.
+	unsigned draw:1;     // False if construction of this line failed and it should not be drawn.
+
+	DrawLineStruct() {
+		orig_x = 0;
+		orig_y = 0;
+		dest_x = 0;
+		dest_y = 0;
+		draw = false;
+	}
+
+	DrawLineStruct(int ox, int oy, int dx, int dy, bool dr) {
+		orig_x = ox;
+		orig_y = oy;
+		dest_x = dx;
+		dest_y = dy;
+		draw = dr;
+	}
+};
+
 /****************************************************************************
 **	These are the various radio message that can be transmitted between
 **	units and buildings. Some of these require a response from the receiver

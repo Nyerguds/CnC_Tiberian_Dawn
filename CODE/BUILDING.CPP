@@ -971,11 +971,8 @@ BulletClass * BuildingClass::Fire_At(TARGET target, int which)
 			}
 			// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
 			// Feed the target and color values for the laser into the anim.
-			AnimClass * flash = new AnimClass(anim, Fire_Coord(which), 0, 1, target, 0x7F, 0x7D);
-			if (flash) {
-				// If fire spreads from this animation, this object will be blamed for it.
-				flash->Set_Payback(this);
-			}
+			// If fire spreads from this animation, this object will be blamed for it.
+			new AnimClass(anim, Fire_Coord(which), this, *House, target, 0x7F, 0x7D);
 		}
 		if (weapon->Fires == BULLET_LASER) {
 			IsCharging = false;
@@ -1725,6 +1722,7 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadType wa
 					**	damage level has occurred.
 					*/
 				// Nyerguds's C&C Patch Project v1.04: No fire on buildings deemed "not flammable".
+				// Nyerguds's C&C Patch Project v1.04: Burns now remember who caused them.
 					if (Class->IsFlammable && warhead == WARHEAD_FIRE) {
 						switch (Random_Pick(0, 13)) {
 							case 0:
@@ -1732,17 +1730,17 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadType wa
 							case 2:
 							case 3:
 							case 4:
-								anim = new AnimClass(ANIM_ON_FIRE_SMALL, Coord_Scatter(Cell_Coord(cell), 0x0060), 0, Random_Pick(1, 3));
+								anim = new AnimClass(ANIM_ON_FIRE_SMALL, Coord_Scatter(Cell_Coord(cell), 0x0060), 0, Random_Pick(1, 3), source, house);
 								break;
 
 							case 5:
 							case 6:
 							case 7:
-								anim = new AnimClass(ANIM_ON_FIRE_MED, Coord_Scatter(Cell_Coord(cell), 0x0060), 0, Random_Pick(1, 3));
+								anim = new AnimClass(ANIM_ON_FIRE_MED, Coord_Scatter(Cell_Coord(cell), 0x0060), 0, Random_Pick(1, 3), source, house);
 								break;
 
 							case 8:
-								anim = new AnimClass(ANIM_ON_FIRE_BIG, Coord_Scatter(Cell_Coord(cell), 0x0060), 0, 1);
+								anim = new AnimClass(ANIM_ON_FIRE_BIG, Coord_Scatter(Cell_Coord(cell), 0x0060), source, house);
 								break;
 
 							case 9:
@@ -1754,7 +1752,7 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadType wa
 						}
 					} else {
 						if (Random_Pick(0, 1) == 0) {
-							anim = new AnimClass(ANIM_FIRE_SMALL, Coord_Scatter(Cell_Coord(cell), 0x0060), Random_Pick(0, 7), Random_Pick(1, 3));
+							anim = new AnimClass(ANIM_FIRE_SMALL, Coord_Scatter(Cell_Coord(cell), 0x0060), Random_Pick(0, 7), Random_Pick(1, 3), source, house);
 						}
 					}
 
@@ -1763,8 +1761,6 @@ ResultType BuildingClass::Take_Damage(int & damage, int distance, WarheadType wa
 					*/
 					if (anim) {
 						anim->Attach_To(this);
-						// Nyerguds's C&C Patch Project v1.04: Burns now remember who caused them.
-						anim->Set_Payback(source, house);
 					}
 				}
 				break;

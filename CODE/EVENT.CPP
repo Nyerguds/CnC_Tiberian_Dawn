@@ -525,7 +525,7 @@ CCDebugString ("C&C95 - Sell packet received\n");
 			break;
 
 		/*
-		**	This even is used to trigger an animation that is generated as a direct
+		**	This event is used to trigger an animation that is generated as a direct
 		**	result of player intervention.
 		*/
 		case ANIMATION:

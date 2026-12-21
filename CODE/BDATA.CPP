@@ -5578,7 +5578,7 @@ int BuildingTypeClass::Max_Pips(void) const
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int BuildingTypeClass::Max_Pips(void) const");
 #endif
-	return(Bound(Capacity/100, 0, 10));
+	return(Capacity > 0 ? Bound(Capacity/100, 1, 10) : 0);
 }
 
 

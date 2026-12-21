@@ -461,12 +461,27 @@ short const * AnimClass::Overlap_List(bool /*redraw*/) const
 	static short OverlapLaser[LASER_OVERLAP_MAX + 1];
 	if (Class->IsLaser) {
 		// Build LASER overlap list.
-		int x1,y1, x1a,y1a, x1b,y1b, x2,y2;
-		Get_Laser_Lines(Center_Coord(), LaserEnd, x1, y1, x1a, y1a, x1b, y1b, x2, y2);
+		// Spread out the beam according to the direction of the target so it always looks nice.
+		// Then trims the result to the map border.
+		COORDINATE origin = Center_Coord();
+		COORDINATE orig0 = origin;
+		COORDINATE dest0 = LaserEnd;
+		COORDINATE orig1, dest1, orig2, dest2;
+		if(!Get_Laser_Lines(orig0, dest0, orig1, dest1, orig2, dest2)) {
+			OverlapLaser[0] = REFRESH_EOL;
+			return(&OverlapLaser[0]);
+		}
+		// This whole grid needs to be made relative to the real
+		// animation origin point, not the truncated one.
+		int x1 = Coord_Pixel_X(origin);
+		int y1 = Coord_Pixel_Y(origin);
 		int count = 0;
-		Build_Line_Overlap_List(x1,  y1,  x2, y2, x1, y1, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
-		Build_Line_Overlap_List(x1a, y1a, x2, y2, x1, y1, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
-		Build_Line_Overlap_List(x1b, y1b, x2, y2, x1, y1, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
+		Build_Line_Overlap_List(Coord_Pixel_X(orig0), Coord_Pixel_Y(orig0), Coord_Pixel_X(dest0), Coord_Pixel_Y(dest0), x1, y1,
+			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
+		Build_Line_Overlap_List(Coord_Pixel_X(orig1), Coord_Pixel_Y(orig1), Coord_Pixel_X(dest1), Coord_Pixel_Y(dest1), x1, y1,
+			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
+		Build_Line_Overlap_List(Coord_Pixel_X(orig2), Coord_Pixel_Y(orig2), Coord_Pixel_X(dest2), Coord_Pixel_Y(dest2), x1, y1,
+			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
 		return(&OverlapLaser[0]);
 	}
 
@@ -622,8 +637,37 @@ void AnimClass::operator delete(void *ptr)
  *                                                                                             *
  * INPUT:   animnum  -- The animation number to start.                                         *
  *          coord    -- The location of the animation.                                         *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/31/1994 JLB : Created.                                                                 *
+ *   08/03/1994 JLB : Added a delayed affect parameter.                                        *
+ *=============================================================================================*/
+AnimClass::AnimClass(AnimType animnum, COORDINATE coord):
+	Class(&AnimTypeClass::As_Reference(animnum))
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay, unsigned char loop, TARGET target, unsigned char colormain, unsigned char coloredge)");
+#endif
+	SetData(coord);
+}
+
+
+/***********************************************************************************************
+ * AnimClass::AnimClass -- The constructor for animation objects.                              *
+ *                                                                                             *
+ *    This routine is used as the constructor of animation objects. It initializes and adds    *
+ *    the animation object to the display and logic systems.                                   *
+ *                                                                                             *
+ * INPUT:   animnum  -- The animation number to start.                                         *
+ *          coord    -- The location of the animation.                                         *
  *          timedelay-- The delay before the animation starts.                                 *
  *          loop     -- The number of times to loop this animation.                            *
+ *          payback  -- The object blamed for any damage inflicted by this animation.          *
+ *          owner    -- The house blamed for any damage, if no object is available.            *
  *          target   -- For laser animations, this gives the target for the beam.              *
  *          colormain-- For laser animations, this gives the main color for the beam.          *
  *          coloredge-- For laser animations, this gives the edge color for the beam.          *
@@ -636,15 +680,77 @@ void AnimClass::operator delete(void *ptr)
  *   05/31/1994 JLB : Created.                                                                 *
  *   08/03/1994 JLB : Added a delayed affect parameter.                                        *
  *=============================================================================================*/
-AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay, unsigned char loop, TARGET target, unsigned char colormain, unsigned char coloredge):
+AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay, unsigned char loop, TechnoClass * payback, HousesType owner, TARGET target, unsigned char colormain, unsigned char coloredge):
 	Class(&AnimTypeClass::As_Reference(animnum))
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay, unsigned char loop, TARGET target, unsigned char colormain, unsigned char coloredge)");
 #endif
+	SetData(coord, timedelay, loop, payback, owner, target, colormain, coloredge);
+}
+
+
+/***********************************************************************************************
+ * AnimClass::AnimClass -- The constructor for animation objects.                              *
+ *                                                                                             *
+ *    This routine is used as the constructor of animation objects. It initializes and adds    *
+ *    the animation object to the display and logic systems.                                   *
+ *                                                                                             *
+ * INPUT:   animnum  -- The animation number to start.                                         *
+ *          coord    -- The location of the animation.                                         *
+ *          payback  -- The object blamed for any damage inflicted by this animation.          *
+ *          owner    -- The house blamed for any damage, if no object is available.            *
+ *          target   -- For laser animations, this gives the target for the beam.              *
+ *          colormain-- For laser animations, this gives the main color for the beam.          *
+ *          coloredge-- For laser animations, this gives the edge color for the beam.          *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/31/1994 JLB : Created.                                                                 *
+ *   08/03/1994 JLB : Added a delayed affect parameter.                                        *
+ *=============================================================================================*/
+AnimClass::AnimClass(AnimType animnum, COORDINATE coord, TechnoClass * payback, HousesType owner, TARGET target, unsigned char colormain, unsigned char coloredge):
+	Class(&AnimTypeClass::As_Reference(animnum))
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay, unsigned char loop, TARGET target, unsigned char colormain, unsigned char coloredge)");
+#endif
+	SetData(coord, 0, 1, payback, owner, target, colormain, coloredge);
+}
+
+
+/***********************************************************************************************
+ * AnimClass::SetData -- The constructor for animation objects.                                *
+ *                                                                                             *
+ *    This routine is used as the constructor of animation objects. It initializes and adds    *
+ *    the animation object to the display and logic systems.                                   *
+ *                                                                                             *
+ * INPUT:   animnum  -- The animation number to start.                                         *
+ *          coord    -- The location of the animation.                                         *
+ *          timedelay-- The delay before the animation starts.                                 *
+ *          loop     -- The number of times to loop this animation.                            *
+ *          payback  -- The object blamed for any damage inflicted by this animation.          *
+ *          owner    -- The house blamed for any damage, if no object is available.            *
+ *          target   -- For laser animations, this gives the target for the beam.              *
+ *          colormain-- For laser animations, this gives the main color for the beam.          *
+ *          coloredge-- For laser animations, this gives the edge color for the beam.          *
+ *                                                                                             *
+ * OUTPUT:  none                                                                               *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/31/1994 JLB : Created.                                                                 *
+ *   08/03/1994 JLB : Added a delayed affect parameter.                                        *
+ *   12/23/2026 MM  : Migrated to helper
+ *=============================================================================================*/
+void AnimClass::SetData(COORDINATE coord, unsigned char timedelay, unsigned char loop, TechnoClass * payback, HousesType owner, TARGET target, unsigned char colormain, unsigned char coloredge)
+{
 	Object = 0;
-	Owner = HOUSE_NONE;
-	Payback = TARGET_NONE;
+	Set_Payback(payback, owner);
 
 	// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
 	// This needs to be added here already for the IsScorcher effect to work.
@@ -684,9 +790,13 @@ AnimClass::AnimClass(AnimType animnum, COORDINATE coord, unsigned char timedelay
 	*/
 	Delay = timedelay;
 
-	Loops = (unsigned char)MIN(0xFF, (MAX(loop, 1) * MAX(Class->Loops, 1)));
-	Loops = (unsigned char)MAX(Loops, 1);
-
+	// 0xFF is infinite looping. The loop arg can't affect it.
+	if (Class->Loops == 0xFF) {
+		Loops = Class->Loops;
+	} else {
+		Loops = (unsigned char)MIN(0xFF, (MAX(loop, 1) * MAX(Class->Loops, 1)));
+		Loops = (unsigned char)MAX(Loops, 1);
+	}
 	IsToDelete = false;
 	IsBrandNew = true;
 #ifdef NYERPATCH_OBSOLETE
@@ -1031,7 +1141,7 @@ void AnimClass::Start(void)
 
 	/*
 	**	If the stage where collateral effects occur is the first stage of the animation, then
-	**	perform this action now. Subsiquent checks against this stage value starts with the
+	**	perform this action now. Subsequent checks against this stage value starts with the
 	**	second frame of the animation.
 	*/
 	if (!Class->Biggest) {
@@ -1259,10 +1369,9 @@ void AnimClass::Middle(void)
 		case ANIM_FIRE_MED2:
 			// Nyerguds's C&C Patch Project v1.04: Retain damage culprit on attached anims.
 			// When extra anim is attached to Object, copy damage attribution.
-			newanim = new AnimClass(ANIM_FIRE_SMALL, Center_Coord(), 0, ((Random_Pick(0, 1) == 1) ? 1 : 2));
+			newanim = new AnimClass(ANIM_FIRE_SMALL, Center_Coord(), 0, ((Random_Pick(0, 1) == 1) ? 1 : 2), As_Techno(Payback), Owner);
 			if (newanim && Object) {
 				newanim->Attach_To(Object);
-				newanim->Set_Payback(blame, Owner);
 			}
 			break;
 
@@ -1285,7 +1394,8 @@ void AnimClass::Middle(void)
  *                                                                                             *
  * OUTPUT:  none                                                                               *
  *                                                                                             *
- * WARNINGS:   none                                                                            *
+ * WARNINGS:   Always set this from the constructor; if the animation is short it might        *
+ *             need this information immediately.                                              *
  *                                                                                             *
  * HISTORY:                                                                                    *
  *   11/26/2025 MM  : Created.                                                                 *
@@ -1308,15 +1418,6 @@ void AnimClass::Set_Payback(TechnoClass * payback, HousesType house)
 		owner = house;
 	}
 	Owner = owner;
-}
-
-
-void AnimClass::Set_Payback(TARGET payback, HousesType house)
-{
-#ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void AnimClass::Set_Payback(TARGET payback, HousesType house)");
-#endif
-	Set_Payback(As_Techno(payback), house);
 }
 
 
@@ -1430,27 +1531,27 @@ void AnimClass::Detach(TARGET target, bool all)
  *                                                                                             *
  *    This routine converts the origin and destination coordinates of a laser beam to the      *
  *    pixel-based offsets of all three lines to draw. The lines all have the same end point.   *
- *    Note that these pixels are still relative to the map, not the screen.                    *
+ *    The resulting pixel coordinates are relative to the Tactical screen.                     *
  *    Aded for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.           *
  *                                                                                             *
- * INPUT:   source    -- The origin of the laser beam.                                         *
- *          dest      -- The end point of the laser beam.                                      *
- *          x1, y1    -- The pixel output coordinates for the start of the central beam.       *
- *          x1a, y1a  -- The pixel output coordinates for the start of the first side beam.    *
- *          x1b, y1b  -- The pixel output coordinates for the start of the second side beam.   *
- *          x2, y2    -- The pixel output coordinates for the end of the beam.                 *
+ * INPUT:   main      -- The origin of the laser beam. Gets adapted to true start point.       *
+ *          dest      -- The end point of the laser beam. Gets adapted to true end point.      *
+ *          side1     -- Output coordinates for the start of the first side beam.              *
+ *          dest1     -- Output coordinates for the end of the first side beam.                *
+ *          side2     -- Output coordinates for the start of the second side beam.             *
+ *          dest2     -- Output coordinates for the end of the second side beam.               *
  *                                                                                             *
- * OUTPUT:  none                                                                               *
+ * OUTPUT:  False if all lines are outside the Tac screen and nothing should be drawn.         *
  *                                                                                             *
  * WARNINGS:   none                                                                            *
  *                                                                                             *
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Split off from laser drawing function to be reusable for overlap list.   *
  *=============================================================================================*/
-void AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, int& x1, int& y1, int& x1a, int& y1a, int& x1b, int& y1b, int& x2, int& y2) const
+bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2) const
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, int& x1, int& y1, int& x1a, int& y1a, int& x1b, int& y1b, int& x2, int& y2)");
+	CCDebugFunc("bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2) const");
 #endif
 	// Nudged pixels for all facings               N   NE  E   SE  S   SW  W   NW
 	static const char _nudge_x1a[FACING_COUNT] = { -1, -1,  0,  0,  1,  1,  0,  0};
@@ -1458,16 +1559,105 @@ void AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, int& x1, int
 	static const char _nudge_x1b[FACING_COUNT] = {  1,  0,  0, -1, -1,  0,  0,  1};
 	static const char _nudge_y1b[FACING_COUNT] = {  0,  1,  1,  0,  0, -1, -1,  0};
 	// Translate to map pixels, for calculations
-	x1 = Lepton_To_Pixel(Coord_X(source));
-	y1 = Lepton_To_Pixel(Coord_Y(source));
-	x2 = Lepton_To_Pixel(Coord_X(dest));
-	y2 = Lepton_To_Pixel(Coord_Y(dest));
+	int x1 = Lepton_To_Pixel(Coord_X(main));
+	int y1 = Lepton_To_Pixel(Coord_Y(main));
+	int x2 = Lepton_To_Pixel(Coord_X(dest));
+	int y2 = Lepton_To_Pixel(Coord_Y(dest));
 	// Spread out the beam according to the direction of the target so it always looks nice.
 	FacingType facing = Facing_To_8((DirType)Desired_Facing8(x1, y1, x2, y2));
-	x1a = x1 + _nudge_x1a[facing];
-	y1a = y1 + _nudge_y1a[facing];
-	x1b = x1 + _nudge_x1b[facing];
-	y1b = y1 + _nudge_y1b[facing];
+	int x1a = x1 + _nudge_x1a[facing];
+	int y1a = y1 + _nudge_y1a[facing];
+	int x1b = x1 + _nudge_x1b[facing];
+	int y1b = y1 + _nudge_y1b[facing];
+
+		// Convert back to coords so we can execute Push_Onto_TacMap
+	main = XYP_Coord(x1, y1);
+	dest = XYP_Coord(x2, y2);
+	side1 = XYP_Coord(x1a, y1a);
+	dest1 = dest;
+	side2 = XYP_Coord(x1b, y1b);
+	dest2 = dest;
+	// Limit to TacMap
+	bool mainok = Map.Push_Onto_TacMap(main, dest);
+	bool side1ok = Map.Push_Onto_TacMap(side1, dest1);
+	bool side2ok = Map.Push_Onto_TacMap(side2, dest2);
+	if (!mainok && !side1ok && !side2ok) {
+		main = dest = side1 = dest1 = side2 = dest2 = 0L;
+		return(false);
+	}
+	if (!mainok) {
+		main = dest = 0L;
+	}
+	if (!side1ok) {
+		side1 = dest1 = 0L;
+	}
+	if (!side2ok) {
+		side2 = dest2 = 0L;
+	}
+	return(true);
+}
+
+
+/***********************************************************************************************
+ * AnimClass::Get_Laser_Lines -- converts coordinates to the exact laser line pixel offsets.   *
+ *                                                                                             *
+ *    This routine converts the origin and destination coordinates of a laser beam to the      *
+ *    pixel-based offsets of all three lines to draw. The lines all have the same end point.   *
+ *    The resulting pixel coordinates are still relative to the Tac screen.                    *
+ *    Aded for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.           *
+ *                                                                                             *
+ * INPUT:   source    -- The origin of the laser beam.                                         *
+ *          dest      -- The end point of the laser beam.                                      *
+ *          mainl     -- The line drawing info for the central beam.                           *
+ *          sidel1    -- The line drawing info for the first side beam.                        *
+ *          sidel2    -- The line drawing info for the second side beam.                       *
+ *                                                                                             *
+ * OUTPUT:  False if all lines are outside the Tac screen and nothing should be drawn.         *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/20/2026 MM  : Split off from laser drawing function to be reusable for overlap list.   *
+ *=============================================================================================*/
+bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2) const
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2) const");
+#endif
+	int x1,y1, x2,y2, x1a,y1a, x2a,y2a, x1b,y1b, x2b,y2b;
+	COORDINATE main = source;
+	COORDINATE destm = dest;
+	COORDINATE side1, dest1, side2, dest2;
+	bool ok = Get_Laser_Lines(main, destm, side1, dest1, side2, dest2);
+	if (!ok) {
+		// Empty constructor sets "draw" to false.
+		mainl = DrawLineStruct();
+		sidel1 = DrawLineStruct();
+		sidel2 = DrawLineStruct();
+		return(false);
+	}
+	if (main == 0L && destm == 0L) {
+		mainl = DrawLineStruct();
+	} else {
+		Map.Coord_To_Pixel(main, x1, y1);
+		Map.Coord_To_Pixel(destm, x2, y2);
+		mainl = DrawLineStruct(x1, y1, x2, y2, true);
+	}
+	if (side1 == 0L && dest1 == 0L) {
+		sidel1 = DrawLineStruct();
+	} else {
+		Map.Coord_To_Pixel(side1, x1a, y1a);
+		Map.Coord_To_Pixel(dest1, x2a, y2a);
+		sidel1 = DrawLineStruct(x1a, y1a, x2a, y2a, true);
+	}
+	if (side2 == 0L && dest2 == 0L) {
+		sidel2 = DrawLineStruct();
+	} else {
+		Map.Coord_To_Pixel(side2, x1b, y1b);
+		Map.Coord_To_Pixel(dest2, x2b, y2b);
+		sidel2 = DrawLineStruct(x1b, y1b, x2b, y2b, true);
+	}
+	return(true);
 }
 
 
@@ -1494,55 +1684,31 @@ void AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, int& x1, int
 void AnimClass::Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char colmain, unsigned char coledge, WindowNumberType window)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void AnimClass::Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char edgecol, unsigned char centercol)");
+	CCDebugFunc("void AnimClass::Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char colmain, unsigned char coledge, WindowNumberType window)");
 #endif
 
-	int x1,y1, x2,y2, x1a,y1a, x2a,y2a, x1b,y1b, x2b,y2b;
+	DrawLineStruct mainl, sidel1, sidel2;
 
 	// Spread out the beam according to the direction of the target so it always looks nice.
-	// Returns map-relative pixel coordinates.
-	Get_Laser_Lines(source, dest, x1, y1, x1a, y1a, x1b, y1b, x2, y2);
-	// Convert back to coords so we can execute Push_Onto_TacMap
-	COORDINATE main = XYP_Coord(x1, y1);
-	COORDINATE destm = XYP_Coord(x2, y2);
-	COORDINATE side1 = XYP_Coord(x1a, y1a);
-	COORDINATE dest1 = destm;
-	COORDINATE side2 = XYP_Coord(x1b, y1b);
-	COORDINATE dest2 = destm;
-	// Limit to TacMap
-	//ShowUIMessage(true, false, "Before tacmap push: %08x, %08x", main, destm);
-	bool drawm = Map.Push_Onto_TacMap(main, destm);
-	//ShowUIMessage(true, false, "After tacmap push: %s, %08x, %08x", drawm ? "true": "false", main, destm);
-	bool draw1 = Map.Push_Onto_TacMap(side1, dest1);
-	bool draw2 = Map.Push_Onto_TacMap(side2, dest2);
-	// Nothing to draw!
-	if (!drawm && !draw1 && !draw2) {
+	// Then trims the result to the map border.
+	if (!Get_Laser_Lines(source, dest, mainl, sidel1, sidel2))	{
 		return;
 	}
-
-	// Convert to pixels to draw on screen
-	if (drawm) {
-		Map.Coord_To_Pixel(main, x1, y1);
-		Map.Coord_To_Pixel(destm, x2, y2);
-	}
-	if (draw1) {
-		Map.Coord_To_Pixel(side1, x1a, y1a);
-		Map.Coord_To_Pixel(dest1, x2a, y2a);
-	}
-	if (draw2) {
-		Map.Coord_To_Pixel(side2, x1b, y1b);
-		Map.Coord_To_Pixel(dest2, x2b, y2b);
-	}
-
 	GraphicViewPortClass draw_window(LogicPage->Get_Graphic_Buffer(),
 												WindowList[window][WINDOWX] << 3 + LogicPage->Get_XPos(),
 												WindowList[window][WINDOWY] + LogicPage->Get_YPos(),
 												WindowList[window][WINDOWWIDTH] << 3,
 												WindowList[window][WINDOWHEIGHT]);
 	if (draw_window.Lock()) {
-		if (drawm) draw_window.Draw_Line(x1a, y1a, x2a, y2a, coledge); // 0x7D
-		if (draw1) draw_window.Draw_Line(x1b, y1b, x2b, y2b, coledge); // 0x7D
-		if (draw2) draw_window.Draw_Line(x1, y1, x2, y2, colmain); // 0x7F
+		if (sidel1.draw) {
+			 draw_window.Draw_Line(sidel1.orig_x, sidel1.orig_y, sidel1.dest_x, sidel1.dest_y, coledge); // 0x7D
+		}
+		if (sidel2.draw) {
+			 draw_window.Draw_Line(sidel2.orig_x, sidel2.orig_y, sidel2.dest_x, sidel2.dest_y, coledge); // 0x7D
+		}
+		if (mainl.draw) {
+			 draw_window.Draw_Line(mainl.orig_x, mainl.orig_y, mainl.dest_x, mainl.dest_y, colmain); // 0x7D
+		}
 	}
 	draw_window.Unlock();
 }

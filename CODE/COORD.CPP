@@ -444,15 +444,18 @@ extern int calcy(signed short, short distance);
 /***********************************************************************************************
  * Symmetric_Step -- One component of a Move_Point step, the same size in either direction.    *
  *                                                                                             *
- *    calcx/calcy floor t*distance/128. Floor rounds a negative component away from zero and  *
- *    a positive one toward it, and the tables are not mirror images (+127 vs -126 at the     *
- *    cardinals), so every north or east step came out one lepton shorter than the same step  *
- *    south or west (~13% at infantry speed). Here the first half of the table is the truth,  *
- *    the second half its negative, and the result rounds to nearest (ties away from zero),   *
- *    so moving in dir and in dir+128 are exact opposites. The 127/128 scale is unchanged.    *
+ *    calcx/calcy floor t*distance/128. Floor rounds a negative component away from zero and   *
+ *    a positive one toward it, and the tables are not mirror images (+127 vs -126 at the      *
+ *    cardinals), so every north or east step came out one lepton shorter than the same step   *
+ *    south or west (~13% at infantry speed). Here the first half of the table is the truth,   *
+ *    the second half its negative, and the result rounds to nearest (ties away from zero),    *
+ *    so moving in dir and in dir+128 are exact opposites. The 127/128 scale is unchanged.     *
  *=============================================================================================*/
 static int Symmetric_Step(char const * table, DirType dir, unsigned short distance)
 {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("static int Symmetric_Step(char const * table, DirType dir, unsigned short distance)");
+#endif
 	int t = ((unsigned char)dir < 128) ? table[(unsigned char)dir] : -table[(unsigned char)dir - 128];
 	long q = (long)t * (long)distance;
 	return (q >= 0) ? (int)((q + 64) / 128) : -(int)((-q + 64) / 128);
@@ -606,6 +609,9 @@ void Move_Point(short &x, short &y, register DirType dir, unsigned short distanc
  *=============================================================================================*/
 int Distance(short x1, short y1, short x2, short y2)
 {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("int Distance(short x1, short y1, short x2, short y2)");
+#endif
 	// Nyerguds's C&C Patch Project v1.04: Migrated RA version of Distance function.
 	int diff1 = y1 - y2;
 	if (diff1 < 0) diff1 = -diff1;
@@ -713,6 +719,7 @@ int Distance(CELL coord1, CELL coord2)
  *                                                                                             *
  * INPUT:   x, y      -- The pixel coordinates to add as cell.                                 *
  *          x0, y0    -- The origin pixel coordinates to make the points relative to.          *
+ *          scale_x, scale_y -- The amount to scale down to adjust to the larger grid.         *
  *          buffer    -- The output buffer to store the relative cells into.                   *
  *          capacity  -- Maxi;u; capacity of the buffer.                                       *
  *          count     -- Yhe current fill level of the buffer. Gets increased as it fills.     *
@@ -724,12 +731,15 @@ int Distance(CELL coord1, CELL coord2)
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Created.                                                                 *
  *=============================================================================================*/
-bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, short* buffer, int capacity, int& count)
+bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_y, short* buffer, int capacity, int& count)
 {
-	int cell_x      = x / CELL_PIXEL_W;
-	int cell_y      = y / CELL_PIXEL_H;
-	int base_cell_x = x0 / CELL_PIXEL_W;
-	int base_cell_y = y0 / CELL_PIXEL_H;
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_y, short* buffer, int capacity, int& count)");
+#endif
+	int cell_x      = x / scale_x;
+	int cell_y      = y / scale_y;
+	int base_cell_x = x0 / scale_x;
+	int base_cell_y = y0 / scale_y;
 
 	int offset = (cell_y - base_cell_y) * MAP_CELL_W + (cell_x - base_cell_x);
 
@@ -757,7 +767,8 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, short* buffer, int capa
  *                                                                                             *
  * INPUT:   x1, y1    -- The map pixel coordinates of the start point of the line.             *
  *          x2, y2    -- The map pixel coordinates of the end point of the line.               *
- *          base_x, base_y  -- The map pixel coordinates to make the points relative to.       *
+ *          scale_x, scale_y -- The amount to scale down to adjust to the larger grid.         *
+ *          base_x, base_y   -- The map pixel coordinates to make the points relative to.      *
  *          buffer    -- The output buffer to store the relative cells into.                   *
  *          capacity  -- Maximum capacity of the buffer.                                       *
  *          count     -- Yhe current fill level of the buffer. Gets increased as it fills.     *
@@ -769,8 +780,11 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, short* buffer, int capa
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Created.                                                                 *
  *=============================================================================================*/
-bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, short* buffer, int capacity, int& count)
+bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, short* buffer, int capacity, int& count)
 {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, short* buffer, int capacity, int& count)");
+#endif
 	if (capacity <= 0) {
 		return false;
 	}
@@ -789,7 +803,7 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 	int x = x1;
 	int y = y1;
 
-	if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, buffer, capacity, count)) {
+	if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, buffer, capacity, count)) {
 		buffer[capacity-1] = REFRESH_EOL;
 		return(false);
 	}
@@ -799,11 +813,11 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 		if (decision == 0) {
 			// The line crosses a corner.
 			// Include both adjacent cells as well.
-			if (!Add_Line_Overlap_Cell(x + sx, y, base_x, base_y, buffer, capacity, count)) {
+			if (!Add_Line_Overlap_Cell(x + sx, y, base_x, base_y, scale_x, scale_y, buffer, capacity, count)) {
 				buffer[capacity-1] = REFRESH_EOL;
 				return(false);
 			}
-			if (!Add_Line_Overlap_Cell(x, y + sy, base_x, base_y, buffer, capacity, count)) {
+			if (!Add_Line_Overlap_Cell(x, y + sy, base_x, base_y, scale_x, scale_y, buffer, capacity, count)) {
 				buffer[capacity-1] = REFRESH_EOL;
 				return(false);
 			}
@@ -818,7 +832,7 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 			y += sy;
 			iy++;
 		}
-		if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, buffer, capacity, count)) {
+		if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, buffer, capacity, count)) {
 			buffer[capacity-1] = REFRESH_EOL;
 			return(false);
 		}

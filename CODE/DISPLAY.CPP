@@ -3314,21 +3314,20 @@ void DisplayClass::Refresh_Pan(bool force)
 		*/
 		int x1,y1, x2,y2;
 		CELL cell;
-/*
-		// Experimental. Doesn't seem to function right so far. The Build_Line_Overlap_List might need adjusting.
 		static short OverlapLine[64 + 1];
 		int count = 0;
 		short const *list = &OverlapLine[0];
 		// convert from screen pixels to absolute coords
-		COORDINATE p1 = Pixel_To_Coord(PanX, PanY);
-		COORDINATE p2 = Pixel_To_Coord(NewPanX, NewPanY);
-		// convert from screen coords to absolute pixels
+		COORDINATE tcoord = XY_Coord(Pixel_To_Lepton(Lepton_To_Pixel(Coord_X(TacticalCoord))), Pixel_To_Lepton(Lepton_To_Pixel(Coord_Y(TacticalCoord))));
+		COORDINATE p1 = Coord_Add(tcoord, XYPixel_Coord(PanX, PanY));
+		COORDINATE p2 = Coord_Add(tcoord,XYPixel_Coord(NewPanX, NewPanY));
+		// convert to absolute pixels
 		x1 = Lepton_To_Pixel(Coord_X(p1));
 		y1 = Lepton_To_Pixel(Coord_Y(p1));
 		x2 = Lepton_To_Pixel(Coord_X(p2));
 		y2 = Lepton_To_Pixel(Coord_Y(p2));
 		// Build an overlap list for the line.
-		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, OverlapLine, sizeof(OverlapLine) / sizeof(short), count)) {
+		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, CELL_PIXEL_W, CELL_PIXEL_H, OverlapLine, sizeof(OverlapLine) / sizeof(short), count)) {
 			cell = Coord_Cell(p1);
 			while (*list != REFRESH_EOL) {
 				CELL newcell = cell + *list++;
@@ -3336,9 +3335,9 @@ void DisplayClass::Refresh_Pan(bool force)
 					(*this)[newcell].Redraw_Objects();
 				}
 			}
-		} else {
-*/
-		// brute force it for the whole square.
+			return;
+		}
+		// If the above failed, brute force it for the whole square.
 		x1 = PanX+TacPixelX;
 		y1 = PanY+TacPixelY;
 		x2 = NewPanX+TacPixelX;

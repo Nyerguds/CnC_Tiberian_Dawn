@@ -496,14 +496,11 @@ void BulletClass::AI(void)
 					Coord = Coord_Scatter(Coord, 0x0020);
 				}
 				if (Class->Explosion != ANIM_NONE) {
-					AnimClass * anim = new AnimClass(Class->Explosion, Coord);
 					/*
 					**	Set payback on this animation, in case the animation itself can deal damage.
 					**	An example of this would be the nuclear explosion.
 					*/
-					if (anim) {
-						anim->Set_Payback(payback, Owner);
-					}
+					AnimClass * anim = new AnimClass(Class->Explosion, Coord, payback, Owner);
 				}
 				delete this;
 				return;

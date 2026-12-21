@@ -763,6 +763,10 @@ inline COORDINATE Adjacent_Cell(COORDINATE coord, DirType dir) {return Adjacent_
 inline CELL Adjacent_Cell(CELL cell, FacingType dir) {return dir == FACING_NONE ? cell : (CELL)(cell + AdjacentCell[dir]);}
 inline CELL Adjacent_Cell(CELL cell, DirType dir) {return (CELL)(cell + AdjacentCell[Dir_Facing(dir)]);}
 inline int Lepton_To_Pixel(int lepton) {return ((lepton * ICON_PIXEL_W) + (ICON_LEPTON_W / 2)) / ICON_LEPTON_W;}
+inline int Lepton_To_Pixel_W (int lepton) {return ((lepton * ICON_PIXEL_W) + (ICON_LEPTON_W / 2)) / ICON_LEPTON_W;}
+inline int Lepton_To_Pixel_H (int lepton) {return ((lepton * ICON_PIXEL_H) + (ICON_LEPTON_H / 2)) / ICON_LEPTON_H;}
+inline int Coord_Pixel_X (COORDINATE coord) {return Lepton_To_Pixel_W(Coord_X(coord));}
+inline int Coord_Pixel_Y (COORDINATE coord) {return Lepton_To_Pixel_H(Coord_Y(coord));}
 inline int Pixel_To_Lepton(int pixel) {return ((pixel * ICON_LEPTON_W) + (ICON_PIXEL_W / 2)) / ICON_PIXEL_W;}
 inline FacingType Facing_To_8(DirType facing) {return (FacingType)(((unsigned char)(facing|0x10))>>5);}
 inline COORDINATE XYP_Coord(int x,int y) {return XY_Coord(Pixel_To_Lepton(x), Pixel_To_Lepton(y));};
@@ -840,7 +844,7 @@ int Distance(int x1, int y1, int x2, int y2);
 int Distance(short x1, short y1, short x2, short y2);
 int Distance(COORDINATE coord1, COORDINATE coord2);
 int Distance(CELL coord1, CELL coord2);
-bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, short* buffer, int capacity, int& count);
+bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, short* buffer, int capacity, int& count);
 
 #if(0)
 #ifndef NOMEMCHECK

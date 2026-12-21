@@ -354,4 +354,8 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Fixed radar activation and deactivation animations going too fast. They now go at a rate determined by the game speed.
 * Fixed the lack of radar shutdown animation when the player loses their Communications Center.
 * Fixed the diagonals on range calculation. The range calculation is still octagonal, but now at least it's a regular octagon.
-* Changed the laser beam into an animation that lasts 5 game ticks. It now also draws correctly when crossing the screen edge.
+* The laser beam no longer pauses the game for a split second. It is now treated as an animation that lasts 5 game ticks.
+* The laser beam is now drawn in the correct position when it crosses the screen edge.
+* [\Internal]\ The laser beam no longer causes a full map refresh when it vanishes.
+* The tiberium fill pips on buildings will now update immediately when money changes, rather than only when the building redraws to a new state.
+* [\Internal]\ Buildings that have any tiberium storage capacity at all , no matter how small, will now always show a pip.

@@ -2621,13 +2621,13 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 			}
 			// Nyerguds's C&C Patch Project v1.04: Fix double barrel units showing flash on wrong barrel.
 			// Don't call Fire_Coord() again; IsSecondShot has potentially changed. Use cached coords.
+			// Nyerguds's C&C Patch Project v1.04: damage from animations is attributed.
+			// If fire spreads from this animation, this unit will be blamed for it.
 			// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
 			// Feed the target and color values for the laser into the anim.
-			AnimClass * flash = new AnimClass(anim, fire_coord, 0, 1, target, 0x7F, 0x7D);
+			AnimClass * flash = new AnimClass(anim, fire_coord, 0, 1, this, *House, target, 0x7F, 0x7D);
 			if (flash) {
 				flash->Attach_To(this);
-				// If fire spreads from this animation, this unit will be blamed for it.
-				flash->Set_Payback(this);
 			}
 		}
 

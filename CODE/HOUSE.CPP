@@ -1754,6 +1754,21 @@ void HouseClass::Silo_Redraw_Check(long oldtib, long oldcap)
 				b->Mark(MARK_CHANGE);
 			}
 		}
+	} else {
+		/*
+		**	Nyerguds's C&C Patch Project v1.04: Fix storage pips updating.
+		**	If the ratio didn't change, do redraw any storage-capable
+		**	buildings that are selected, so their fill pips are updated.
+		*/
+		for (int index = 0; index < CurrentObject.Count(); index++) {
+			ObjectClass * ob = CurrentObject[index];
+			if (ob && ob->What_Am_I() == RTTI_BUILDING) {
+				BuildingClass * b = (BuildingClass*)ob;
+				if (b && !b->IsInLimbo && b->House == this && ((BuildingTypeClass const *)b->Techno_Type_Class())->Capacity > 0) {
+					b->Mark(MARK_CHANGE);
+				}
+			}
+		}
 	}
 }
 
@@ -2683,14 +2698,12 @@ bool HouseClass::Place_Special_Blast(SpecialWeaponType id, CELL cell)
 #endif
 	Validate();
 	BuildingClass * launchsite = NULL;
-	AnimClass * anim = 0;
 	switch (id) {
 
 		case SPC_ION_CANNON:
 			if (IonCannon.Is_Ready()) {
 				launchsite = Find_Launch_Site(STRUCT_EYE, STRUCTF_EYE);
-				anim = new AnimClass(ANIM_ION_CANNON, Cell_Coord(cell));
-				if (anim) anim->Set_Payback(launchsite, *this);
+				new AnimClass(ANIM_ION_CANNON, Cell_Coord(cell), launchsite, *this);
 				IonCannon.Discharged(PlayerPtr == this);
 				IsRecalcNeeded = true;
 			}
@@ -2720,7 +2733,7 @@ bool HouseClass::Place_Special_Blast(SpecialWeaponType id, CELL cell)
 				**	Search for a suitable launch site for this missile.
 				*/
 				BuildingClass * fallback = Find_Launch_Site(STRUCT_TEMPLE, STRUCTF_TEMPLE);
-				launchsite = *fallback == STRUCT_TEMPLE ? fallback : NULL;
+				launchsite = (fallback != NULL && *fallback == STRUCT_TEMPLE) ? fallback : NULL;
 
 				/*
 				**	If a launch site was found, then proceed with the normal launch

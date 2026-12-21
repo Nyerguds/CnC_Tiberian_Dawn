@@ -457,17 +457,17 @@ ResultType InfantryClass::Take_Damage(int & damage, int distance, WarheadType wa
 		**	Flame thrower infantry always go out with a bang.
 		*/
 		if (*this == INFANTRY_E4) {
-			new AnimClass(ANIM_NAPALM1, Coord);
+			new AnimClass(ANIM_NAPALM1, Coord, source, house);
 			Explosion_Damage(Coord, 80, source, house, WARHEAD_FIRE);
 		}
 
 		if (*this == INFANTRY_E2) {
-			new AnimClass(ANIM_ART_EXP1, Coord);
+			new AnimClass(ANIM_ART_EXP1, Coord, source, house);
 			Explosion_Damage(Coord, 30, source, house, WARHEAD_HE);
 		}
 
 		if (*this == INFANTRY_E5) {
-			new AnimClass(ANIM_CHEM_BALL, Coord);
+			new AnimClass(ANIM_CHEM_BALL, Coord, source, house);
 			Explosion_Damage(Coord, 80, source, house, WARHEAD_HE);
 		}
 

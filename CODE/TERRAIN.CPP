@@ -531,17 +531,15 @@ bool TerrainClass::Catch_Fire(TechnoClass * source, HousesType house)
 			Shorten_Attached_Anims(this, ANIM_BURN_BIG);
 			Shorten_Attached_Anims(this, ANIM_BURN_MED);
 		}
-		AnimClass * anim = new AnimClass(ANIM_BURN_BIG, Coord_Add(Sort_Y(), 0xFFB00000L));
+		AnimClass * anim = new AnimClass(ANIM_BURN_BIG, Coord_Add(Sort_Y(), 0xFFB00000L), source, house);
 		if (anim) {
 			fireadded = true;
 			anim->Attach_To(this);
-			anim->Set_Payback(source, house);
 		}
-		anim = new AnimClass(ANIM_BURN_MED, Coord_Add(Sort_Y(), 0xFF200000L), 15);
+		anim = new AnimClass(ANIM_BURN_MED, Coord_Add(Sort_Y(), 0xFF200000L), 15, 1, source, house);
 		if (anim) {
 			fireadded = true;
 			anim->Attach_To(this);
-			anim->Set_Payback(source, house);
 		}
 		if (fireadded) {
 			IsOnFire = true;

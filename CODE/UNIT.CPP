@@ -1004,7 +1004,7 @@ ResultType UnitClass::Take_Damage(int & damage, int distance, WarheadType warhea
 				Sound_Effect(VOC_DINODIE1, Coord);
 			}
 #endif // OBSOLETE
-			new AnimClass(anim, Coord);
+			new AnimClass(anim, Coord, source, house);
 
 			/*
 			**	When the flame tank blows up, it really blows up. It is
