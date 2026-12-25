@@ -151,7 +151,7 @@ class AnimClass : public ObjectClass, private StageClass {
 		bool Object_Has_Other_Anims(ObjectClass * object, bool damaging);
 		void Set_Payback(TechnoClass * payback, HousesType house = HOUSE_NONE);
 		void Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char centercol, unsigned char edgecol, WindowNumberType window);
-		short const * AnimClass::Get_Laser_Overlap();
+		short const * AnimClass::Get_Laser_Overlap() const;
 
 	private:
 		/*
