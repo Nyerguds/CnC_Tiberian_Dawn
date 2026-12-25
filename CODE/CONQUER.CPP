@@ -2779,11 +2779,11 @@ void Play_Movie(char const * name, ThemeType theme, bool clrscrn)
 				** unless the covert CD is inserted.
 				*/
 				if (!stricmp (palname, "CC2TEASE.VQP")){
-					int cd_index = Get_CD_Index(CCFileClass::Get_CD_Drive(), 1*60);
+					GameDiskType cd_index = Get_CD_Index(CCFileClass::Get_CD_Drive(), 1*60);
 					/*
 					** If cd_index == 2 then its a covert CD
 					*/
-					if (cd_index != 2){
+					if (cd_index != DISK_EXPANSION) {
 							strcpy (palname, "OLDCC2T.VQP");
 					}
 				}
@@ -2795,11 +2795,11 @@ void Play_Movie(char const * name, ThemeType theme, bool clrscrn)
 				** if the covert CD is inserted.
 				*/
 				if (!stricmp (palname, "RETRO.VQP")){
-					int cd_index = Get_CD_Index(CCFileClass::Get_CD_Drive(), 1*60);
+					GameDiskType cd_index = Get_CD_Index(CCFileClass::Get_CD_Drive(), 1*60);
 					/*
 					** If cd_index == 2 then its a covert CD
 					*/
-					if (cd_index == 2){
+					if (cd_index == DISK_EXPANSION){
 						strcpy (palname, "RETROGER.VQP");
 					}
 				}
@@ -3919,20 +3919,17 @@ void Error_In_Heap_Pointers( char *string )
  * INPUT:    drive number                                                                      *
  *           timeout                                                                           *
  *                                                                                             *
- * OUTPUT:   0 = gdi                                                                           *
- *           1 = nod                                                                           *
- *           2 = covert                                                                        *
- *          -1 = non C&C                                                                       *
+ * OUTPUT:   The disk currently in the drive, or DISK_ANY if no C&C disk was inserted.         *
  *                                                                                             *
  * WARNINGS: None                                                                              *
  *                                                                                             *
  * HISTORY:                                                                                    *
  *    5/21/96 5:27PM ST : Created                                                              *
  *=============================================================================================*/
-int Get_CD_Index (int cd_drive, int timeout)
+GameDiskType Get_CD_Index(int cd_drive, int timeout)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("int Get_CD_Index (int cd_drive, int timeout)");
+	CCDebugFunc("GameDiskType Get_CD_Index (int cd_drive, int timeout)");
 #endif
 	char		volume_name[128];
 	unsigned	filename_length;
@@ -3942,12 +3939,16 @@ int Get_CD_Index (int cd_drive, int timeout)
 
 	CountDownTimerClass timer;
 
-	static char * _volid[] = {
+	static char * _volid[DISK_COUNT] = {
+		"GDI",
+		"NOD",
+		"COVERT"
+	};
+	static char * _volid95[DISK_COUNT] = {
 		"GDI95",
 		"NOD95",
 		"COVERT"
 	};
-	static int num_volumes = 3;
 
 	char	buffer[128];
 
@@ -3971,10 +3972,10 @@ int Get_CD_Index (int cd_drive, int timeout)
 											(unsigned long)0)) {
 
 			/*
-			** Try opening 'movies.mix' to verify that the CD is really there and is what
+			** Try opening 'general.mix' to verify that the CD is really there and is what
 			** it says it is.
 			*/
-			sprintf(buffer, "%c:\\movies.mix", 'A' + cd_drive);
+			sprintf(buffer, "%c:\\general.mix", 'A' + cd_drive);
 
 			HANDLE handle = CreateFile(buffer, GENERIC_READ, FILE_SHARE_READ,
 													NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
@@ -3985,26 +3986,32 @@ int Get_CD_Index (int cd_drive, int timeout)
 				/*
 				** Match the volume label to the list of known C&C volume labels.
 				*/
-				for (int i=0 ; i<num_volumes ; i++){
-					if (!stricmp(_volid[i], volume_name)) return (i);
+				for (GameDiskType i = DISK_FIRST ; i < DISK_COUNT ; i++) {
+					// Nyerguds's C&C Patch Project v1.04: Allow both DOS and Win95 disks.
+					if (!stricmp(_volid[i], volume_name)) {
+						return(i);
+					}
+					if (!stricmp(_volid95[i], volume_name)) {
+						return(i);
+					}
 				}
-			}else{
-				if (count++){
-					return (-1);
+			} else {
+				if (count++) {
+					return (DISK_ANY);
 				}
 			}
-		}else{
+		} else {
 			/*
 			** Failed to get the volume label on a known CD drive.
 			** If this is a CD changer it may require time to swap the disks so dont return
 			** immediately if the error is ROR_NOT_READY
 			*/
-			if (GetLastError() != ROR_NOT_READY || !timer.Time()) return (-1);
+			if (GetLastError() != ROR_NOT_READY || !timer.Time()) {
+				return(DISK_ANY);
+			}
 		}
-	}while(true);
+	} while(true);
 }
-
-
 
 
 /***********************************************************************************************
@@ -4013,8 +4020,9 @@ int Get_CD_Index (int cd_drive, int timeout)
  *    Call this routine when you need to ensure that the specified CD is actually in the       *
  *    CD-ROM drive.                                                                            *
  *                                                                                             *
- * INPUT:   cd    -- The CD that must be available. This will either be "0" for the GDI CD, or *
- *                   "1" for the Nod CD. If either CD will qualify, then pass in "-1".         *
+ * INPUT:   cd    -- The CD that must be available.                                            *
+ *                                                                                             *
+ *          altcd -- Alternate CD that will also be accepted.                                  *
  *                                                                                             *
  * OUTPUT:  Is the CD inserted and available? If false is returned, then this indicates that   *
  *          the player pressed <CANCEL>.                                                       *
@@ -4026,21 +4034,21 @@ int Get_CD_Index (int cd_drive, int timeout)
  *   05/22/1996  ST : Handles multiple CD drives / CD changers                                 *
  *   06/10/2025 MM  : nuked.                                                                   *
  *=============================================================================================*/
-bool Force_CD_Available(int cd)
+bool Force_CD_Available(GameDiskType cd)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("bool Force_CD_Available(int cd)");
+	CCDebugFunc("bool Force_CD_Available(GameDiskType cd)");
 #endif
 #ifndef TUC_BUILD
 #ifndef DEMO
-	static int _last = -1;
+	static GameDiskType _last = DISK_ANY;
 	int open_failed;
 	int file;
 #endif // DEMO
 	static char _palette[768];
 	static char _hold[256];
 	static void *font;
-	static char * _volid[] = {
+	static char * _volid[DISK_COUNT] = {
 		"GDI",
 		"NOD",
 		"COVERT"
@@ -4052,7 +4060,7 @@ bool Force_CD_Available(int cd)
 	unsigned	filename_length;
 	unsigned	misc_dword;
 	int new_cd_drive = 0;
-	int cd_index;
+	GameDiskType cd_index;
 	char buffer[128];
 	int cd_drive;
 	int current_drive;
@@ -4065,16 +4073,17 @@ bool Force_CD_Available(int cd)
 	** If the required CD is set to -2 then it means that the file is present
 	** on the local hard drive and we shouldn't have to worry about it.
 	*/
-	if (cd == -2) return(true);
+	if (cd == DISK_HD) return(true);
 
 
 	/*
-	** Find out if the CD in the current drive is the one we are looking for
+	** Find out if the CD in the current drive is the one we are looking for.
+	** Get_CD_Index returns DISK_ANY if detection failed.
 	*/
 	current_drive = CCFileClass::Get_CD_Drive();
 	cd_index = Get_CD_Index(current_drive, 1*60);
-	if (cd_index >= 0){
-		if (cd == cd_index || cd == -1){
+	if (cd_index != DISK_ANY) {
+		if (cd == cd_index || cd == DISK_ANY || (cd == DISK_CAMPAIGN && (cd_index == DISK_GDI || cd_index == DISK_NOD))) {
 			/*
 			** The required CD is still in the CD drive we used last time
 			*/
@@ -4082,32 +4091,30 @@ bool Force_CD_Available(int cd)
 		}
 	}
 
-
 	/*
-	** Flag that we will have to restart the theme
+	** Flag that we will have to restart the theme.
 	*/
 	theme_playing = Theme.What_Is_Playing();
 	Theme.Stop();
 
-
-	if (!new_cd_drive){
+	if (!new_cd_drive) {
 		/*
-		** Check the last CD drive we used if its different from the current one
+		** Check the last CD drive we used if it's different from the current one.
 		*/
 		int last_drive = CCFileClass::Get_Last_CD_Drive();
 		/*
-		** Make sure the last drive is valid and it isnt the current drive
+		** Make sure the last drive is valid and it isnt the current drive.
 		*/
-		if (last_drive && last_drive != CCFileClass::Get_CD_Drive()){
+		if (last_drive && last_drive != CCFileClass::Get_CD_Drive()) {
 			/*
-			** Find out if there is a C&C cd in the last drive and if so is it the one we are looking for
-			** Give it a nice big timeout so the CD changer has time to swap the discs
+			** Find out if there is a C&C cd in the last drive, and if so, is it the one we are looking for?
+			** Give it a nice big timeout so the CD changer has time to swap the discs.
 			*/
 			cd_index = Get_CD_Index(last_drive, 10*60);
-			if (cd_index >= 0){
-				if (cd == cd_index || cd == -1){
+			if (cd_index != DISK_ANY) {
+				if (cd == cd_index || cd == DISK_ANY || (cd == DISK_CAMPAIGN && (cd_index == DISK_GDI || cd_index == DISK_NOD))) {
 					/*
-					** The required CD is in the CD drive we used last time
+					** The required CD is in the CD drive we used last time.
 					*/
 					new_cd_drive = last_drive;
 				}
@@ -4119,7 +4126,7 @@ bool Force_CD_Available(int cd)
 	** Lordy. No sign of that blimming CD anywhere. Search all the CD drives
 	** then if we still cant find it prompt the user to insert it.
 	*/
-	if (!new_cd_drive){
+	if (!new_cd_drive) {
 
 		/*
 		** Small timeout for the first pass through the drives
@@ -4133,11 +4140,11 @@ bool Force_CD_Available(int cd)
 			for (int i=0 ; i<CDList.Get_Number_Of_Drives() ; i++){
 				cd_drive = CDList.Get_Next_CD_Drive();
 				cd_index = Get_CD_Index(cd_drive, drive_search_timeout);
-				if (cd_index>=0){
+				if (cd_index != DISK_ANY) {
 					/*
 					** We found a C&C cd - lets see if it was the one we were looking for
 					*/
-					if (cd == cd_index || cd == -1){
+					if (cd == cd_index || cd == DISK_ANY || (cd == DISK_CAMPAIGN && (cd_index == DISK_GDI || cd_index == DISK_NOD))) {
 						/*
 						** Woohoo! The disk was in a different cd drive. Refresh the search path list
 				 		* and return.
@@ -4161,14 +4168,14 @@ bool Force_CD_Available(int cd)
 			/*
 			**	Prompt to insert the CD into the drive.
 			*/
-			if (cd == -1) {
-				sprintf(buffer, Text_String(TXT_CD_DIALOG_1), cd+1, _volid[cd]);
+			if (cd == DISK_ANY) {
+				sprintf(buffer, Text_String(TXT_CD_DIALOG_1));
+			} else  if (cd == DISK_EXPANSION) {
+				sprintf(buffer, Text_String(TXT_CD_DIALOG_3));
+			} else if (cd == DISK_CAMPAIGN) {
+				sprintf(buffer, Text_String(TXT_CD_DIALOG_2), 0, "GDI/NOD");
 			} else {
-				if (cd == 2) {
-					sprintf(buffer, Text_String(TXT_CD_DIALOG_3));
-				} else {
-					sprintf(buffer, Text_String(TXT_CD_DIALOG_2), cd+1, _volid[cd]);
-				}
+				sprintf(buffer, Text_String(TXT_CD_DIALOG_2), cd+1, _volid[cd]);
 			}
 			GraphicViewPortClass * oldpage = Set_Logic_Page(SeenBuff);
 			theme_playing = Theme.What_Is_Playing();
@@ -4182,12 +4189,13 @@ bool Force_CD_Available(int cd)
 			/*
 			**	Only set the palette if necessary.
 			*/
-//			if (CurrentPalette[3] == 0) {
-				Set_Palette(GamePalette);
-//			}
+			//if (CurrentPalette[3] == 0) {
+			Set_Palette(GamePalette);
+			//}
 
 			/*
-			** Pretend we are in the game, even if we arent
+			**	Pretend we are in the game, even if we arent,
+			**	so the button shows correctly.
 			*/
 			old_in_main_loop = InMainLoop;
 			InMainLoop = true;
@@ -4221,7 +4229,7 @@ bool Force_CD_Available(int cd)
 	**	If it broke out of the query for CD-ROM loop, then this means that the
 	**	CD-ROM has been inserted.
 	*/
-	if (cd > -1 && _last != cd) {
+	if (cd != DISK_ANY && _last != cd) {
 		_last = cd;
 
 		Theme.Stop();
@@ -4438,6 +4446,8 @@ static void Do_Record_Playback(void)
 		Map.Render();
 	}
 }
+
+
 /***************************************************************************
  * HIRES_RETRIEVE -- retrieves a resolution dependent file                 *
  *                                                                         *

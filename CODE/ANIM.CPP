@@ -1527,12 +1527,12 @@ void AnimClass::Detach(TARGET target, bool all)
 
 
 /***********************************************************************************************
- * AnimClass::Get_Laser_Lines -- converts coordinates to the exact laser line pixel offsets.   *
+ * AnimClass::Get_Laser_Lines -- Gets all coordinates for drawing a laser line.                *
  *                                                                                             *
  *    This routine converts the origin and destination coordinates of a laser beam to the      *
- *    pixel-based offsets of all three lines to draw. The lines all have the same end point.   *
- *    The resulting pixel coordinates are relative to the Tactical screen.                     *
- *    Aded for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.           *
+ *    start and end coordinates of all three lines to draw, possibly truncated to adjust       *
+ *    for points that fall outside the currently viewed area.                                  *
+ *    Added for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.          *
  *                                                                                             *
  * INPUT:   main      -- The origin of the laser beam. Gets adapted to true start point.       *
  *          dest      -- The end point of the laser beam. Gets adapted to true end point.      *
@@ -1570,9 +1570,7 @@ bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& 
 	int x1b = x1 + _nudge_x1b[facing];
 	int y1b = y1 + _nudge_y1b[facing];
 
-		// Convert back to coords so we can execute Push_Onto_TacMap
-	main = XYP_Coord(x1, y1);
-	dest = XYP_Coord(x2, y2);
+	// Convert back to coords so we can execute Push_Onto_TacMap
 	side1 = XYP_Coord(x1a, y1a);
 	dest1 = dest;
 	side2 = XYP_Coord(x1b, y1b);
@@ -1599,12 +1597,13 @@ bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& 
 
 
 /***********************************************************************************************
- * AnimClass::Get_Laser_Lines -- converts coordinates to the exact laser line pixel offsets.   *
+ * AnimClass::Get_Laser_Lines -- converts coordinates to on-screen laser line pixel offsets.   *
  *                                                                                             *
  *    This routine converts the origin and destination coordinates of a laser beam to the      *
  *    pixel-based offsets of all three lines to draw. The lines all have the same end point.   *
- *    The resulting pixel coordinates are still relative to the Tac screen.                    *
- *    Aded for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.           *
+ *    The returned line coordinates are pixel positions relative to the Tac screen, ready      *
+ *    to be drawn on the screen.                                                               *
+ *    Added for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.          *
  *                                                                                             *
  * INPUT:   source    -- The origin of the laser beam.                                         *
  *          dest      -- The end point of the laser beam.                                      *

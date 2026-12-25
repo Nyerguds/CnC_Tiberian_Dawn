@@ -399,17 +399,17 @@ void Do_Win(void)
 	/*
 	**	Play the winning movie and then start the next scenario.
 	*/
-	if (RequiredCD != -2) {
+	if (RequiredCD != DISK_HD) {
 		if (GameToPlay == GAME_NORMAL && Scenario < 20) {
 			if (ScenPlayer == SCEN_PLAYER_GDI) {
-				RequiredCD = 0;
+				RequiredCD = DISK_GDI;
 			} else if (ScenPlayer == SCEN_PLAYER_NOD) {
-				RequiredCD = 1;
+				RequiredCD = DISK_NOD;
 			} else {
-				RequiredCD = -1;
+				RequiredCD = DISK_ANY;
 			}
 		} else {
-			RequiredCD = -1;
+			RequiredCD = DISK_ANY;
 		}
 	}
 
@@ -489,8 +489,8 @@ void Do_Win(void)
 		if (bonusmission) {
 			// Nyerguds's C&C Patch Project v1.04: Minicampaigns system.
 			// This progresses from EA...->EE -> WA...->WE -> XA...->XE
-			ScenarioVarEnum nextvar = ScenVar;
-			ScenarioDirEnum nextdir = ScenDir;
+			ScenarioVarType nextvar = ScenVar;
+			ScenarioDirType nextdir = ScenDir;
 			nextvar++;
 			// Wrap to A variant of next direction.
 			if (nextvar >= SCEN_VAR_COUNT)

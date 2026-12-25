@@ -580,12 +580,13 @@ ThemeType ThemeClass::From_Name(char const * name)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("ThemeType ThemeClass::From_Name(char const * name)");
 #endif
+	ThemeType theme;
 	if (name && strlen(name) > 0) {
 		/*
 		**	First search for an exact name match with the filename
 		**	of the theme. This is guaranteed to be unique.
 		*/
-		for (ThemeType theme = THEME_FIRST; theme < THEME_COUNT; theme++) {
+		for (theme = THEME_FIRST; theme < THEME_COUNT; theme++) {
 			if (stricmp(_themes[theme].Name, name) == 0) {
 				return(theme);
 			}
@@ -640,12 +641,14 @@ void ThemeClass::Scan(void)
 			_themes[theme].VariationAvailable = false;
 		}
 	}
-//	for (ThemeType theme = THEME_FIRST; theme < THEME_COUNT; theme++) {
-//		if (theme == THEME_J1 && !Special.IsJurassic) {
-//			_themes[theme].Available = false;
-//		} else {
-//			_themes[theme].Available = CCFileClass(Theme_File_Name(theme)).Is_Available();
-//		}
-//	}
+	#ifdef NYERPATCH_OBSOLETE
+	for (ThemeType theme = THEME_FIRST; theme < THEME_COUNT; theme++) {
+		if (theme == THEME_J1 && !Special.IsJurassic) {
+			_themes[theme].Available = false;
+		} else {
+			_themes[theme].Available = CCFileClass(Theme_File_Name(theme)).Is_Available();
+		}
+	}
+#endif
 }
 

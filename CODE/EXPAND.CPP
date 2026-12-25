@@ -87,58 +87,69 @@ void EListClass::Draw_Entry(int index, int x, int y, int width, int selected)
 	}
 }
 
-void Add_List_Items(EListClass * list, ScenarioPlayerEnum player, int start, int end, int skipstart, int skipend) {
+void Add_List_Items(EListClass * list, ScenarioPlayerType player, int start, int end, int skipstart, int skipend) {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void Add_List_Items(EListClass * list, ScenarioPlayerEnum player, int start, int end, int skipstart, int skipend)");
+	CCDebugFunc("void Add_List_Items(EListClass * list, ScenarioPlayerType player, int start, int end, int skipstart, int skipend)");
 #endif
 	/*
 	**	Add in all the expansion scenarios.
 	*/
-	char * sbuffer = (char*)_ShapeBuffer;
+	char * inibuffer = (char*)_ShapeBuffer;
 	int startindex = MIN(start, end);
 	int endindex = MAX(start, end);
 	int startskip = MIN(skipstart, skipend);
 	int endskip = MAX(skipstart, skipend);
 	int index;
 	// Nyerguds's TUC Quick Fix Patch v1.03: newmissions-max (enhanced)
+	CCDebugString ("C&C95 - Scanning for addon missions; side %d, range %d-%d, excluding %d-%d.\n", (int)player, start, end, startskip, endskip);
 	for (index = startindex; index <= endindex; index++) {
-		if (index >= startskip && index <= endskip)
+		if (index >= startskip && index <= endskip) {
 			continue;
+		}
 
-		char buffer[128];
+		char namebuffer[128];
 		CCFileClass file;
 
-		Set_Scenario_Name(buffer, index, player, SCEN_DIR_EAST, SCEN_VAR_A);
-		strcat(buffer, ".INI");
-		file.Set_Name(buffer);
-		if (file.Is_Available()) {
-			file.Read(sbuffer, 1000);
-			sbuffer[1000] = '\r';
-			sbuffer[1000+1] = '\n';
-			sbuffer[1000+2] = '\0';
-
-			char prebuffer[4];
-			WWGetPrivateProfileString("Basic", "Prefix", "", prebuffer, sizeof(prebuffer), sbuffer);
-			if (prebuffer[0] == '\0') {
-				WWGetPrivateProfileString("Basic", "Player", "GoodGuy", buffer, sizeof(buffer), sbuffer);
-				HousesType house = HouseTypeClass::From_Name(buffer);
-				HouseTypeClass housetype = HouseTypeClass::As_Reference(house);
-				int name = housetype.ShortName;
-				const char* prefix = name ? Text_String(name) : housetype.Suffix;
-				strncpy(&prebuffer[0], prefix, (sizeof(prebuffer)) - 1);
-			}
-			prebuffer[3] = '\0';
-
-			WWGetPrivateProfileString("Basic", "Name", "x", buffer, sizeof(buffer), sbuffer);
-			char * data = new char [sizeof(int)*2+sizeof(buffer)];
-			*((int*)&data[0]) = index;
-			*((int*)&data[sizeof(int)]) = player;
-			strcpy(&data[sizeof(int)*2], prebuffer);
-			strcat(&data[sizeof(int)*2], ": ");
-			strcat(&data[sizeof(int)*2], buffer);
-			list->Add_Item(data);
+		Set_Scenario_Name(namebuffer, index, player, SCEN_DIR_EAST, SCEN_VAR_A);
+		strcat(namebuffer, ".INI");
+		file.Set_Name(namebuffer);
+		
+		if (!file.Is_Available()) {
+			continue;
 		}
-	}	
+		// Nyerguds's C&C Patch Project v1.04: Fix mission ini file without line end.
+		// Compensate for ini system not handling files not ending on a line break.
+		// Also, expanded this to fuil size to get rid of the silly restriction that
+		// the [Basic] section needs to be at the start of the file.
+		memset(inibuffer, '\0', _ShapeBufferSize);
+		long iniSize = file.Read(inibuffer, _ShapeBufferSize-3);
+		long len = MIN(iniSize, (long)strlen(inibuffer));
+		long end = MIN(len, _ShapeBufferSize-3);
+		inibuffer[end] = '\r';
+		inibuffer[end+1] = '\n';
+		inibuffer[end+2] = '\0';
+
+		char prebuffer[10];
+		WWGetPrivateProfileString("Basic", "Prefix", "", prebuffer, sizeof(prebuffer), inibuffer);
+		if (prebuffer[0] == '\0') {
+			WWGetPrivateProfileString("Basic", "Player", "GoodGuy", namebuffer, sizeof(namebuffer), inibuffer);
+			HousesType house = HouseTypeClass::From_Name(namebuffer);
+			HouseTypeClass housetype = HouseTypeClass::As_Reference(house);
+			int name = housetype.ShortName;
+			const char* prefix = name ? Text_String(name) : housetype.Suffix;
+			strncpy(&prebuffer[0], prefix, (sizeof(prebuffer)) - 1);
+		}
+		prebuffer[(sizeof(prebuffer)) - 1] = '\0';
+
+		WWGetPrivateProfileString("Basic", "Name", "x", namebuffer, sizeof(namebuffer), inibuffer);
+		char * data = new char [sizeof(int)*2 + sizeof(prebuffer) + sizeof(namebuffer)];
+		*((int*)&data[0]) = index;
+		*((int*)&data[sizeof(int)]) = player;
+		strcpy(&data[sizeof(int)*2], prebuffer);
+		strcat(&data[sizeof(int)*2], ": ");
+		strcat(&data[sizeof(int)*2], namebuffer);
+		list->Add_Item(data);
+	}
 }
 
 bool Expansion_Dialog(void)
@@ -157,10 +168,10 @@ bool Expansion_Dialog(void)
 	void const *up_button;
 	void const *down_button;
 
-	if (InMainLoop){
+	if (InMainLoop) {
 		up_button = Hires_Retrieve("BTN-UP.SHP");
 		down_button = Hires_Retrieve("BTN-DN.SHP");
-	}else{
+	} else {
 		up_button = Hires_Retrieve("BTN-UP2.SHP");
 		down_button = Hires_Retrieve("BTN-DN2.SHP");
 	}
@@ -176,20 +187,8 @@ bool Expansion_Dialog(void)
 	/*
 	**	Add in all the expansion scenarios.
 	*/
-	// Bonus_Dialog missions start
-	int bonuslow = 0;
-	// Bonus_Dialog missions end
-	int bonushigh = 0;
-#ifdef BONUS_MISSIONS
-	bonuslow = 60;
-	bonushigh = 62;
-#endif // BONUS_MISSIONS
-	Add_List_Items(&list, SCEN_PLAYER_GDI, 20, 99, bonuslow, bonushigh);
-#ifdef BONUS_MISSIONS
-	bonuslow = 60;
-	bonushigh = 61;
-#endif // BONUS_MISSIONS
-	Add_List_Items(&list, SCEN_PLAYER_NOD, 20, 99, bonuslow, bonushigh);
+	Add_List_Items(&list, SCEN_PLAYER_GDI, 20, 99, BONUS_GDI_FIRST, BONUS_GDI_LAST);
+	Add_List_Items(&list, SCEN_PLAYER_NOD, 20, 99, BONUS_NOD_FIRST, BONUS_NOD_LAST);
 	Add_List_Items(&list, SCEN_PLAYER_JP, 20, 99, 0, 0);
 
 	Set_Logic_Page(SeenBuff);
@@ -205,7 +204,7 @@ bool Expansion_Dialog(void)
 		** If we have just received input focus again after running in the background then
 		** we need to redraw.
 		*/
-		if (AllSurfaces.SurfacesRestored){
+		if (AllSurfaces.SurfacesRestored) {
 			AllSurfaces.SurfacesRestored=FALSE;
 			display=TRUE;
 		}
@@ -334,7 +333,7 @@ bool Bonus_Dialog(void)
 
 	int nameindex = 0;
 	int index;
-	for (index = 60; index < 63; index++) {
+	for (index = BONUS_GDI_FIRST; index <= BONUS_GDI_LAST; index++) {
 		char buffer[128];
 		CCFileClass file;
 
@@ -353,7 +352,7 @@ bool Bonus_Dialog(void)
 		nameindex++;
 	}
 	nameindex = 0;
-	for (index = 60; index < 62; index++) {
+	for (index = BONUS_NOD_FIRST; index <= BONUS_NOD_LAST; index++) {
 		char buffer[128];
 		CCFileClass file;
 

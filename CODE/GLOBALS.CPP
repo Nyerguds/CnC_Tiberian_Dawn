@@ -1032,9 +1032,9 @@ DynamicVectorClass <NodeNameType *> Players;
 char *DebugFname;	// for stoopid debugging purposes
 int DebugLine;		// for stoopid debugging purposes
 #ifdef DEMO
-int RequiredCD = -2;
+GameDiskType RequiredCD = DISK_HD;
 #else
-int RequiredCD = -1;
+GameDiskType RequiredCD = DISK_ANY;
 #endif
 int MouseInstalled;
 // Nyerguds's C&C Patch Project v1.04: Expanded mouse cursor

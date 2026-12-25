@@ -44,6 +44,7 @@
 #include "function.h"
 
 BOOL	InterpolationPaletteChanged = FALSE;
+/*
 extern "C" {
 extern void __cdecl Asm_Interpolate (unsigned char* src_ptr ,
 						 						unsigned char* dest_ptr ,
@@ -62,14 +63,12 @@ extern void __cdecl Asm_Interpolate_Line_Interpolate (unsigned char* src_ptr ,
 												int				lines ,
 												int				src_width ,
 												int				dest_width);
-
 }
+*/
 
-extern "C"{
-	unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
-	unsigned char *InterpolationPalette;
-}
-
+unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
+unsigned char *InterpolationPalette;
+int	CopyType = 2;
 
 
 /***********************************************************************************************
@@ -133,9 +132,6 @@ void Write_Interpolation_Palette (char const *palette_file_name)
 }
 
 
-
-
-
 /***************************************************************************
  * CREATE_PALETTE_INTERPOLATION_TABLE                                      *
  *                                                                         *
@@ -153,9 +149,9 @@ void Create_Palette_Interpolation_Table( void )
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void Create_Palette_Interpolation_Table( void )");
 #endif
-	Asm_Create_Palette_Interpolation_Table();
+	//Asm_Create_Palette_Interpolation_Table();
 
-	#if (0)
+	//#if (0)
 
 	int 				i;
 	int 				j;
@@ -240,18 +236,11 @@ void Create_Palette_Interpolation_Table( void )
 		}
 	}
 
-	#endif
+	//#endif
 	InterpolationPaletteChanged = FALSE;
 	return;
 
 }
-
-
-
-
-
-
-
 
 
 /***********************************************************************************************
@@ -274,7 +263,7 @@ void Create_Palette_Interpolation_Table( void )
  *    12/12/95 12:16PM ST : Created                                                            *
  *=============================================================================================*/
 
-void Increase_Palette_Luminance (unsigned char *palette , int red_percentage , int green_percentage , int blue_percentage ,int cap)
+void Increase_Palette_Luminance(unsigned char *palette , int red_percentage , int green_percentage , int blue_percentage ,int cap)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void Increase_Palette_Luminance (unsigned char *palette , int red_percentage , int green_percentage , int blue_percentage ,int cap)");
@@ -282,8 +271,7 @@ void Increase_Palette_Luminance (unsigned char *palette , int red_percentage , i
 	unsigned	int	red;
 	unsigned	int	green;
 	unsigned	int	blue;
-	for (int i=0 ; i<SIZE_OF_PALETTE*3 ; i+=3){
-
+	for (int i=0 ; i<SIZE_OF_PALETTE*3 ; i+=3) {
 		red 	= (unsigned)*(palette+i);
 		green = (unsigned)*(palette+i+1);
 		blue	= (unsigned)*(palette+i+2);
@@ -301,21 +289,190 @@ void Increase_Palette_Luminance (unsigned char *palette , int red_percentage , i
 		*(palette+i+2)	=(unsigned char)blue;
 
 	}
-
 }
 
 
+void InterpolateSingleLine(const unsigned char * source_ptr, unsigned char * dest_ptr, int source_width)
+{
+	const int pairs = (source_width - 2) / 2;
+
+	unsigned char a;
+	unsigned char b;
+	unsigned char c;
+
+	for (int i = 0; i < pairs; ++i) {
+		a = source_ptr[0];
+		b = source_ptr[1];
+		c = source_ptr[2];
+
+		dest_ptr[0] = a;
+		dest_ptr[1] = PaletteInterpolationTable[b][a];
+		dest_ptr[2] = b;
+		dest_ptr[3] = PaletteInterpolationTable[c][b];
+
+		source_ptr += 2;
+		dest_ptr += 4;
+	}
+
+	// Last two pixels plus fadeout.
+	a = source_ptr[0];
+	b = source_ptr[1];
+
+	dest_ptr[0] = a;
+	dest_ptr[1] = PaletteInterpolationTable[b][a];
+	dest_ptr[2] = b;
+	dest_ptr[3] = PaletteInterpolationTable[0][b];
+}
+
+void InterpolateBetweenLines(const unsigned char * source1, const unsigned char * source2, unsigned char * destination, int source_width)
+{
+	const int count = source_width * 2;
+	for (int i = 0; i < count; ++i) {
+		destination[i] = PaletteInterpolationTable[source2[i]][source1[i]];
+	}
+}
 
 
+/***********************************************************************************************
+ * Interpolate_Line_Scanlines -- interpolate a 320x200 buffer to a 640x400 screen              *
+ *                                                                                             *
+ * INPUT:   src_ptr      -- ptr to source buffer (320x200 image)                               *
+ *          dest_ptr     -- ptr to dest buffer (640x400)                                       *
+ *          source_lines -- height of source buffer                                            *
+ *          source_width -- width of source buffer                                             *
+ *          dest_width   -- width of dest buffer                                               *
+ *                                                                                             *
+ * OUTPUT:      none                                                                           *
+ *                                                                                             *
+ * Warnings:                                                                                   *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/15/1995 ST  : Created.                                                                 *
+ *   12/25/2026 MM  : Converted from asm to c++                                                *
+ *=============================================================================================*/
+void Interpolate_Line_Scanlines(unsigned char* src_ptr, unsigned char* dest_ptr, int source_height, int source_width, int dest_width)
+{
+	for (int i = 0; i < source_height; ++i) {
+		InterpolateSingleLine(src_ptr, dest_ptr, source_width);
+		src_ptr += source_width;
+		dest_ptr += dest_width * 2;
+	}
+}
 
 
+/***********************************************************************************************
+ * Interpolate_Line_Double -- interpolate a 320x200 buffer to a 640x400 screen                 *
+ *                                                                                             *
+ * INPUT:   src_ptr      -- ptr to source buffer (320x200 image)                               *
+ *          dest_ptr     -- ptr to dest buffer (640x400)                                       *
+ *          source_lines -- height of source buffer                                            *
+ *          source_width -- width of source buffer                                             *
+ *          dest_width   -- width of dest buffer                                               *
+ *                                                                                             *
+ * OUTPUT:      none                                                                           *
+ *                                                                                             *
+ * Warnings:                                                                                   *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/15/95 ST : Created.                                                                    *
+ *   12/25/2026 MM  : Converted from asm to c++                                                *
+ *=============================================================================================*/
+void Interpolate_Line_Double(unsigned char* src_ptr, unsigned char* dest_ptr, int source_height, int source_width, int dest_width)
+{
+	unsigned char* second_line;
+	for (int i = 0; i < source_height; ++i) {
+		/* Interpolate the source line horizontally. */
+		InterpolateSingleLine(src_ptr, dest_ptr, source_width);
+		/* Duplicate the interpolated line below it. */
+		second_line = dest_ptr + dest_width;
+		memcpy(second_line, dest_ptr, source_width * 2);
+
+		/* Advance to the next source line and output double-row. */
+		src_ptr += source_width;
+		dest_ptr += dest_width * 2;
+	}
+}
 
 
+/***********************************************************************************************
+ * Interpolate_Line_Interpolate -- interpolate a 320x200 buffer to a 640x400 screen            *
+ *                                                                                             *
+ * INPUT:   src_ptr      -- ptr to source buffer (320x200 image)                               *
+ *          dest_ptr     -- ptr to dest buffer (640x400)                                       *
+ *          source_lines -- height of source buffer                                            *
+ *          source_width -- width of source buffer                                             *
+ *          dest_width   -- width of dest buffer                                               *
+ *                                                                                             *
+ * OUTPUT:      none                                                                           *
+ *                                                                                             *
+ * Warnings:                                                                                   *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/15/95 ST : Created.                                                                    *
+ *   12/25/2026 MM  : Converted from asm to c++                                                *
+ *=============================================================================================*/
+void Interpolate_Line_Interpolate(unsigned char* src_ptr, unsigned char* dest_ptr, int source_lines, int source_width, int dest_width)
+{
+	// These buffers hold horizontally interpolated scanlines.
+	// Each line is 640 bytes (320 source pixels doubled).
+	static unsigned char TopLine[640];
+	static unsigned char BottomLine[640];
+	static unsigned char LineBuffer[640];
+	unsigned char* old_dest;
+	unsigned char* next_line;
+	unsigned char* last_line;
+	int pixel_count;
+	old_dest = dest_ptr;
+	next_line = TopLine;
+	last_line = BottomLine;
 
+	// Number of DWORDs in each horizontally interpolated line.
+	pixel_count = source_width >> 1;
 
+	// Process the first source line.
+	InterpolateSingleLine(src_ptr, next_line, source_width);
+	src_ptr += source_width;
+	// Swap line buffers.
+	unsigned char* temp = next_line;
+	next_line = last_line;
+	last_line = temp;
+	--source_lines;
 
+	// Process the remaining source lines.
+	while (source_lines > 0) {
+			// Horizontally interpolate the next source line.
+			InterpolateSingleLine(src_ptr, next_line, source_width);
+			// Generate the intermediate line between the two.
+			InterpolateBetweenLines(last_line, next_line, LineBuffer, source_width);
+			// Copy the previous source line.
+			// Original assembly uses REP MOVSD.
+			memcpy(old_dest, last_line, pixel_count * 4);
+			// Copy the vertically interpolated line.
+			old_dest += dest_width;
+			memcpy(old_dest, LineBuffer, pixel_count * 4);
+			// Advance destination to the next pair of output lines.
+			old_dest += dest_width;
+			// Advance source.
+			src_ptr += source_width;
+			// Swap line buffers.
+			temp = next_line;
+			next_line = last_line;
+			last_line = temp;
 
-int	CopyType	=0;
+			--source_lines;
+	}
+	memcpy(old_dest, last_line, pixel_count * 4);
+
+	// Clear the unused line buffer to 0
+	memset(next_line, 0, pixel_count * 4);
+	// Interpolate between the final source line and background.
+	InterpolateBetweenLines(last_line, next_line, LineBuffer, source_width);
+	// Advance to the final output line.
+	old_dest += dest_width;
+	// Copy faded row to final buffer line.
+	memcpy(old_dest, LineBuffer, pixel_count * 4);
+}
+
 
 #if( 1 )
 /***************************************************************************
@@ -330,7 +487,7 @@ int	CopyType	=0;
  * HISTORY:                                                                *
  *   12/06/1995  MG : Created.                                             *
  *=========================================================================*/
-void Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *dest ,char const *palette_file_name)
+void Interpolate_2X_Scale(GraphicBufferClass *source, GraphicViewPortClass *dest ,char const *palette_file_name)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *dest ,char const *palette_file_name)");
@@ -349,11 +506,11 @@ void Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *des
 	/*
 	**If a palette table exists on disk then read it in otherwise create it
 	*/
-	if (InterpolationPaletteChanged){
+	if (InterpolationPaletteChanged) {
 		if (palette_file_name){
 			Read_Interpolation_Palette(palette_file_name);
 		}
-		if (InterpolationPaletteChanged){
+		if (InterpolationPaletteChanged) {
 			Create_Palette_Interpolation_Table();
 		}
 	}
@@ -361,25 +518,25 @@ void Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *des
 	/*
 	** Write the palette table to disk so we dont have to create it again next time
 	*/
-	if (palette_file_name){
+	if (palette_file_name) {
 		Write_Interpolation_Palette(palette_file_name);
 	}
-	if ( dest == &SeenBuff ) Hide_Mouse();
+	if (dest == &SeenBuff) Hide_Mouse();
 
 	Wait_Blit();
 	/*
 	** Lock video surfaces if requred
 	*/
-	if (source->Get_IsDirectDraw()){
-		if (!source->Lock()){
+	if (source->Get_IsDirectDraw()) {
+		if (!source->Lock()) {
 			if (dest == &SeenBuff) Show_Mouse();
 			return;
 		}
 		source_locked = TRUE;
 	}
-	if (dest->Get_IsDirectDraw()){
+	if (dest->Get_IsDirectDraw()) {
 		if (!dest->Lock()) {
-			if (source_locked){
+			if (source_locked) {
 				source->Unlock();
 			}
 			if (dest == &SeenBuff) Show_Mouse();
@@ -400,30 +557,26 @@ void Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *des
 	// Get width of source and dest buffers.
 	//
 	src_width = source->Get_Width();
-	dest_width = 2*(dest->Get_Width() + dest->Get_XAdd() + dest->Get_Pitch());
+	dest_width = dest->Get_Width() + dest->Get_XAdd() + dest->Get_Pitch();
 	last_dest_ptr = dest_ptr;
 
 	/*
 	** Call the appropriate assembly language copy routine
 	*/
 
-#ifdef TUC_BUILD
-        Asm_Interpolate_Line_Double( src_ptr , dest_ptr , source->Get_Height() , src_width , dest_width);
-#else
-	switch (CopyType){
+	switch (CopyType) {
 		case 0:
-			Asm_Interpolate ( src_ptr , dest_ptr , source->Get_Height() , src_width , dest_width);
+			Interpolate_Line_Scanlines(src_ptr, dest_ptr, source->Get_Height(), src_width, dest_width);
 			break;
 
 		case 1:
-			Asm_Interpolate_Line_Double( src_ptr , dest_ptr , source->Get_Height() , src_width , dest_width);
+			Interpolate_Line_Double(src_ptr, dest_ptr, source->Get_Height(), src_width, dest_width);
 			break;
 
 		case 2:
-			Asm_Interpolate_Line_Interpolate( src_ptr , dest_ptr , source->Get_Height() , src_width , dest_width);
+			Interpolate_Line_Interpolate(src_ptr, dest_ptr, source->Get_Height(), src_width, dest_width);
 			break;
 	}
-#endif
 
 #if (0)
 	//

@@ -7,20 +7,19 @@
                 "${workspaceFolder}/CODE/**",
                 "${workspaceFolder}/GCL510/**",
                 "${workspaceFolder}/IPX/**",
-                "${workspaceFolder}/WIN32LIB/**",
-                "${workspaceFolder}/WINVQ/**"
+                "${workspaceFolder}/WINVQ/include",
+                "${workspaceFolder}/WIN32LIB/INCLUDE",
+                "${workspaceFolder}/../WATCOM/h",
+                "${workspaceFolder}/../WATCOM/h/nt"
             ],
             "defines": [
-                "_DEBUG",
-                "UNICODE",
-                "_UNICODE",
                 "__NT__"
             ],
             "windowsSdkVersion": "10.0.19041.0",
-            "compilerPath": "cl.exe",
-            "cStandard": "c11",
+            "compilerPath": "",
+            "cStandard": "c89",
             "cppStandard": "c++98",
-            "intelliSenseMode": "windows-msvc-x64"
+            "intelliSenseMode": "windows-msvc-x86"
         }
     ],
     "version": 4

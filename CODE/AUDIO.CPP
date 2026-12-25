@@ -47,11 +47,11 @@
 /***************************************************************************
 **	Controls what special effects may occur on the sound effect.
 */
-typedef enum {
+enum ContextType {
 	IN_NOVAR,			// No variation or alterations allowed.
 	IN_JUV,				// Juvenile sound effect alternate option.
 	IN_VAR,				// Infantry variance response modification.
-} ContextType;
+};
 
 static struct {
 	char const *Name;		// Digitized voice file name.

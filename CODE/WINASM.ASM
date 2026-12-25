@@ -372,6 +372,9 @@ LineBuffer		dd	640 dup (?)
 
 
 
+IF 0
+; Original interpolation routines. Commented out and replaced by C++.
+
 		segment mycode page public use32 'code'	; Need stricter segment alignment
 
 global		C	Asm_Interpolate:near
@@ -876,6 +879,8 @@ proc		Asm_Create_Palette_Interpolation_Table C near
 
 endp		Asm_Create_Palette_Interpolation_Table
 
+; end of commented out block
+ENDIF
 
 
 

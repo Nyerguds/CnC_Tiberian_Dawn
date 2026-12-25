@@ -117,53 +117,53 @@ bool Init_Game(int , char *[])
 #endif
 	void const *temp_mouse_shapes;
 
-	CCDebugString ("C&C95 - About to load reslib.dll\n");
+	CCDebugString("C&C95 - About to load reslib.dll\n");
 	hCCLibrary = LoadLibrary("reslib.dll");
 
 	/*
 	**	Initialize the game object heaps.
 	*/
-	CCDebugString ("C&C95 - About to enter Units.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Units.Set_Heap\n");
 	Units.Set_Heap(UNIT_MAX);
-	CCDebugString ("C&C95 - About to enter Factories.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Factories.Set_Heap\n");
 	Factories.Set_Heap(FACTORY_MAX);
-	CCDebugString ("C&C95 - About to enter Terrains.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Terrains.Set_Heap\n");
 	Terrains.Set_Heap(TERRAIN_MAX);
-	CCDebugString ("C&C95 - About to enter Templates.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Templates.Set_Heap\n");
 	Templates.Set_Heap(TEMPLATE_MAX);
-	CCDebugString ("C&C95 - About to enter Smudges.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Smudges.Set_Heap\n");
 	Smudges.Set_Heap(SMUDGE_MAX);
-	CCDebugString ("C&C95 - About to enter Overlays.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Overlays.Set_Heap\n");
 	Overlays.Set_Heap(OVERLAY_MAX);
-	CCDebugString ("C&C95 - About to enter Infantry.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Infantry.Set_Heap\n");
 	Infantry.Set_Heap(INFANTRY_MAX);
-	CCDebugString ("C&C95 - About to enter Bullets.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Bullets.Set_Heap\n");
 	Bullets.Set_Heap(BULLET_MAX);
-	CCDebugString ("C&C95 - About to enter Buildings.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Buildings.Set_Heap\n");
 	Buildings.Set_Heap(BUILDING_MAX);
-	CCDebugString ("C&C95 - About to enter Anims.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Anims.Set_Heap\n");
 	Anims.Set_Heap(ANIM_MAX);
-	CCDebugString ("C&C95 - About to enter Aircraft.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Aircraft.Set_Heap\n");
 	Aircraft.Set_Heap(AIRCRAFT_MAX);
-	CCDebugString ("C&C95 - About to enter Triggers.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Triggers.Set_Heap\n");
 	Triggers.Set_Heap(TRIGGER_MAX);
-	CCDebugString ("C&C95 - About to enter TeamTypes.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter TeamTypes.Set_Heap\n");
 	TeamTypes.Set_Heap(TEAMTYPE_MAX);
-	CCDebugString ("C&C95 - About to enter Teams.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Teams.Set_Heap\n");
 	Teams.Set_Heap(TEAM_MAX);
-	CCDebugString ("C&C95 - About to enter Houses.Set_Heap\n");
+	CCDebugString("C&C95 - About to enter Houses.Set_Heap\n");
 	Houses.Set_Heap(HOUSE_MAX);
 
 	/*
 	**	Initialize all the waypoints to invalid values.
 	*/
-	CCDebugString ("C&C95 - About to clear waypoints\n");
+	CCDebugString("C&C95 - About to clear waypoints\n");
 	memset(Waypoint, 0xFF, sizeof(Waypoint));
 
 	/*
 	**	Setup the keyboard processor in preparation for the game.
 	*/
-	CCDebugString ("C&C95 - About to do various keyboard inits\n");
+	CCDebugString("C&C95 - About to do various keyboard inits\n");
 #ifdef FIX_ME_LATER
 	Keyboard_Attributes_Off(TRACKEXT | PAUSEON | BREAKON | SCROLLLOCKON | CTRLSON | CTRLCON | PASSBREAKS | FILTERONLY | TASKSWITCHABLE);
 #endif //FIX_ME_LATER
@@ -176,36 +176,36 @@ bool Init_Game(int , char *[])
 	**	and ShapeBufferSize to these values, so it can be accessed for other
 	**	purposes.
 	*/
-	CCDebugString ("C&C95 - About to call Set_Shape_Buffer\n");
+	CCDebugString("C&C95 - About to call Set_Shape_Buffer\n");
 	Set_Shape_Buffer(new unsigned char[SHAPE_BUFFER_SIZE], SHAPE_BUFFER_SIZE);
 
 	/*
 	**	Bootstrap enough of the system so that the error dialog box can sucessfully
 	**	be displayed.
 	*/
-	CCDebugString ("C&C95 - About to register CCLOCAL.MIX\n");
+	CCDebugString("C&C95 - About to register CCLOCAL.MIX\n");
 #ifdef DEMO
 	new MixFileClass("DEMOL.MIX");
 	MixFileClass::Cache("DEMOL.MIX");
 #else
-	int temp = RequiredCD;
-	RequiredCD = -2;
+	GameDiskType temp = RequiredCD;
+	RequiredCD = DISK_HD;
 	new MixFileClass("CCLOCAL.MIX");			// Cached.
 	MixFileClass::Cache("CCLOCAL.MIX");
-	CCDebugString ("C&C95 - About to register UPDATE.MIX\n");
+	CCDebugString("C&C95 - About to register UPDATE.MIX\n");
 	new MixFileClass("UPDATE.MIX");			// Cached.
-	CCDebugString ("C&C95 - About to register UPDATEC.MIX\n");
+	CCDebugString("C&C95 - About to register UPDATEC.MIX\n");
 	new MixFileClass("UPDATEC.MIX");			// Cached.
 	MixFileClass::Cache("UPDATEC.MIX");
 #ifdef JAPANESE
-	CCDebugString ("C&C95 - About to register LANGUAGE.MIX\n");
+	CCDebugString("C&C95 - About to register LANGUAGE.MIX\n");
 	new MixFileClass("LANGUAGE.MIX");
 #endif	//JAPANESE
 
 	RequiredCD = temp;
 
 #endif
-	CCDebugString ("C&C95 - About to load fonts\n");
+	CCDebugString("C&C95 - About to load fonts\n");
 	Green12FontPtr = Load_Alloc_Data(CCFileClass("12GREEN.FNT"));
 	Green12GradFontPtr = Load_Alloc_Data(CCFileClass("12GRNGRD.FNT"));
 	MapFontPtr = Load_Alloc_Data(CCFileClass("8FAT.FNT"));
@@ -229,19 +229,19 @@ bool Init_Game(int , char *[])
 	WhitePalette = new(MEM_CLEAR|MEM_REAL) unsigned char[768];
 	memset(WhitePalette, 63, 768);
 
-	CCDebugString ("C&C95 - About to set palette\n");
+	CCDebugString("C&C95 - About to set palette\n");
 	memset(BlackPalette, 0x01, 768);
 	if (!Special.IsFromInstall) Set_Palette(BlackPalette);
 	memset(BlackPalette, 0, 768);
 	if (!Special.IsFromInstall) {
 		Set_Palette(BlackPalette);
-		CCDebugString ("C&C95 - About to clear visible page\n");
+		CCDebugString("C&C95 - About to clear visible page\n");
 		VisiblePage.Clear();
 	}
 
 	Set_Palette(GamePalette);
 
-	CCDebugString ("C&C95 - About to set the mouse shape\n");
+	CCDebugString("C&C95 - About to set the mouse shape\n");
 	/*
 	** Since there is no mouse shape currently available we need'
 	** to set one of our own.
@@ -262,17 +262,17 @@ bool Init_Game(int , char *[])
 		}
 	}
 
-	CCDebugString ("C&C95 - About to enter wait for focus loop\n");
+	CCDebugString("C&C95 - About to enter wait for focus loop\n");
 	/*
 	** Process the message loop until we are in focus.
 	*/
 	do {
-		CCDebugString ("C&C95 - About to call Keyboard::Check\n");
+		CCDebugString("C&C95 - About to call Keyboard::Check\n");
 		Keyboard::Check();
 	}while (!GameInFocus);
 	AllSurfaces.SurfacesRestored=FALSE;
 
-	CCDebugString ("C&C95 - About to load the language file\n");
+	CCDebugString("C&C95 - About to load the language file\n");
 	/*
 	**	Fetch the language text from the hard drive first. If it cannot be
 	**	found on the hard drive, then look for it in the mixfile.
@@ -339,13 +339,13 @@ bool Init_Game(int , char *[])
 #endif
 #ifdef TUC_BUILD
 	CCFileClass::Set_Search_Drives(".");
-	RequiredCD = -2;
-#else
-	CCDebugString ("C&C95 - About to search for CD drives\n");
+	RequiredCD = DISK_HD;
+#else // not TUC_build
 	/*
 	**	Always try to look at the CD-ROM for data files.
 	*/
 	if (!CCFileClass::Is_There_Search_Drives()) {
+		CCDebugString("C&C95 - About to search for CD drives\n");
 
 		/*
 		** If there are no search drives specified then we must be playing
@@ -357,28 +357,44 @@ bool Init_Game(int , char *[])
 			if (!CDList.Get_Number_Of_Drives()){
 				Set_Palette(GamePalette);
 				Show_Mouse();
+				/*
+				**	Pretend we are in the game, so the button shows correctly.
+				*/
+				InMainLoop = true;
 				CCMessageBox().Process(TXT_CD_ERROR1, TXT_OK);
+				InMainLoop = false;
 				Prog_End();
 				exit(EXIT_FAILURE);
 			}
-			CCFileClass::Set_CD_Drive( CDList.Get_First_CD_Drive() );
+			CCFileClass::Set_CD_Drive(CDList.Get_First_CD_Drive());
 
 			error = CCFileClass::Set_Search_Drives("?:\\");
 			switch(error) {
 				case 1:
 					Set_Palette(GamePalette);
 					Show_Mouse();
+					/*
+					**	Pretend we are in the game, so the button shows correctly.
+					*/
+					InMainLoop = true;
 					CCMessageBox().Process(TXT_CD_ERROR1, TXT_OK);
+					InMainLoop = false;
 					Prog_End();
 					exit(EXIT_FAILURE);
 
 				case 2:
 					Set_Palette(GamePalette);
 					Show_Mouse();
+
+					/*
+					**	Pretend we are in the game, so the button shows correctly.
+					*/
+					InMainLoop = true;
 					if (CCMessageBox().Process(TXT_CD_DIALOG_1, TXT_OK, TXT_CANCEL) == 1) {
 						Prog_End();
 						exit(EXIT_FAILURE);
 					}
+					InMainLoop = false;
 					Hide_Mouse();
 					break;
 
@@ -394,22 +410,22 @@ bool Init_Game(int , char *[])
 		} while (error);
 
 #ifdef DEMO
-		RequiredCD = -2;
+		RequiredCD = DISK_HD;
 #else
-		RequiredCD = -1;
-#endif
+		RequiredCD = DISK_ANY;
+#endif // DEMO
 	} else {
-
+		CCDebugString("C&C95 - CD drives search skipped; local path was supplied.\n");
 		/*
 		** If there are search drives specified then all files are to be
 		** considered local.
 		*/
-		RequiredCD = -2;
+		RequiredCD = DISK_HD;
 	}
-#endif // TUC_BUILD
+#endif // not TUC_build
 
 #ifndef DEMO
-	CCDebugString ("C&C95 - About to register addon mixfiles\n");
+	CCDebugString("C&C95 - About to register addon mixfiles\n");
 	/*
 	**	Before all else, cache any additional mixfiles.
 	*/
@@ -417,32 +433,38 @@ bool Init_Game(int , char *[])
 	if (!_dos_findfirst("SC*.MIX", _A_NORMAL, &ff)) {
 		char * ptr;
 		do {
+			if (stricmp(ff.name, "SCORES.MIX") == 0)
+			{
+				CCDebugString("C&C95 - Skipping %s as addon mixfile.\n", ff.name);
+				continue;
+			}
+			CCDebugString("C&C95 - Found cache addon mixfile %s\n", ff.name);
 			ptr = strdup(ff.name);
 			new MixFileClass(ptr);
 			MixFileClass::Cache(ptr);
 //			free(ptr);
 		} while(!_dos_findnext(&ff));
+	} else {
+		CCDebugString("C&C95 - No cache addon mixfiles found.\n");
 	}
 	if (!_dos_findfirst("SS*.MIX", _A_NORMAL, &ff)) {
 		char * ptr;
 		do {
+			CCDebugString("C&C95 - Found non-cache addon mixfile %s\n", ff.name);
 			ptr = strdup(ff.name);
 			new MixFileClass(ptr);
 //			free(ptr);
 		} while(!_dos_findnext(&ff));
+	} else {
+		CCDebugString("C&C95 - No non-cache addon mixfiles found.\n");
 	}
-#endif	//DEMO
+#endif	//not DEMO
 
-	CCDebugString ("C&C95 - About to register GENERAL.MIX\n");
+#ifdef OBSOLETE_NYERPATCH
+	CCDebugString("C&C95 - About to register GENERAL.MIX\n");
 	if (GeneralMix) delete GeneralMix;
 	GeneralMix = new MixFileClass("GENERAL.MIX");
-
-//	if (!_dos_findfirst("SC*.MIX", _A_NORMAL, &ff)) {
-//		do {
-//			new MixFileClass(ff.name);
-//			MixFileClass::Cache(ff.name);
-//		} while(!_dos_findnext(&ff));
-//	}
+#endif
 
 	/*
 	**	Inform the file system of the various MIX files.
@@ -455,17 +477,19 @@ bool Init_Game(int , char *[])
 		ThemeClass::Scan();
 	}
 
-#else
-	CCDebugString ("C&C95 - About to register CONQUER.MIX\n");
+#else // not DEMO
+	CCDebugString("C&C95 - About to register CONQUER.MIX\n");
 	new MixFileClass("CONQUER.MIX");			// Cached.
-	CCDebugString ("C&C95 - About to register TRANSIT.MIX\n");
+	CCDebugString("C&C95 - About to register TRANSIT.MIX\n");
 	new MixFileClass("TRANSIT.MIX");
 
-	CCDebugString ("C&C95 - About to register GENERAL.MIX\n");
-	if (!GeneralMix) GeneralMix = new MixFileClass("GENERAL.MIX");			// Never cached.
+	CCDebugString("C&C95 - About to register GENERAL.MIX\n");
+	if (GeneralMix) delete GeneralMix;
+	GeneralMix = new MixFileClass("GENERAL.MIX");
+	//if (!GeneralMix) GeneralMix = new MixFileClass("GENERAL.MIX");			// Never cached.
 
 //	if (CCFileClass("MOVIES.MIX").Is_Available()) {
-	CCDebugString ("C&C95 - About to register MOVIES.MIX\n");
+	CCDebugString("C&C95 - About to register MOVIES.MIX\n");
 		if (!MoviesMix) MoviesMix = new MixFileClass("MOVIES.MIX");			// Never cached.
 //	}
 
@@ -504,48 +528,53 @@ bool Init_Game(int , char *[])
 	Free (file_ptr);
 
 #endif	//(0)
+#endif // not DEMO
 
+	CCDebugString("C&C95 - About to load game settings.\n");
+	/*
+	**	Read game options, so the GameSpeed is initialized when multiplayer
+	** dialogs are invoked.  (GameSpeed must be synchronized between systems.)
+	*/
+	Options.Load_Settings();
 
-
+#ifndef DEMO
 	/*
 	**	Register the score mixfile.
 	*/
-	CCDebugString ("C&C95 - About to register SCORES.MIX\n");
+	CCDebugString("C&C95 - About to register SCORES.MIX\n");
 	ScoresPresent = false;
-//	if (CCFileClass("SCORES.MIX").Is_Available()) {
-		ScoresPresent = true;
-		if (!ScoreMix) {
-			ScoreMix = new MixFileClass("SCORES.MIX");
-			ThemeClass::Scan();
-		}
-//	}
-#endif
+	ScoresPresent = true;
+	if (!ScoreMix) {
+		ScoreMix = new MixFileClass("SCORES.MIX");
+		ThemeClass::Scan();
+	}
+#endif // not DEMO
 
 	/*
 	**	These are sound card specific, but the install program would have
 	**	copied the coorect versions to the hard drive.
 	*/
-	CCDebugString ("C&C95 - About to register SPEECH.MIX\n");
+	CCDebugString("C&C95 - About to register SPEECH.MIX\n");
 	if (CCFileClass("SPEECH.MIX").Is_Available()) {
 		new MixFileClass("SPEECH.MIX");			// Never cached.
 	}
-	CCDebugString ("C&C95 - About to register SOUNDS.MIX\n");
+	CCDebugString("C&C95 - About to register SOUNDS.MIX\n");
 	new MixFileClass("SOUNDS.MIX");			// Cached.
 
 	/*
 	**	Initialize the animation system.
 	*/
-	CCDebugString ("C&C95 - About to initialise the animation system\n");
+	CCDebugString("C&C95 - About to initialise the animation system\n");
 	Anim_Init();
 
-	if (SpawnedFromWChat){
+	if (SpawnedFromWChat) {
 		Special.IsFromWChat = true;
 	}
 
 	/*
 	**	Play the introduction movies.
 	*/
-	CCDebugString ("C&C95 - About to play the intro movie\n");
+	CCDebugString("C&C95 - About to play the intro movie\n");
 	if (!Special.IsFromInstall && !Special.IsFromWChat) Play_Intro(true);
 
 	/*
@@ -679,22 +708,13 @@ bool Init_Game(int , char *[])
 	memcpy (GamePalette, Palette, 768);
 	memcpy (OriginalPalette, Palette, 768);
 
-	/*
-	**	Read game options, so the GameSpeed is initialized when multiplayer
-	** dialogs are invoked.  (GameSpeed must be synchronized between systems.)
-	*/
-	Options.Load_Settings();
-
 	// Nyerguds's TUC Quick Fix Patch v1.02: zounds
 	// This only works once the settings have been loaded.
 	if (SampleType != 0 && !Debug_Quiet && Special.IsJuvenile) {
 		new MixFileClass("ZOUNDS.MIX");		// Cached.
 		MixFileClass::Cache("ZOUNDS.MIX");
 	}
-	// Nyerguds's TUC Quick Fix Patch v1.03: var-only-music
-	if (Special.IsVariation) {
-		ThemeClass::Scan();
-	}
+
 	return(true);
 }
 
@@ -1010,7 +1030,7 @@ bool Select_Game(bool fade)
 
 #ifdef BONUS_MISSIONS
 #ifndef TUC_BUILD
-			int cd_index = -2;
+			GameDiskType cd_index = DISK_HD;
 #endif // TUC_BUILD
 #endif // BONUS_MISSIONS
 
@@ -1023,9 +1043,9 @@ bool Select_Game(bool fade)
 					** Only call up the internet menu code if we dont already have connect info from WChat
 					*/
 					if (!DDEServer.Get_MPlayer_Game_Info()){
-						CCDebugString ("C&C95 - About to call Internet Menu.\n");
+						CCDebugString("C&C95 - About to call Internet Menu.\n");
 						if (Do_The_Internet_Menu_Thang() && DDEServer.Get_MPlayer_Game_Info()){
-							CCDebugString ("C&C95 - About to call Check_From_WChat.\n");
+							CCDebugString("C&C95 - About to call Check_From_WChat.\n");
 							Check_From_WChat(NULL);
 							selection = SEL_MULTIPLAYER_GAME;
 							display = false;
@@ -1035,7 +1055,7 @@ bool Select_Game(bool fade)
 							display = true;
 						}
 					}else{
-						CCDebugString ("C&C95 - About to call Check_From_WChat.\n");
+						CCDebugString("C&C95 - About to call Check_From_WChat.\n");
 						Check_From_WChat(NULL);
 						display = false;
 						GameToPlay = GAME_INTERNET;
@@ -1078,8 +1098,8 @@ bool Select_Game(bool fade)
 					/*
 					** If cd_index == 2 then its a covert CD
 					*/
-					if (cd_index == 2){
-						RequiredCD = 0;
+					if (cd_index != DISK_GDI && cd_index != DISK_NOD) {
+						RequiredCD = DISK_CAMPAIGN;
 						if (!Force_CD_Available (RequiredCD)){
 							Prog_End();
 							exit(EXIT_FAILURE);
@@ -1250,23 +1270,23 @@ bool Select_Game(bool fade)
 						** Handle being spawned from WChat. Intermnet play based on IPX code now.
 						*/
 						case GAME_INTERNET:
-							CCDebugString ("C&C95 - case GAME_INTERNET:\n");
+							CCDebugString("C&C95 - case GAME_INTERNET:\n");
 							if (Special.IsFromWChat){
 								//MessageBox (NULL, "About to restore focus to C&C95", "C&C95", MB_OK);
-								CCDebugString ("C&C95 - About to give myself focus.\n");
+								CCDebugString("C&C95 - About to give myself focus.\n");
 								SetForegroundWindow ( MainWindow );
 								ShowWindow ( MainWindow, ShowCommand );
 
-								CCDebugString ("C&C95 - About to initialise Winsock.\n");
+								CCDebugString("C&C95 - About to initialise Winsock.\n");
 								if (Winsock.Init()){
-									CCDebugString ("C&C95 - About to read multiplayer settings.\n");
+									CCDebugString("C&C95 - About to read multiplayer settings.\n");
 									Read_MultiPlayer_Settings ();
 									Server = PlanetWestwoodIsHost;
 
-									CCDebugString ("C&C95 - About to set addresses.\n");
+									CCDebugString("C&C95 - About to set addresses.\n");
 									Winsock.Set_Host_Address(PlanetWestwoodIPAddress);
 
-									CCDebugString ("C&C95 - About to call Start_Server or Start_Client.\n");
+									CCDebugString("C&C95 - About to call Start_Server or Start_Client.\n");
 									if (Server){
 										ModemGameToPlay = INTERNET_HOST;
 										Winsock.Start_Server();
@@ -1280,41 +1300,41 @@ bool Select_Game(bool fade)
 									/*
 									** Flush out any pending packets from a previous game.
 									*/
-									CCDebugString ("C&C95 - About to flush packet queue.\n");
-									CCDebugString ("C&C95 - Allocating scrap memory.\n");
+									CCDebugString("C&C95 - About to flush packet queue.\n");
+									CCDebugString("C&C95 - Allocating scrap memory.\n");
 									char *temp_buffer = new char[1024];
 
-									CCDebugString ("C&C95 - Creating timer class instance.\n");
+									CCDebugString("C&C95 - Creating timer class instance.\n");
 									CountDownTimerClass ptimer;
 
-									CCDebugString ("C&C95 - Entering read loop.\n");
+									CCDebugString("C&C95 - Entering read loop.\n");
 									while (Winsock.Read(temp_buffer, 1024)){
 
-										CCDebugString ("C&C95 - Discarding a packet.\n");
+										CCDebugString("C&C95 - Discarding a packet.\n");
 										ptimer.Set (30, true);
 										while (ptimer.Time()){};
-										CCDebugString ("C&C95 - Ready to check for more packets.\n");
+										CCDebugString("C&C95 - Ready to check for more packets.\n");
 
 									}
-									CCDebugString ("C&C95 - About to delete scrap memory.\n");
+									CCDebugString("C&C95 - About to delete scrap memory.\n");
 									delete temp_buffer;
 //#endif	//(0)
 
 
 
 								}else{
-									CCDebugString ("C&C95 - Winsock failed to initialise.\n");
+									CCDebugString("C&C95 - Winsock failed to initialise.\n");
 									GameToPlay = GAME_NORMAL;
 									selection = SEL_EXIT;
 									Special.IsFromWChat = false;
 									break;
 								}
 
-								CCDebugString ("C&C95 - About to call Init_Network.\n");
+								CCDebugString("C&C95 - About to call Init_Network.\n");
 								Init_Network();
 
 								if (DDEServer.Get_MPlayer_Game_Info()){
-									CCDebugString ("C&C95 - About to call Read_Game_Options.\n");
+									CCDebugString("C&C95 - About to call Read_Game_Options.\n");
 									Read_Game_Options( NULL );
 								}else{
 									Read_Game_Options( "C&CSPAWN.INI" );
@@ -1322,9 +1342,9 @@ bool Select_Game(bool fade)
 
 								if (Server){
 
-									CCDebugString ("C&C95 - About to call Server_Remote_Connect.\n");
+									CCDebugString("C&C95 - About to call Server_Remote_Connect.\n");
 									if (Server_Remote_Connect()){
-										CCDebugString ("C&C95 - Server_Remote_Connect returned success.\n");
+										CCDebugString("C&C95 - Server_Remote_Connect returned success.\n");
 										break;
 									}else{
 										/*
@@ -1341,9 +1361,9 @@ bool Select_Game(bool fade)
 										break;
 									}
 								}else{
-									CCDebugString ("C&C95 - About to call Client_Remote_Connect.\n");
+									CCDebugString("C&C95 - About to call Client_Remote_Connect.\n");
 									if (Client_Remote_Connect()){
-										CCDebugString ("C&C95 - Client_Remote_Connect returned success.\n");
+										CCDebugString("C&C95 - Client_Remote_Connect returned success.\n");
 										break;
 									}else{
 										/*
@@ -1401,16 +1421,16 @@ bool Select_Game(bool fade)
 #if (0)
 								char seed[80];
 								sprintf (seed, "Seed: %08x\n", Seed);
-								CCDebugString (seed);
+								CCDebugString(seed);
 
 								sprintf (seed, "rand: %04x\n", rand());
-								CCDebugString (seed);
+								CCDebugString(seed);
 
 								sprintf (seed, "rand: %04x\n", rand());
-								CCDebugString (seed);
+								CCDebugString(seed);
 
 								sprintf (seed, "rand: %04x\n", rand());
-								CCDebugString (seed);
+								CCDebugString(seed);
 #endif
 								Options.ScoreVolume = 0;
 								ScenPlayer = SCEN_PLAYER_MPLAYER;
@@ -1435,7 +1455,7 @@ bool Select_Game(bool fade)
 					Theme.Stop();
 					Call_Back();
 
-					Force_CD_Available(-1);
+					Force_CD_Available(DISK_ANY);
 					Play_Intro(false);
 					Hide_Mouse();
 
@@ -1570,7 +1590,7 @@ bool Select_Game(bool fade)
 			ScenDir = SCEN_DIR_EAST;
 		}
 	}
-	CCDebugString ("C&C95 - About to start game initialisation.\n");
+	CCDebugString("C&C95 - About to start game initialisation.\n");
 #ifdef FORCE_WINSOCK
 	if (GameToPlay == GAME_INTERNET){
 		CommProtocol = COMM_PROTOCOL_MULTI_E_COMP;
@@ -1679,11 +1699,11 @@ bool Select_Game(bool fade)
 		Show_Mouse();
 
 		Special.IsFromInstall = 0;
-		CCDebugString ("C&C95 - Starting scenario.\n");
+		CCDebugString("C&C95 - Starting scenario.\n");
 		if (!Start_Scenario(ScenarioName, 0)) {
 			return(false);
 		}
-		CCDebugString ("C&C95 - Scenario started OK.\n");
+		CCDebugString("C&C95 - Scenario started OK.\n");
 	}
 
 	/*
@@ -1691,7 +1711,7 @@ bool Select_Game(bool fade)
 	**	Do this after loading the scenario, so the map's upper-left corner is
 	**	properly set.
 	*/
-	CCDebugString ("C&C95 - Initialising message system.\n");
+	CCDebugString("C&C95 - Initialising message system.\n");
 	int factor = Get_Resolution_Factor();
 	Messages.Init(Map.TacPixelX, Map.TacPixelY, 6, MAX_MESSAGE_LENGTH, 6*factor+1);
 
@@ -1702,7 +1722,7 @@ bool Select_Game(bool fade)
 	**	started a scenario, Start_Scenario() will have played a couple of VQ
 	**	movies, which will have cleared the screen to black already.)
 	*/
-	CCDebugString ("C&C95 - About to call Call_Back.\n");
+	CCDebugString("C&C95 - About to call Call_Back.\n");
 	Call_Back();
 
 	/*

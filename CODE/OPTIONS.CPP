@@ -555,10 +555,10 @@ void OptionsClass::Adjust_Palette(void *oldpal, void *newpal, unsigned char brig
  * HISTORY:                                                                                    *
  *   02/14/1995 BR : Created.                                                                  *
  *=============================================================================================*/
-void OptionsClass::Load_Settings (void)
+void OptionsClass::Load_Settings(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("void OptionsClass::Load_Settings (void)");
+	CCDebugFunc("void OptionsClass::Load_Settings(void)");
 #endif
 	char *buffer;							// INI staging buffer pointer.
 
@@ -632,6 +632,15 @@ void OptionsClass::Load_Settings (void)
 	NoServiceDoneBeep = WWGetPrivateProfileBool("Patch", "NoServiceDoneBeep", false, buffer);
 
 	char workbuf[128];
+
+	WWGetPrivateProfileString("Options", "VerticalVideoStretch", "I", workbuf, sizeof(workbuf), buffer);
+	unsigned char vvs = workbuf[0];
+	// to uppercase
+	if (vvs >= 'a' && vvs <= 'z') vvs -= ('a' - 'A');
+	if (vvs == 'S' || vvs == '0') CopyType = 0;
+	else if (vvs == 'D' || vvs == '1') CopyType = 1;
+	// else if (vvs == 'I' || vvs == '2') CopyType = 2;
+	else CopyType = 2;
 
 	// If difficulty is not changed from command line, see if it can be changed here.
 	// Despite using the Obfuscate logic, this is not meant as "hidden" option, so it is added under [Patch], not [Options].

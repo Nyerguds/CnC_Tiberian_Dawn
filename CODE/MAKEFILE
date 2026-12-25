@@ -296,7 +296,7 @@ OBJECTS = &
 	MENUS.OBJ &
 	MISSION.OBJ &
 	MIXFILE.OBJ &
-	MOUSE.OBJ &
+	MOUSECL.OBJ &
 	MPLAYER.OBJ &
 	MSGBOX.OBJ &
 	MSGLIST.OBJ &
@@ -616,7 +616,7 @@ BULLET_H =		bullet.h fly.h fuse.h object.h abstract.h
 
 OBJ_H =		$(UNIT_H) $(INFANTRY_H) $(AIRCRAFT_H) $(BUILDING_H) $(BULLET_H)
 
-MAP_H =		base.h mapedit.h mouse.h scroll.h help.h tab.h power.h sidebar.h &
+MAP_H =		base.h mapedit.h mousecl.h scroll.h help.h tab.h power.h sidebar.h &
 			radar.h display.h map.h gscreen.h cell.h
 
 GADGET_H =		textbtn.h shapebtn.h slider.h gauge.h dial8.h edit.h &
@@ -825,7 +825,7 @@ mixfile.obj:	mixfile.cpp $(GENERAL_H) $(FILE_H)
 
 monoc.obj:		monoc.cpp $(GENERAL_H)
 
-mouse.obj:		mouse.cpp $(GENERAL_H) $(MAP_H)
+mousecl.obj:		mousecl.cpp $(GENERAL_H) $(MAP_H)
 
 mplayer.obj:	mplayer.cpp tcpip.h $(GENERAL_H)
 

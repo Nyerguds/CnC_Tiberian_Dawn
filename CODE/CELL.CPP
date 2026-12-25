@@ -80,24 +80,13 @@
 #define	FIXUP		0
 
 /**********************************************************************
- * Concrete fill states. These are bits that can be combined.
- */
-enum ConcFillType {
-	CONC_FILL_NONE   = 0,
-	CONC_FILL_CENTER = 1 << 0,
-	CONC_FILL_TOP    = 1 << 1,
-	CONC_FILL_BOTTOM = 1 << 2,
-};
-
-
-/**********************************************************************
  * Represents the order of the different fill states inside the CONC
  * sprite file. Each state has two icons; one for odd and one for even
  * cells.
  * Note that the first state has these switched on the sprite; it has
  * the even graphics first.
  */
-const ConcFillType ConcIconFillStates[7] = {
+const ConcreteFillType ConcIconFillStates[7] = {
 	/* 0 */ CONC_FILL_CENTER,
 	/* 1 */ CONC_FILL_CENTER | CONC_FILL_BOTTOM | CONC_FILL_TOP,
 	/* 2 */ CONC_FILL_TOP,
@@ -1348,10 +1337,10 @@ bool CellClass:: Adjacent_Is_Valid(FacingType face, bool foroverlay)
  * HISTORY:                                                                                    *
  *   08/13/2025 MM  : Created.                                                                 *
  *=============================================================================================*/
-int Get_Conc_Icon(ConcFillType fillState, bool isOdd)
+int Get_Conc_Icon(ConcreteFillType fillState, bool isOdd)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("int Get_Conc_Icon(ConcFillType fillState, bool isOdd)");
+	CCDebugFunc("int Get_Conc_Icon(ConcreteFillType fillState, bool isOdd)");
 #endif
 	int odd = isOdd ? 1 : 0;
 	int val = fillState < 0 || fillState >= 8 ? 0 : ConcFillStateToIcon[fillState];
@@ -1362,7 +1351,7 @@ int Get_Conc_Icon(ConcFillType fillState, bool isOdd)
 
 
 /***********************************************************************************************
- * Get_Conc_State -- Gets the Concrete fill state as ConcFillType bit flags.                   *
+ * Get_Conc_State -- Gets the Concrete fill state as ConcreteFillType bit flags.               *
  *                                                                                             *
  *    This routine checks if the overlay on the current cell is Concrete, and if so, which     *
  *    combination of filled parts it is made of.                                               *
@@ -1377,10 +1366,10 @@ int Get_Conc_Icon(ConcFillType fillState, bool isOdd)
  * HISTORY:                                                                                    *
  *   08/13/2025 MM  : Created.                                                                 *
  *=============================================================================================*/
-ConcFillType Get_Conc_State(CellClass * cell)
+ConcreteFillType Get_Conc_State(CellClass * cell)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("ConcFillType Get_Conc_State(CellClass * cell)");
+	CCDebugFunc("ConcreteFillType Get_Conc_State(CellClass * cell)");
 #endif
 	if (!cell->Overlay == OVERLAY_CONCRETE) {
 		return CONC_FILL_NONE;
@@ -1417,7 +1406,7 @@ bool CellClass::Is_Ignorable_Concrete()
 	CCDebugFunc("bool CellClass::Is_Ignorable_Concrete()");
 #endif
 	// only true if it is concrete without its center filled.
-	ConcFillType fill = Get_Conc_State(this);
+	ConcreteFillType fill = Get_Conc_State(this);
 	return fill != CONC_FILL_NONE && (fill & CONC_FILL_CENTER) == 0;
 }
 
@@ -1440,10 +1429,10 @@ bool CellClass::Is_Ignorable_Concrete()
  * HISTORY:                                                                                    *
  *   12/31/2025 MM  : Created.                                                                 *
  *=============================================================================================*/
-ConcFillType Build_Conc_Fill_State(CELL cell)
+ConcreteFillType Build_Conc_Fill_State(CELL cell)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("ConcFillType Build_Conc_Fill_State(CELL cell)");
+	CCDebugFunc("ConcreteFillType Build_Conc_Fill_State(CELL cell)");
 #endif
 
 	// Facings to check for adjacent cells around even and odd-cell concrete.
@@ -1453,15 +1442,6 @@ ConcFillType Build_Conc_Fill_State(CELL cell)
 	static FacingType _odd[5] = {FACING_N, FACING_NE, FACING_E, FACING_SE, FACING_S};
 	bool isodd = Cell_X(cell) % 2 == 1;
 	FacingType * checkCells = isodd ? _odd : _even;
-
-	// Concrete adjacency with neighboring cells that are also concrete.
-	// These are bits that can be combined to determine which icon it should get.
-	int CONC_ADJ_NONE       = 0;
-	int CONC_ADJ_TOP        = 1 << 0;
-	int CONC_ADJ_TOPSIDE    = 1 << 1;
-	int CONC_ADJ_SIDE       = 1 << 2;
-	int CONC_ADJ_BOTTOMSIDE = 1 << 3;
-	int CONC_ADJ_BOTTOM     = 1 << 4;
 
 	CellClass * mapcell = &Map[cell];
 	int mask = CONC_ADJ_NONE;
@@ -1487,37 +1467,37 @@ ConcFillType Build_Conc_Fill_State(CELL cell)
 	// Logic to fill the main cell. Standard for a placed cell is to fill the center.
 	bool isFilled = (Get_Conc_State(mapcell) & CONC_FILL_CENTER) != 0;
 	// Start with a clean slate.
-	ConcFillType fillState = isFilled ? CONC_FILL_CENTER : CONC_FILL_NONE;
+	ConcreteFillType fillState = isFilled ? CONC_FILL_CENTER : CONC_FILL_NONE;
 #ifndef FIX_CONCRETE_SQUARE
 	if (isFilled) {
 		if (top || (topSide && side)) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_TOP);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_TOP);
 		}
 		if (bottom || (bottomSide && side)) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_BOTTOM);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_BOTTOM);
 		}
 	} else {
 		if (top && topSide && side) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_TOP);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_TOP);
 		}
 		if (bottom && bottomSide && side) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_BOTTOM);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_BOTTOM);
 		}
 	}
 #else
 	if (isFilled) {
 		if (top || side || topSide) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_TOP);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_TOP);
 		}
 		if (bottom || side || bottomSide) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_BOTTOM);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_BOTTOM);
 		}
 	} else {
 		if ((topSide && side) || (topSide && top) || (top && side)) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_TOP);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_TOP);
 		}
 		if ((bottomSide && side) || (bottomSide && bottom) || (bottom && side)) {
-			fillState = (ConcFillType)(fillState | CONC_FILL_BOTTOM);
+			fillState = (ConcreteFillType)(fillState | CONC_FILL_BOTTOM);
 		}
 	}
 #endif
@@ -1558,7 +1538,7 @@ void CellClass::Concrete_Calc(void)
 	if (!this->Adjacent_Is_Valid(FACING_NONE, true)) {
 		return;
 	}
-	ConcFillType fillState = Build_Conc_Fill_State(cell);
+	ConcreteFillType fillState = Build_Conc_Fill_State(cell);
 	if (overlay == OVERLAY_NONE && fillState == CONC_FILL_NONE) {
 		return;
 	}

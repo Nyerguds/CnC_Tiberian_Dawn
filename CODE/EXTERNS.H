@@ -398,7 +398,7 @@ extern SpecialDialogType	SpecialDialog;
 
 extern char *DebugFname;	// for stoopid debugging purposes
 extern int DebugLine;		// for stoopid debugging purposes
-extern int RequiredCD;
+extern GameDiskType RequiredCD;
 extern int MouseInstalled;
 extern int MouseExpanded;
 extern int AreThingiesEnabled;
@@ -409,7 +409,7 @@ extern WWMouseClass	*WWMouse;
 extern HANDLE hInstance;
 extern int AllDone;
 extern "C" bool MMXAvailable;
-extern int Get_CD_Index (int cd_drive, int timeout);
+extern GameDiskType Get_CD_Index (int cd_drive, int timeout);
 extern void ShowUIMessage(bool mute, bool forcenew, char* message, ...);
 void Memory_Error_Handler(void);
 extern bool GameStatisticsPacketSent;

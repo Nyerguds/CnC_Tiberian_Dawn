@@ -86,7 +86,7 @@ void CCFileClass::Error(int , int , char const * )
 #endif
 #ifdef DEMO
 	if (strstr(File_Name(), "\\")) {
-		if (!Force_CD_Available(-1)) {
+		if (!Force_CD_Available(DISK_ANY)) {
 			Prog_End();
 			exit(EXIT_FAILURE);
 		}

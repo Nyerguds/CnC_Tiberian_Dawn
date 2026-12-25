@@ -420,17 +420,27 @@ bool Load_Game(int id)
 	**	Set the required CD to be in the drive according to the scenario
 	**	loaded.
 	*/
-	if (RequiredCD != -2) {
-		RequiredCD = -1;
-		if (scenario < 20 && GameToPlay == GAME_NORMAL) {
-			if (campaign == SCEN_PLAYER_GDI) {
-				RequiredCD = 0;
-			} else if (campaign == SCEN_PLAYER_NOD) {
-				RequiredCD = 1;
+	if (RequiredCD != DISK_HD) {
+		RequiredCD = DISK_ANY;
+		if (GameToPlay == GAME_NORMAL) {
+			if (scenario < 20) {
+				if (campaign == SCEN_PLAYER_GDI) {
+					RequiredCD = DISK_GDI;
+				} else if (campaign == SCEN_PLAYER_NOD) {
+					RequiredCD = DISK_NOD;
+				}
+			} else {
+				RequiredCD = DISK_EXPANSION;
+#ifdef BONUS_MISSIONS
+				if ((campaign == SCEN_PLAYER_GDI && scenario >= BONUS_GDI_FIRST && scenario <= BONUS_GDI_LAST)
+						|| (campaign == SCEN_PLAYER_NOD && scenario >= BONUS_NOD_FIRST && scenario <= BONUS_NOD_LAST)) {
+					RequiredCD = DISK_CAMPAIGN;
+				}
+#endif
 			}
 		}
 	}
-	if(!Force_CD_Available(RequiredCD)) {
+	if (!Force_CD_Available(RequiredCD)) {
 		Prog_End();
 		exit(EXIT_FAILURE);
 	}

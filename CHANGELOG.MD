@@ -359,3 +359,6 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * [\Internal]\ The laser beam no longer causes a full map refresh when it vanishes.
 * The tiberium fill pips on buildings will now update immediately when money changes, rather than only when the building redraws to a new state.
 * [\Internal]\ Buildings that have any tiberium storage capacity at all , no matter how small, will now always show a pip.
+* Mission ini files are no longer limited to 40kb in length.
+* Mission files for the New Missions list no longer need to have their Name property defined within the first 1000 bytes.
+* \[v1.06\] Video interpolation can now be customized using "VerticalVideoStretch" in conquer.ini as [S]canlines, [D]uplicate, [I]nterpolate.

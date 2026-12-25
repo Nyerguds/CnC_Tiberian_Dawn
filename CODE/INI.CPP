@@ -249,15 +249,15 @@ bool Read_Scenario_Ini(char *root, int nukepieces, bool fresh)
 	*/
 	// Nyerguds's C&C Patch Project v1.04: Allow nonstandard missions with any CD.
 	// Yes, not very useful with the TUC logic removing CD stuff, but I wanted this fixed :p
-	if (RequiredCD != -2) {
-		RequiredCD = -1;
+	if (RequiredCD != DISK_HD) {
+		RequiredCD = DISK_ANY;
 		if (Scenario != 1 && Scenario < 20 && GameToPlay == GAME_NORMAL) {
 			switch (ScenPlayer) {
 				case SCEN_PLAYER_GDI:
-					RequiredCD = 0;
+					RequiredCD = DISK_GDI;
 					break;
 				case SCEN_PLAYER_NOD:
-					RequiredCD = 1;
+					RequiredCD = DISK_NOD;
 					break;
 			}
 		}

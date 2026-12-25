@@ -245,7 +245,7 @@ CELL Coord_Cell(COORDINATE coord);
 #include	"sidebar.h"
 #include	"tab.h"
 #include	"help.h"
-#include	"mouse.h"
+#include	"mousecl.h"
 //#include	"mapedit.h"
 #include	"help.h"
 #include	"target.h"
@@ -342,7 +342,7 @@ void Explosion_Damage(COORDINATE coord, unsigned strength, TechnoClass * source,
 **	CONQUER.CPP
 */
 void Center_About_Objects(void);
-bool Force_CD_Available(int cd);
+bool Force_CD_Available(GameDiskType cd);
 void Handle_View(int view, int action=0);
 void Handle_Team(int team, int action=0);
 TechnoTypeClass const * Fetch_Techno_Type(RTTIType type, int id);
@@ -385,17 +385,16 @@ int Get_Resolution_Factor(void);
 ** INTERPAL.CPP
 */
 #define SIZE_OF_PALETTE 256
-extern	"C" unsigned char *InterpolationPalette;
-extern	BOOL	InterpolationPaletteChanged;
-extern	void 	Interpolate_2X_Scale( GraphicBufferClass *source, GraphicViewPortClass *dest ,char const *palette_file_name);
+extern BOOL	InterpolationPaletteChanged;
+extern int CopyType;
+extern void Interpolate_2X_Scale(GraphicBufferClass *source, GraphicViewPortClass *dest ,char const *palette_file_name);
 void Read_Interpolation_Palette (char const *palette_file_name);
 void Write_Interpolation_Palette (char const *palette_file_name);
-void Increase_Palette_Luminance(unsigned char *InterpolationPalette ,	int RedPercentage ,int GreenPercentage ,int BluePercentage ,int cap);
-extern "C"{
-	extern unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
-	extern unsigned char *InterpolationPalette;
-	void __cdecl Asm_Create_Palette_Interpolation_Table(void);
-}
+void Increase_Palette_Luminance(unsigned char *InterpolationPalette, int RedPercentage, int GreenPercentage, int BluePercentage, int cap);
+extern unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
+extern unsigned char *InterpolationPalette;
+void Create_Palette_Interpolation_Table(void);
+
 
 
 /*
@@ -828,10 +827,8 @@ extern	unsigned char 	*InterpolatedPalettes[100];
 extern BOOL				PalettesRead;
 extern unsigned			PaletteCounter;
 
-extern "C"{
-	extern unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
-	extern unsigned char *InterpolationPalette;
-}
+extern unsigned char PaletteInterpolationTable[SIZE_OF_PALETTE][SIZE_OF_PALETTE];
+extern unsigned char *InterpolationPalette;
 
 extern void Free_Interpolated_Palettes(void);
 extern int Load_Interpolated_Palettes(char const *filename, BOOL add=FALSE);

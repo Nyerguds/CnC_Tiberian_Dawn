@@ -2030,15 +2030,18 @@ bool DisplayClass::Coord_To_Pixel(COORDINATE coord, int &x, int &y)
 /*
 ** Cohen-Sutherland clipping region codes.
 */
-enum {
+enum LineClippingType{
 	CLIP_INSIDE = 0,
-	CLIP_LEFT   = 1,
-	CLIP_RIGHT  = 2,
-	CLIP_TOP    = 4,
-	CLIP_BOTTOM = 8
+	CLIP_LEFT   = 1 << 0,
+	CLIP_RIGHT  = 1 << 1,
+	CLIP_TOP    = 1 << 2,
+	CLIP_BOTTOM = 1 << 3
 };
 
-static int TacMap_OutCode(int x, int y, int left, int right, int top, int bottom)
+/*
+** Detect clipping.
+*/
+static int Clip_OutCode(int x, int y, int left, int right, int top, int bottom)
 {
 	int code = 0;
 	if (x < left)   code |= CLIP_LEFT;
@@ -2056,14 +2059,13 @@ static int TacMap_OutCode(int x, int y, int left, int right, int top, int bottom
  *                                                                                             *
  * INPUT:   source, dest -- References to the coordinates to check.                            *
  *                                                                                             *
- *                                                                                             *
  * OUTPUT:  bool; Are these coordinates in a visible portion of the map?                       *
  *                Returns true if the pushed source & dest are visible, but if neither are     *
  *                within the map, then it returns false.                                       *
  *                                                                                             *
- *                                                                                             *
  * HISTORY:                                                                                    *
  *   03/27/1995 BWG : Created.                                                                 *
+ *   12/19/2026 MM  : Replaced with Cohen-Sutherland clipping algorithm.                       *
  *=============================================================================================*/
 bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 {
@@ -2098,19 +2100,20 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 #endif
 
 	/*
-	** Clip the line against the tactical viewport.
+	**	Clip the line against the tactical viewport.
+	**	This uses the Cohen-Sutherland clipping algorithm.
 	*/
-	int code1 = TacMap_OutCode(x1, y1, left, right, top, bottom);
-	int code2 = TacMap_OutCode(x2, y2, left, right, top, bottom);
+	int code1 = Clip_OutCode(x1, y1, left, right, top, bottom);
+	int code2 = Clip_OutCode(x2, y2, left, right, top, bottom);
 	bool accept = false;
 	for (;;) {
-		if ((code1 | code2) == 0) {
+		if ((code1 | code2) == CLIP_INSIDE) {
 			/*
 			**	Both endpoints are inside; accept and exit loop.
 			*/
 			accept = true;
 			break;
-		} else if ((code1 & code2) != 0) {
+		} else if ((code1 & code2) != CLIP_INSIDE) {
 			/*
 			**	Both endpoints are outside on the same side.
 			**	The line cannot intersect the viewport.
@@ -2119,7 +2122,7 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 		}
 
 		/*
-		** Select whichever endpoint is outside.
+		**	Select whichever endpoint is outside.
 		*/
 		int code = code1 ? code1 : code2;
 
@@ -2127,8 +2130,8 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 		int y = 0;
 
 		/*
-		** Calculate the actual intersection with the
-		** appropriate viewport boundary.
+		**	Calculate the actual intersection with the
+		**	appropriate viewport boundary.
 		*/
 		if (code & CLIP_TOP) {
 			y = top;
@@ -2148,16 +2151,16 @@ bool DisplayClass::Push_Onto_TacMap(COORDINATE &source, COORDINATE &dest)
 		}
 
 		/*
-		** Replace the outside endpoint with the intersection.
+		**	Replace the outside endpoint with the intersection.
 		*/
 		if (code == code1) {
 			x1 = x;
 			y1 = y;
-			code1 = TacMap_OutCode(x1, y1, left, right, top, bottom);
+			code1 = Clip_OutCode(x1, y1, left, right, top, bottom);
 		} else {
 			x2 = x;
 			y2 = y;
-			code2 = TacMap_OutCode(x2, y2, left, right, top, bottom);
+			code2 = Clip_OutCode(x2, y2, left, right, top, bottom);
 		}
 	}
 

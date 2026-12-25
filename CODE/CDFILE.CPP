@@ -231,7 +231,7 @@ int CDFileClass::Set_Search_Drives(char * pathlist)
 					/*
 					** If the drive has a C&C CD in it then add it to the path
 					*/
-					if (Get_CD_Index(CurrentCDDrive, 2*60) >= 0){
+					if (Get_CD_Index(CurrentCDDrive, 2*60) != DISK_ANY) {
 						path[0] = CurrentCDDrive + 'A';
 						Add_Search_Drive(path);
 					}

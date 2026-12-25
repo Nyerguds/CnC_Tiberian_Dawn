@@ -73,6 +73,17 @@
 **  bundle deal.
 */
 //#define BONUS_MISSIONS
+#ifdef BONUS_MISSIONS
+#define BONUS_GDI_FIRST 60
+#define BONUS_GDI_LAST 63
+#define BONUS_NOD_FIRST 60
+#define BONUS_NOD_LAST 61
+#else
+#define BONUS_GDI_FIRST 0
+#define BONUS_GDI_LAST 0
+#define BONUS_NOD_FIRST 0
+#define BONUS_NOD_LAST 0
+#endif
 
 
 /**********************************************************************
@@ -288,12 +299,18 @@ typedef enum RTTIType {
 **	largest shape (uncompressed) that will be drawn. If this value is
 **	changed, be sure to update the makefile and rebuild all of the shape
 **	data files.
+**	Note that this is often also used as buffer for reading .ini files.
+**	Nyerguds's C&C Patch Project v1.04: expanded ini read buffer to 0.5MiB.
 */
-#define SHAPE_BUFFER_SIZE		40000L
+#define SHAPE_BUFFER_SIZE		0x80000L
 
+// These were already no longer used, but I marked them as obsolete
+// just to make it 100% clear -Nyerguds
+#ifdef NYERPATCH_OBSOLETE
 // Use this to allow keep track of versions as they affect saved games.
 #define	VERSION_NUMBER		1
 #define	RELEASE_NUMBER		01
+#endif
 
 #define FAME_FILE_NAME					"HALLFAME.DAT"
 
@@ -332,6 +349,23 @@ typedef enum RTTIType {
 #define	MAP_REGION_WIDTH	(((MAP_CELL_W + (REGION_WIDTH -1)) / REGION_WIDTH)+2)
 #define	MAP_REGION_HEIGHT	(((MAP_CELL_H + (REGION_WIDTH -1)) / REGION_HEIGHT)+2)
 #define  MAP_TOTAL_REGIONS	(MAP_REGION_WIDTH * MAP_REGION_HEIGHT)
+
+
+/**********************************************************************
+**	This defines the different CDs that can be used by the game.
+*/
+enum GameDiskType {
+	DISK_CAMPAIGN = -3,   // Either of the original campaign discs.
+	DISK_HD = -2,         // No disc required; running in hard disk mode.
+	DISK_ANY = -1,        // Any valid C&C disk
+	DISK_GDI = 0,         // GDI disk
+	DISK_NOD = 1,         // Nod disk
+	DISK_EXPANSION = 2,   // Expansion pack disk
+	DISK_COUNT,
+	DISK_FIRST = DISK_GDI
+};
+
+inline GameDiskType operator++(GameDiskType &, int);
 
 
 /**********************************************************************
@@ -636,6 +670,7 @@ typedef enum ResultType {
 } ResultType;
 
 
+#ifndef FIX_CONCRETE
 /**********************************************************************
 **	These are the special concrete control defines. They enumerate the
 **	sequence order of the concrete icons in the concrete art file.
@@ -659,6 +694,33 @@ enum ConcreteEnum {
 	C_UPDOWN_RIGHT=12,
 	C_UPDOWN_LEFT=13
 };
+
+#else
+
+/**********************************************************************
+ * Concrete fill states. These are bits that can be combined.
+ */
+enum ConcreteFillType {
+	CONC_FILL_NONE   = 0,
+	CONC_FILL_CENTER = 1 << 0,
+	CONC_FILL_TOP    = 1 << 1,
+	CONC_FILL_BOTTOM = 1 << 2,
+};
+
+/**********************************************************************
+**	Concrete adjacency with neighboring cells that are also concrete.
+**	These are bits that can be combined to determine which icon it
+**	should get. They are side-independent for left and right facing.
+*/
+enum ConcreteAdjacencyType {
+	CONC_ADJ_NONE       = 0,
+	CONC_ADJ_TOP        = 1 << 0,
+	CONC_ADJ_TOPSIDE    = 1 << 1,
+	CONC_ADJ_SIDE       = 1 << 2,
+	CONC_ADJ_BOTTOMSIDE = 1 << 3,
+	CONC_ADJ_BOTTOM     = 1 << 4
+};
+#endif
 
 
 /**********************************************************************
@@ -743,7 +805,7 @@ inline HousesType operator++(HousesType &, int);
 /**********************************************************************
 **	All colors that houses can have are listed here.
 */
-typedef enum PlayerColorType {
+enum PlayerColorType {
 	REMAP_EXPLICIT_NONE = -2, // Used for explicitly disabling secondary color scheme.
 	REMAP_NONE = -1, // General "not found in lookup" value.
 
@@ -785,7 +847,7 @@ typedef enum PlayerColorType {
 	REMAP_DARK_GRAY, // identical to REMAP_DARK_GREY
 
 	REMAP_COUNT
-} PlayerColorType;
+};
 
 
 /**********************************************************************
