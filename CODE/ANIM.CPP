@@ -1550,17 +1550,15 @@ short const * AnimClass::Get_Laser_Overlap() const
 	static short OverlapLaser[LASER_OVERLAP_MAX + 1];
 	const int bufflen = sizeof(OverlapLaser) / sizeof(short);
 	// Build LASER overlap list.
-	// Spread out the beam according to the direction of the target so it always looks nice.
-	// Then trims the result to the map border.
 	COORDINATE origin = LaserStart;
-	// This whole grid needs to be made relative to the real animation origin point, not the truncated one.
-	int orig_x = Coord_Pixel_X(origin);
-	int orig_y = Coord_Pixel_Y(origin);
 	COORDINATE dest = LaserEnd;
-	if (Is_Laser() || origin == 0L || dest == 0L) {
+	if (!Is_Laser() || origin == 0L || dest == 0L) {
 		OverlapLaser[0] = REFRESH_EOL;
 		return(&OverlapLaser[0]);
 	}
+	// This whole grid needs to be made relative to the real animation origin point, not the truncated one.
+	int orig_x = Coord_Pixel_X(origin);
+	int orig_y = Coord_Pixel_Y(origin);
 	if (!Map.Push_Onto_TacMap(origin, dest)) {
 		OverlapLaser[0] = REFRESH_EOL;
 		return(&OverlapLaser[0]);
