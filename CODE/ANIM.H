@@ -80,6 +80,8 @@ class AnimClass : public ObjectClass, private StageClass {
 		virtual TARGET As_Target(void) const;
 		virtual void Detach(TARGET target, bool all);
 		virtual bool Is_Laser(void) const { return Class->IsLaser; }
+		static bool Get_Laser_Coords(COORDINATE& source, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2, bool limittotac);
+		static bool Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2);
 		/*
 		**	File I/O.
 		*/
@@ -121,15 +123,24 @@ class AnimClass : public ObjectClass, private StageClass {
 
 		/*
 		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
-		**	Laser target coordinates. These indicate that this animation is a laser that
-		**	just draws a beam from the animation's center coordinates to the end point.
+		**	Laser target. This is tracked as long as the animation and the target live.
+		**	If the target gets removed, the last end location will remain cached in LaserEnd.
 		*/
+		TARGET LaserEndTarget;
+
+		/*
+		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
+		**	Laser line coordinates, if the type is a Laser. These are cached from the
+		**	original animation coords and the target coords each time a beam is drawn, so
+		**	the refresh can generate a correct cells list to clean it up.
+		*/
+		COORDINATE LaserStart;
 		COORDINATE LaserEnd;
 
 		/*
 		**	Added by Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
-		**	Laser colors. These indicate the edge and brighter center of the laser beams,
-		**	as palette indices.
+		**	Laser colors. These indicate the brighter center and darker edge of the laser
+		**	beam, as palette indices.
 		*/
 		unsigned char LaserColorMain, LaserColorEdge;
 
@@ -139,9 +150,8 @@ class AnimClass : public ObjectClass, private StageClass {
 		void Start(void);
 		bool Object_Has_Other_Anims(ObjectClass * object, bool damaging);
 		void Set_Payback(TechnoClass * payback, HousesType house = HOUSE_NONE);
-		bool Get_Laser_Lines(COORDINATE& source, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2) const;
-		bool Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2) const;
 		void Draw_Laser(COORDINATE source, COORDINATE dest, unsigned char centercol, unsigned char edgecol, WindowNumberType window);
+		short const * AnimClass::Get_Laser_Overlap();
 
 	private:
 		/*

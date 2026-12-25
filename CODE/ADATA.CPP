@@ -2686,7 +2686,8 @@ AnimTypeClass::AnimTypeClass(AnimType anim, char const *name, int size, int bigg
 	Delay = (unsigned char)delaytime;
 	IsCraterForming = iscrater;
 	IsFlameThrower = isflame;
-	IsGroundLayer = ground;
+	// Lasers are never ground animations.
+	IsGroundLayer = ground && !islaser;
 	IsNormalized = isnormal;
 	IsScorcher = isscorcher;
 	IsSticky = issticky;

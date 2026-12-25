@@ -3317,7 +3317,9 @@ void DisplayClass::Refresh_Pan(bool force)
 		*/
 		int x1,y1, x2,y2;
 		CELL cell;
-		static short OverlapLine[64 + 1];
+		// Should be set to more or less to (MAX(TacXCells,TacXCells) * 5)
+		// depending on the amount of visible cells on TacMap.
+		static short OverlapLine[256 + 1];
 		int count = 0;
 		short const *list = &OverlapLine[0];
 		// convert from screen pixels to absolute coords
@@ -3330,7 +3332,8 @@ void DisplayClass::Refresh_Pan(bool force)
 		x2 = Lepton_To_Pixel(Coord_X(p2));
 		y2 = Lepton_To_Pixel(Coord_Y(p2));
 		// Build an overlap list for the line.
-		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, CELL_PIXEL_W, CELL_PIXEL_H, OverlapLine, sizeof(OverlapLine) / sizeof(short), count)) {
+		const int overlapLen =  sizeof(OverlapLine) / sizeof(short);
+		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, CELL_PIXEL_W, CELL_PIXEL_H, 1, OverlapLine, overlapLen, count)) {
 			cell = Coord_Cell(p1);
 			while (*list != REFRESH_EOL) {
 				CELL newcell = cell + *list++;

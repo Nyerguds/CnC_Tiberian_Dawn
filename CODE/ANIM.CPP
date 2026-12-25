@@ -59,7 +59,7 @@
 #include	"function.h"
 
 // Maximum amount of cells in the overlap list for laser beams.
-#define LASER_OVERLAP_MAX 64
+#define LASER_OVERLAP_MAX 256
 
 /*
 ** This contains the value of the Virtual Function Table Pointer
@@ -301,8 +301,13 @@ void AnimClass::Draw_It(int x, int y, WindowNumberType window)
 #endif
 	Validate();
 	// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
-	if (Class->IsLaser && LaserEnd != 0L) {
-		Draw_Laser(Center_Coord(), LaserEnd, LaserColorMain, LaserColorEdge, window);
+	if (Class->IsLaser && (LaserEndTarget != TARGET_NONE || LaserEnd != 0L)) {
+		// Cache these for the refresh logic.
+		LaserStart = Center_Coord();
+		if (LaserEndTarget != TARGET_NONE) {
+			LaserEnd = As_Coord(LaserEndTarget);
+		}
+		Draw_Laser(LaserStart, LaserEnd, LaserColorMain, LaserColorEdge, window);
 		return;
 	}
 
@@ -458,31 +463,8 @@ short const * AnimClass::Overlap_List(bool /*redraw*/) const
 	};
 
 	// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
-	static short OverlapLaser[LASER_OVERLAP_MAX + 1];
 	if (Class->IsLaser) {
-		// Build LASER overlap list.
-		// Spread out the beam according to the direction of the target so it always looks nice.
-		// Then trims the result to the map border.
-		COORDINATE origin = Center_Coord();
-		COORDINATE orig0 = origin;
-		COORDINATE dest0 = LaserEnd;
-		COORDINATE orig1, dest1, orig2, dest2;
-		if(!Get_Laser_Lines(orig0, dest0, orig1, dest1, orig2, dest2)) {
-			OverlapLaser[0] = REFRESH_EOL;
-			return(&OverlapLaser[0]);
-		}
-		// This whole grid needs to be made relative to the real
-		// animation origin point, not the truncated one.
-		int x1 = Coord_Pixel_X(origin);
-		int y1 = Coord_Pixel_Y(origin);
-		int count = 0;
-		Build_Line_Overlap_List(Coord_Pixel_X(orig0), Coord_Pixel_Y(orig0), Coord_Pixel_X(dest0), Coord_Pixel_Y(dest0), x1, y1,
-			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
-		Build_Line_Overlap_List(Coord_Pixel_X(orig1), Coord_Pixel_Y(orig1), Coord_Pixel_X(dest1), Coord_Pixel_Y(dest1), x1, y1,
-			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
-		Build_Line_Overlap_List(Coord_Pixel_X(orig2), Coord_Pixel_Y(orig2), Coord_Pixel_X(dest2), Coord_Pixel_Y(dest2), x1, y1,
-			CELL_PIXEL_W, CELL_PIXEL_H, OverlapLaser, sizeof(OverlapLaser) / sizeof(short), count);
-		return(&OverlapLaser[0]);
+		return Get_Laser_Overlap();
 	}
 
 	// Nyerguds's C&C Patch Project v1.04: Directional animations.
@@ -755,9 +737,20 @@ void AnimClass::SetData(COORDINATE coord, unsigned char timedelay, unsigned char
 	// Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.
 	// This needs to be added here already for the IsScorcher effect to work.
 	if (Class->IsLaser && target != TARGET_NONE) {
+		LaserStart = coord;
+		LaserEndTarget = target;
 		LaserEnd = As_Coord(target);
 		LaserColorMain = colormain;
 		LaserColorEdge = coloredge;
+		// This adapts the beam to house colour! Nifty, but kinda useless lol.
+		if (payback && 0) {
+			void const* tbl = payback->Techno_Type_Class()->Remap_Table(payback->House, false);
+			if (tbl) {
+				unsigned char const* tblByte = (unsigned char const*)tbl;
+				LaserColorMain = tblByte[0xB0];
+				LaserColorEdge = tblByte[0xB2];
+			}
+		}
 	}
 
 	if (Class->Stages == -1) {
@@ -952,7 +945,7 @@ void AnimClass::AI(void)
 		**	animations move fast enough that they would need to be redrawn every
 		**	game frame anyway so this isn't TOO bad.
 		*/
-		Mark(MARK_CHANGE);
+		Mark(Is_Laser() ? MARK_CHANGE_REDRAW : MARK_CHANGE);
 
 		if (StageClass::Graphic_Logic()) {
 			int stage = Fetch_Stage();
@@ -1511,6 +1504,13 @@ void AnimClass::Detach(TARGET target, bool all)
 		Payback = NULL;
 	}
 
+	// If the laser is tracking an object, stop doing ihat.
+	// Laser tracking should constantly update LaserEnd anyway.
+	// The remainder of the beam will keep firing at the point where the target died.
+	if (target == LaserEndTarget) {
+		LaserEndTarget = NULL;
+	}
+
 	if (Object && Object->As_Target() == target && all) {
 
 		// Nyerguds's C&C Patch Project v1.04: Fix Fire_Out logic.
@@ -1527,19 +1527,71 @@ void AnimClass::Detach(TARGET target, bool all)
 
 
 /***********************************************************************************************
- * AnimClass::Get_Laser_Lines -- Gets all coordinates for drawing a laser line.                *
+ * AnimClass::Get_Laser_Overlap -- Generates the overlap list for a laser beam.                *
+ *                                                                                             *
+ *    Use this routine to generate the overlap list for a laser beam. This will generate a     *
+ *    list every time it is called, from the currently cached LaserStart and LaserEnd coords.  *
+ *                                                                                             *
+ * INPUT:   none                                                                               *
+ *                                                                                             *
+ * OUTPUT:  Returns a pointer to the overlap list for this particular instance of the          *
+ *          animation.                                                                         *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   03/19/1995 JLB : Created.                                                                 *
+ *=============================================================================================*/
+short const * AnimClass::Get_Laser_Overlap() const
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("short const * AnimClass::Get_Laser_Overlap() const");
+#endif
+	static short OverlapLaser[LASER_OVERLAP_MAX + 1];
+	const int bufflen = sizeof(OverlapLaser) / sizeof(short);
+	// Build LASER overlap list.
+	// Spread out the beam according to the direction of the target so it always looks nice.
+	// Then trims the result to the map border.
+	COORDINATE origin = LaserStart;
+	// This whole grid needs to be made relative to the real animation origin point, not the truncated one.
+	int orig_x = Coord_Pixel_X(origin);
+	int orig_y = Coord_Pixel_Y(origin);
+	COORDINATE dest = LaserEnd;
+	if (Is_Laser() || origin == 0L || dest == 0L) {
+		OverlapLaser[0] = REFRESH_EOL;
+		return(&OverlapLaser[0]);
+	}
+	if (!Map.Push_Onto_TacMap(origin, dest)) {
+		OverlapLaser[0] = REFRESH_EOL;
+		return(&OverlapLaser[0]);
+	}
+	for (int i = 0; i < bufflen; ++i) {
+		OverlapLaser[i] = 0;
+	}
+	int count = 0;
+	// This function adds a 3x3 of cells to refresh around each main found cell, so don't worry about the edge lines.
+	Build_Line_Overlap_List(Coord_Pixel_X(origin), Coord_Pixel_Y(origin), Coord_Pixel_X(dest), Coord_Pixel_Y(dest), orig_x, orig_y,
+	 	CELL_PIXEL_W, CELL_PIXEL_H, 1, OverlapLaser, bufflen, count);
+	return(&OverlapLaser[0]);
+}
+
+
+/***********************************************************************************************
+ * AnimClass::Get_Laser_Coords -- Gets all coordinates for drawing a laser line.               *
  *                                                                                             *
  *    This routine converts the origin and destination coordinates of a laser beam to the      *
  *    start and end coordinates of all three lines to draw, possibly truncated to adjust       *
  *    for points that fall outside the currently viewed area.                                  *
  *    Added for Nyerguds's C&C Patch Project v1.04: Draw the laser beam as animation.          *
  *                                                                                             *
- * INPUT:   main      -- The origin of the laser beam. Gets adapted to true start point.       *
- *          dest      -- The end point of the laser beam. Gets adapted to true end point.      *
- *          side1     -- Output coordinates for the start of the first side beam.              *
- *          dest1     -- Output coordinates for the end of the first side beam.                *
- *          side2     -- Output coordinates for the start of the second side beam.             *
- *          dest2     -- Output coordinates for the end of the second side beam.               *
+ * INPUT:   main       -- The origin of the laser beam. Gets adapted to true start point.      *
+ *          dest       -- The end point of the laser beam. Gets adapted to true end point.     *
+ *          side1      -- Output coordinates for the start of the first side beam.             *
+ *          dest1      -- Output coordinates for the end of the first side beam.               *
+ *          side2      -- Output coordinates for the start of the second side beam.            *
+ *          dest2      -- Output coordinates for the end of the second side beam.              *
+ *          limittotac -- Truncate points to all fall inside the TacMap.                       *
+ *          forrefresh -- Spread out both start and end points, and make the spread larger.    *
  *                                                                                             *
  * OUTPUT:  False if all lines are outside the Tac screen and nothing should be drawn.         *
  *                                                                                             *
@@ -1548,10 +1600,10 @@ void AnimClass::Detach(TARGET target, bool all)
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Split off from laser drawing function to be reusable for overlap list.   *
  *=============================================================================================*/
-bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2) const
+bool AnimClass::Get_Laser_Coords(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2, bool limittotac)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
-	CCDebugFunc("bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2) const");
+	CCDebugFunc("bool AnimClass::Get_Laser_Coords(COORDINATE& main, COORDINATE& dest, COORDINATE& side1, COORDINATE& dest1, COORDINATE& side2, COORDINATE& dest2, bool limittotac) const");
 #endif
 	// Nudged pixels for all facings               N   NE  E   SE  S   SW  W   NW
 	static const char _nudge_x1a[FACING_COUNT] = { -1, -1,  0,  0,  1,  1,  0,  0};
@@ -1565,32 +1617,44 @@ bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& 
 	int y2 = Lepton_To_Pixel(Coord_Y(dest));
 	// Spread out the beam according to the direction of the target so it always looks nice.
 	FacingType facing = Facing_To_8((DirType)Desired_Facing8(x1, y1, x2, y2));
-	int x1a = x1 + _nudge_x1a[facing];
-	int y1a = y1 + _nudge_y1a[facing];
-	int x1b = x1 + _nudge_x1b[facing];
-	int y1b = y1 + _nudge_y1b[facing];
+	//bool factor = forrefresh ? CELL_PIXEL_W / 2: 1;
+	int x1a = x1 + _nudge_x1a[facing]; // * factor;
+	int y1a = y1 + _nudge_y1a[facing]; // * factor;
+	int x1b = x1 + _nudge_x1b[facing]; // * factor;
+	int y1b = y1 + _nudge_y1b[facing]; // * factor;
 
 	// Convert back to coords so we can execute Push_Onto_TacMap
 	side1 = XYP_Coord(x1a, y1a);
 	dest1 = dest;
 	side2 = XYP_Coord(x1b, y1b);
 	dest2 = dest;
-	// Limit to TacMap
-	bool mainok = Map.Push_Onto_TacMap(main, dest);
-	bool side1ok = Map.Push_Onto_TacMap(side1, dest1);
-	bool side2ok = Map.Push_Onto_TacMap(side2, dest2);
-	if (!mainok && !side1ok && !side2ok) {
-		main = dest = side1 = dest1 = side2 = dest2 = 0L;
-		return(false);
-	}
-	if (!mainok) {
-		main = dest = 0L;
-	}
-	if (!side1ok) {
-		side1 = dest1 = 0L;
-	}
-	if (!side2ok) {
-		side2 = dest2 = 0L;
+	//if (forrefresh) {
+	//	facing = Facing_To_8((DirType)Desired_Facing8(x2, y2, x1, y1));
+	//	int x2a = x2 + _nudge_x1b[facing] * factor;
+	//	int y2a = y2 + _nudge_y1b[facing] * factor;
+	//	int x2b = x2 + _nudge_x1a[facing] * factor;
+	//	int y2b = y2 + _nudge_y1a[facing] * factor;
+	//	dest1 = XYP_Coord(x2a, y2a);
+	//	dest2 = XYP_Coord(x2b, y2b);
+	//}
+	if (limittotac) {
+		// Limit to TacMap
+		bool mainok = Map.Push_Onto_TacMap(main, dest);
+		bool side1ok = Map.Push_Onto_TacMap(side1, dest1);
+		bool side2ok = Map.Push_Onto_TacMap(side2, dest2);
+		if (!mainok && !side1ok && !side2ok) {
+			main = dest = side1 = dest1 = side2 = dest2 = 0L;
+			return(false);
+		}
+		if (!mainok) {
+			main = dest = 0L;
+		}
+		if (!side1ok) {
+			side1 = dest1 = 0L;
+		}
+		if (!side2ok) {
+			side2 = dest2 = 0L;
+		}
 	}
 	return(true);
 }
@@ -1618,7 +1682,7 @@ bool AnimClass::Get_Laser_Lines(COORDINATE& main, COORDINATE& dest, COORDINATE& 
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Split off from laser drawing function to be reusable for overlap list.   *
  *=============================================================================================*/
-bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2) const
+bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStruct& mainl, DrawLineStruct& sidel1, DrawLineStruct& sidel2) const");
@@ -1627,7 +1691,7 @@ bool AnimClass::Get_Laser_Lines(COORDINATE source, COORDINATE dest, DrawLineStru
 	COORDINATE main = source;
 	COORDINATE destm = dest;
 	COORDINATE side1, dest1, side2, dest2;
-	bool ok = Get_Laser_Lines(main, destm, side1, dest1, side2, dest2);
+	bool ok = Get_Laser_Coords(main, destm, side1, dest1, side2, dest2, true);
 	if (!ok) {
 		// Empty constructor sets "draw" to false.
 		mainl = DrawLineStruct();

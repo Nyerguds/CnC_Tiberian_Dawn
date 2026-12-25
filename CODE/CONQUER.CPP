@@ -84,7 +84,9 @@ void *Get_Shape_Header_Data(void *ptr);
 *****************************************/
 bool Main_Loop();
 void Keyboard_Process(KeyNumType & input);
+void ShowUIMessage(char* message, ...);
 void ShowUIMessage(bool mute, bool forcenew, char* message, ...);
+void ShowUIMessageDebug(char* message, ...);
 #ifndef DEMO
 static void Message_Input(KeyNumType &input);
 #endif
@@ -975,21 +977,52 @@ void Keyboard_Process(KeyNumType &input)
 #endif
 }
 
+
+void ShowUIMessageV(bool mute, bool forcenew, char* message, va_list va) {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void ShowUIMessageV(bool mute, bool forcenew, char* message, va_list va)");
+#endif
+	char txt[128];
+	_vbprintf(txt, sizeof(txt), message, va);
+	txt[sizeof(txt)-1] = '\0';
+	Messages.Add_Message(txt, CC_GREEN,
+		TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_FULLSHADOW, 1200, 0, 0, forcenew, mute);
+	// Map.Flag_To_Redraw(false);
+}
+
+
+void ShowUIMessageDebug(char* message, ...) {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void ShowUIMessageDebug(char* message, ...)");
+#endif
+	va_list	va;
+	va_start(va, message);
+	ShowUIMessageV(true, false, message, va);
+	va_end(va);	
+}
+
+
+void ShowUIMessage(char* message, ...) {
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("void ShowUIMessage(char* message, ...)");
+#endif
+	va_list	va;
+	va_start(va, message);
+	ShowUIMessageV(false, true, message, va);
+	va_end(va);	
+}
+
+
 void ShowUIMessage(bool mute, bool forcenew, char* message, ...) {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void ShowUIMessage(bool mute, bool forcenew, char* message, ...)");
 #endif
 	va_list	va;
-	char txt[128];
 	va_start(va, message);
-	vsprintf(txt, message, va);
-	txt[sizeof(txt)-1] = '\0';
+	ShowUIMessageV(mute, forcenew, message, va);
 	va_end(va);
-
-	Messages.Add_Message(txt, CC_GREEN,
-		TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_FULLSHADOW, 1200, 0, 0, forcenew, mute);
-	Map.Flag_To_Redraw(false);
 }
+
 
 #ifndef DEMO
 /***********************************************************************************************
