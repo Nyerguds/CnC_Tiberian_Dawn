@@ -1093,7 +1093,10 @@ LayerType AnimClass::In_Which_Layer(void) const
 	Validate();
 	// Nyerguds's C&C Patch Project v1.04: laser as animation
 	// Always make Lasers sort as air.
-	if ((Object || Class->IsGroundLayer) && !Class->IsLaser) {
+	if (Class->IsLaser) {
+		return(LAYER_TOP);
+	}
+	if ((Object || Class->IsGroundLayer)) {
 		return(LAYER_GROUND);
 	}
 	return(LAYER_AIR);
