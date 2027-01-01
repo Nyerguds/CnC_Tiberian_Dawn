@@ -499,17 +499,18 @@ inline ThemeType operator++(ThemeType &, int);
 */
 typedef enum ThreatType {
 	THREAT_NORMAL=0x0000,		// Any distance threat scan?
-	THREAT_RANGE=0x0001,			// Limit scan to weapon range?
+THREAT_RANGE=0x0001,			// Limit scan to weapon range?
 	THREAT_AREA=0x0002,			// Limit scan to general area (twice weapon range)?
 	THREAT_AIR=0x0004,			// Scan for air units?
 	THREAT_INFANTRY=0x0008,		// Scan for infantry units?
 	THREAT_VEHICLES=0x0010,		// Scan for vehicles?
 	THREAT_BUILDINGS=0x0020,	// Scan for buildings?
 	THREAT_TIBERIUM=0x0040,		// Limit scan to Tiberium processing objects?
-	THREAT_BOATS=0x0080,			// Scan for gunboats?
+	THREAT_BOATS=0x0080,		// Scan for gunboats?
 	THREAT_CIVILIANS=0x0100,	// Consider civilians to be primary target?
 	THREAT_CAPTURE=0x0200,		// Consider capturable buildings only?
-	THREAT_DUMB=0x0400,		// Emulate old broken scan logic, for Airstrikes.
+	THREAT_DUMB=0x0400,			// Emulate old broken scan logic, for Airstrikes.
+	THREAT_MAPWIDE=0x0800,		// Any distance scan that does not rebalance threat to distance?
 } ThreatType;
 inline ThreatType operator |(ThreatType, ThreatType);
 inline ThreatType operator &(ThreatType, ThreatType);
@@ -2357,18 +2358,18 @@ inline FacingType operator += (FacingType & f1, int f2)
 
 
 typedef enum DirType {
-	DIR_MIN=0,
-	DIR_N=0,
-	DIR_NE=1<<5,
-	DIR_E=2<<5,
-	DIR_SE=3<<5,
-	DIR_S=4<<5,
-	DIR_SW=5<<5,
-	DIR_SW_X1=(5<<5)-8,		// Direction of harvester while unloading.
-	DIR_SW_X2=(5<<5)-16,		// Direction of harvester while unloading.
-	DIR_W=6<<5,
-	DIR_NW=7<<5,
-	DIR_MAX=254
+	DIR_MIN    = 0,
+	DIR_N      = 0,
+	DIR_NE     = 1<<5,
+	DIR_E      = 2<<5,
+	DIR_SE     = 3<<5,
+	DIR_S      = 4<<5,
+	DIR_SW     = 5<<5,
+	DIR_SW_X1  = (5<<5)-8,		// Direction of harvester while unloading.
+	DIR_SW_X2  = (5<<5)-16,		// Direction of harvester while unloading.
+	DIR_W      = 6<<5,
+	DIR_NW     = 7<<5,
+	DIR_MAX    = 254
 } DirType;
 inline DirType operator + (DirType f1, DirType f2)
 {

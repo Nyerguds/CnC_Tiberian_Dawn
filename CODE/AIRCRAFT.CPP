@@ -669,6 +669,10 @@ int AircraftClass::Mission_Hunt(void)
 					Status = FLY_TO_TARGET;
 					return(1);
 				} else {
+					// Nyerguds's C&C Patch Project v1.04: Airstrikes don't care about map location (deactivated).
+					// A new THREAT_MAPWIDE was made to remove the proximity bias in target searching.
+					// Disabled for now because it makes Airstrikes more predictable, and thus cheesable.
+					//ThreatType method = THREAT_MAPWIDE;
 					ThreatType method = THREAT_NORMAL;
 					// Nyerguds's C&C Patch Project v1.04: Original dumb airstrikes.
 					// Allow old dumb airstrikes in the campaigns.

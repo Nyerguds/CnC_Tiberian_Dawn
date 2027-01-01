@@ -1662,22 +1662,27 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	**	Lessen threat as a factor of distance.
 	*/
 	// Nyerguds's C&C Patch Project v1.04: Fixed threat scan code.
-	// Fixed this code to not simply reduce everything to zero.
-	if ((method & THREAT_DUMB) == THREAT_DUMB) {
-		value = 0;
-	} else if (value) {
-		int lrange = range;
-		if (lrange == -1) {
-			// Full map scan. Set "range" to full map times 2.
-			lrange = MAP_CELL_W * 2 * CELL_LEPTON_W;
-		}	else if (lrange == 0) {
-			// Scan in weapons range.
-			lrange = MAX(Weapon_Range(0, true), Weapon_Range(1, true));
-		}
-		if (lrange != 0 && dist != 0) {
-			value = value * lrange / dist;
+	// * Fixed this code to not simply reduce everything to zero.
+	// * Added old "dumb" airstrike override
+	// * Made A-10s ignore range when picking targets.
+	if ((method & THREAT_MAPWIDE) != THREAT_MAPWIDE) {
+		if ((method & THREAT_DUMB) == THREAT_DUMB) {
+			value = 0;
+		} else if (value) {
+			int lrange = range;
+			if (lrange == -1) {
+				// Full map scan. Set "range" to full map times 2.
+				lrange = MAP_CELL_W * 2 * CELL_LEPTON_W;
+			} else if (lrange == 0) {
+				// Scan in weapons range.
+				lrange = MAX(Weapon_Range(0, true), Weapon_Range(1, true));
+			}
+			if (lrange != 0 && dist != 0) {
+				value = value * lrange / dist;
+			}
 		}
 	}
+	// If the unit poses any threat at all, its value is at least 2.
 	if (rawval) {
 		value = MAX(value, 2);
 	}

@@ -101,18 +101,19 @@
 
 
 enum SAMState {
-	SAM_NONE=-1,					// Used for non SAM site buildings.
-	SAM_UNDERGROUND,			// Launcher is underground and awaiting orders.
-	SAM_RISING,					// Doors open and launcher rises to normal locked down position.
-	SAM_READY,					// Launcher can be facing any direction tracking targets.
-	SAM_FIRING,					// Stationary while missile is being fired.
-	SAM_SEEKING,				// Special state in which the SAM Site looks for a new target.
+	SAM_NONE=-1,                // Used for non SAM site buildings.
+	SAM_UNDERGROUND,            // Launcher is underground and awaiting orders.
+	SAM_RISING,                 // Doors open and launcher rises to normal locked down position.
+	SAM_READY,                  // Launcher can be facing any direction tracking targets.
+	SAM_FIRING,                 // Stationary while missile is being fired.
+	SAM_SEEKING,                // State in which the SAM Site looks for a new target.
 #ifdef NYERPATCH_OBSOLETE
-	SAM_READY2,					// Launcher can be facing any direction tracking targets.
-	SAM_FIRING2,				// Stationary while missile is being fired.
+	SAM_READY2,                 // Launcher can be facing any direction tracking targets.
+	SAM_FIRING2,                // Stationary while missile is being fired.
 #endif
-	SAM_LOCKING,				// Rotating to locked position in preparation for lowering.
-	SAM_LOWERING,				// Launcher is lowering into the ground.
+	SAM_LOCKING,                // Rotating to locked position in preparation for lowering.
+	SAM_WAITING,                // Ready to lower but scanning for targets to empty its ammo at.
+	SAM_LOWERING,               // Launcher is lowering into the ground.
 };
 
 
@@ -544,7 +545,7 @@ void BuildingClass::Draw_It(int x, int y, WindowNumberType window)
 				**	from the building's turret facing. All other animation stages
 				**	fetch their frame from the embedded animation sequencer.
 				*/
-				if (Status == SAM_READY || Status == SAM_FIRING || Status == SAM_SEEKING || Status == SAM_LOCKING) {
+				if (Status == SAM_READY || Status == SAM_FIRING || Status == SAM_SEEKING || Status == SAM_LOCKING || Status == SAM_WAITING) {
 					shapenum += 16;
 				} else {
 					shapenum = Fetch_Stage();
@@ -4441,10 +4442,11 @@ int BuildingClass::Mission_Attack(void)
 			**	may rotate to face the target.
 			*/
 			case SAM_RISING:
-				if (Fetch_Stage() == 15) {
+				if (Fetch_Stage() >= 15) {
 					Set_Rate(0);
 					PrimaryFacing = DIR_N;
 					if (!Target_Legal(TarCom) || !Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0)) {
+						// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 						Status = SAM_SEEKING;
 					} else {
 						Status = SAM_READY;
@@ -4462,6 +4464,7 @@ int BuildingClass::Mission_Attack(void)
 					Status = SAM_LOCKING;
 					return(TICKS_PER_SECOND);
 				} else if (!Target_Legal(TarCom) || !Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0)) {
+					// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 					Status = SAM_SEEKING;
 				} else {
 					if (!PrimaryFacing.Is_Rotating()) {
@@ -4486,6 +4489,7 @@ int BuildingClass::Mission_Attack(void)
 					Assign_Target(TARGET_NONE);
 					Status = SAM_LOCKING;
 				} else if (!Target_Legal(TarCom) || !Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0)) {
+					// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 					Status = SAM_SEEKING;
 				} else {
 					FireErrorType error = Can_Fire(TarCom, 0);
@@ -4508,6 +4512,7 @@ int BuildingClass::Mission_Attack(void)
 						case FIRE_ILLEGAL:
 						case FIRE_CANT:
 						case FIRE_RANGE:
+							// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 							// Target lost. Find new target.
 							Status = SAM_SEEKING;
 							break;
@@ -4569,15 +4574,23 @@ int BuildingClass::Mission_Attack(void)
 				if (!PrimaryFacing.Is_Rotating()) {
 					// Either at the beginning or end.
 					if (PrimaryFacing == DIR_N) {
-						Set_Rate(2);
-						Set_Stage(48);
-						Status = SAM_LOWERING;
+						if (Ammo == 0) {
+							Set_Rate(2);
+							Set_Stage(48);
+							Status = SAM_LOWERING;
+						} else {
+							// SAM_WAITING uses Stage as delay counter.
+							Set_Rate(1);
+							Set_Stage(0);
+							Status = SAM_WAITING;
+						}
 					} else {
 						PrimaryFacing.Set_Desired(DIR_N);
 					}
 				} else if (Ammo > 0 && !Target_Legal(TarCom)) {
+					// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 					// In the process of rotating back to the north, if it has no current target,
-					// Check if there is a possible new target around, and if so, assign it.
+					// check if there is a possible new target around, and if so, assign it.
 					// This does not switch to SAM_SEEKING to avoid potential endless loops.
 					Assign_Target(Greatest_Threat(THREAT_RANGE));
 					if (Target_Legal(TarCom) && Is_Target_Aircraft(TarCom) && As_Aircraft(TarCom)->Altitude > 0 && In_Range(TarCom, 0)) {
@@ -4591,7 +4604,10 @@ int BuildingClass::Mission_Attack(void)
 			**	Lowering into the ground in order to reload.
 			*/
 			case SAM_LOWERING:
+				// Nyerguds's C&C Patch Project v1.04: Fix extra popup after SAM loses target.
 				// Check if target can be cleared. This prevents unnecessary extra popup animations.
+				// Only do this if it is gone or out of range; if the SAM pops down to reload and come
+				// back up, you want to prefer shooting at the same target to ensure it gets killed.
 				if (Target_Legal(TarCom) && (!Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0))) {
 					Assign_Target(TARGET_NONE);
 				}
@@ -4600,16 +4616,55 @@ int BuildingClass::Mission_Attack(void)
 					Set_Stage(0);
 					Status = SAM_UNDERGROUND;
 					Ammo = Class->MaxAmmo;
+					// needs at a full second to reload.
 					return(TICKS_PER_SECOND);
-				} else {
-					if (Fetch_Rate() == 0) {
+				}
+				if (Fetch_Rate() == 0) {
+					Set_Rate(2);
+				}
+				// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
+				// At any point during the lowering, if a new target is found
+				// and ammo is still available, immediately abort and raise again.
+				if (Ammo > 0 && !Target_Legal(TarCom)) {
+					Assign_Target(Greatest_Threat(THREAT_RANGE));
+					if (Target_Legal(TarCom) && Is_Target_Aircraft(TarCom) && As_Aircraft(TarCom)->Altitude > 0 && In_Range(TarCom, 0)) {
+						Status = SAM_RISING;
 						Set_Rate(2);
+						// set to equivalent popup stage.
+						Set_Stage(63 - Fetch_Stage());
+						return(1);
 					}
 				}
 				return(1);
 
-			// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 			/*
+			**	Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
+			**	Ready to lower, taking a moment longer to scan for nearby enemies.
+			**	This uses Stage as "countdown" for the wait. Since Draw_It draws
+			**	SAM_WAITING as normal (north) facing, this has no visual effect.
+			*/
+			case SAM_WAITING:
+				// If no ammo or stage count to 30 ended, proceed to lowering.
+				if (Ammo == 0 || Fetch_Stage() >= 30) {
+					Set_Rate(2);
+					Set_Stage(48);
+					Status = SAM_LOWERING;
+					return(1);
+				}
+				if (!Target_Legal(TarCom)) {
+					// Check if there is a possible new target around, and if so, assign it.
+					Assign_Target(Greatest_Threat(THREAT_RANGE));
+					if (Target_Legal(TarCom) && Is_Target_Aircraft(TarCom) && As_Aircraft(TarCom)->Altitude > 0 && In_Range(TarCom, 0)) {
+						Set_Rate(0);
+						Set_Stage(0);
+						Status = SAM_READY;
+						return(1);
+					}
+				}
+				return(5);
+
+			/*
+			**	Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 			**	Looking for new target
 			*/
 			case SAM_SEEKING:
