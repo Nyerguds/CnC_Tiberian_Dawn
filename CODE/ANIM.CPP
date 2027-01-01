@@ -59,7 +59,13 @@
 #include	"function.h"
 
 // Maximum amount of cells in the overlap list for laser beams.
-#define LASER_OVERLAP_MAX 256
+// The maximum this can normally get to is (8 + MAX(MAP_CELL_W,MAP_CELL_H) * 5).
+// Rounded to MAX(MAP_CELL_W,MAP_CELL_H) * 6 for this.
+#define LASER_OVERLAP_MAX 384
+
+// Maximum amount of cells in the overlap list for laser beams.
+// The maximum this can normally get to is MAX(MAP_CELL_W,MAP_CELL_H) * 2
+#define LASER_OVERLAP_LINE_MAX 128
 
 /*
 ** This contains the value of the Virtual Function Table Pointer
@@ -1551,7 +1557,10 @@ short const * AnimClass::Get_Laser_Overlap() const
 	CCDebugFunc("short const * AnimClass::Get_Laser_Overlap() const");
 #endif
 	static short OverlapLaser[LASER_OVERLAP_MAX + 1];
+	static short GuideOverlapLaser[LASER_OVERLAP_LINE_MAX + 1];
+
 	const int bufflen = sizeof(OverlapLaser) / sizeof(short);
+	const int guide_len = sizeof(GuideOverlapLaser) / sizeof(short);
 	// Build LASER overlap list.
 	COORDINATE origin = LaserStart;
 	COORDINATE dest = LaserEnd;
@@ -1570,9 +1579,11 @@ short const * AnimClass::Get_Laser_Overlap() const
 		OverlapLaser[i] = 0;
 	}
 	int count = 0;
+	int guide_count = 0;
 	// This function adds a 3x3 of cells to refresh around each main found cell, so don't worry about the edge lines.
+	// The "guide" buffer is only filled with the straight line, while the full buffer gets the 3x3 around it.
 	Build_Line_Overlap_List(Coord_Pixel_X(origin), Coord_Pixel_Y(origin), Coord_Pixel_X(dest), Coord_Pixel_Y(dest), orig_x, orig_y,
-	 	CELL_PIXEL_W, CELL_PIXEL_H, 1, OverlapLaser, bufflen, count);
+	 	CELL_PIXEL_W, CELL_PIXEL_H, 1, OverlapLaser, bufflen, count, GuideOverlapLaser, guide_len, guide_count);
 	return(&OverlapLaser[0]);
 }
 

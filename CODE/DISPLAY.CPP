@@ -975,7 +975,7 @@ bool DisplayClass::Stealth_Proximity_Check(ObjectTypeClass const *object) {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool DisplayClass::Stealth_Proximity_Check(ObjectTypeClass const *object)");
 #endif
-	
+
 	short const *ptr;
 
 	/*
@@ -1178,7 +1178,7 @@ void DisplayClass::Get_Occupy_Dimensions(int & w, int & h, short const *list)
 	int min_y = MAP_CELL_H;
 	int max_y = -MAP_CELL_H;
 	int x,y;
-	
+
 	// This never worked (it checked for "if (!list)", but enabling it
 	// causes a gigantic mess of bugs related to negative cell coordinates
 	// getting retrieved incorrectly. So I'm leaving this disabled.
@@ -3302,7 +3302,7 @@ void DisplayClass::Refresh_Band(void)
  * WARNINGS:   none                                                                            *
  *                                                                                             *
  * HISTORY:                                                                                    *
- *   01/19/1995 JLB : Created.                                                                 *
+ *   10/31/2025 MM  : Created.                                                                 *
  *=============================================================================================*/
 #ifdef MOUSE_PANNING
 void DisplayClass::Refresh_Pan(bool force)
@@ -3317,11 +3317,17 @@ void DisplayClass::Refresh_Pan(bool force)
 		*/
 		int x1,y1, x2,y2;
 		CELL cell;
-		// Should be set to more or less to (MAX(TacXCells,TacXCells) * 5)
+		// Should be set to more or less to (8 + MAX(TacXCells,TacYCells) * 5)
 		// depending on the amount of visible cells on TacMap.
-		static short OverlapLine[256 + 1];
-		int count = 0;
-		short const *list = &OverlapLine[0];
+		static short OverlapLine[384 + 1];
+		int overlap_count = 0;
+		const int overlap_end =  sizeof(OverlapLine) / sizeof(short);
+		// Guide buffer that only stores the primary line cells.
+		// The maximum this can normally get to is MAX(TacXCells,TacYCells) * 2
+		static short GuideOverlapLine[128 + 1];
+		int guide_count = 0;
+		const int guide_end =  sizeof(OverlapLine) / sizeof(short);
+
 		// convert from screen pixels to absolute coords
 		COORDINATE tcoord = XY_Coord(Pixel_To_Lepton(Lepton_To_Pixel(Coord_X(TacticalCoord))), Pixel_To_Lepton(Lepton_To_Pixel(Coord_Y(TacticalCoord))));
 		COORDINATE p1 = Coord_Add(tcoord, XYPixel_Coord(PanX, PanY));
@@ -3332,8 +3338,10 @@ void DisplayClass::Refresh_Pan(bool force)
 		x2 = Lepton_To_Pixel(Coord_X(p2));
 		y2 = Lepton_To_Pixel(Coord_Y(p2));
 		// Build an overlap list for the line.
-		const int overlapLen =  sizeof(OverlapLine) / sizeof(short);
-		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, CELL_PIXEL_W, CELL_PIXEL_H, 1, OverlapLine, overlapLen, count)) {
+		if (Build_Line_Overlap_List(x1, y1, x2, y2, x1, y1, CELL_PIXEL_W, CELL_PIXEL_H, 1,
+				OverlapLine, overlap_end, overlap_count,
+				GuideOverlapLine, guide_end, guide_count)) {
+			short const *list = &OverlapLine[0];
 			cell = Coord_Cell(p1);
 			while (*list != REFRESH_EOL) {
 				CELL newcell = cell + *list++;
@@ -3582,7 +3590,7 @@ int DisplayClass::TacticalClass::Action(unsigned flags, KeyNumType & key)
 							break;
 						}
 					}
-				}				
+				}
 			}
 		} else if (object && object->Class_Of().IsSelectable) {
 			action = ACTION_SELECT;

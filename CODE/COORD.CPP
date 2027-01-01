@@ -730,7 +730,7 @@ int Distance(CELL coord1, CELL coord2)
  * HISTORY:                                                                                    *
  *   12/20/2026 MM  : Created.                                                                 *
  *=============================================================================================*/
-bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count)
+bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count, short* check_buf, int check_cap, int& check_cnt)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count)");
@@ -742,18 +742,32 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_
 	int cell_y      = y / scale_y;
 	int base_cell_x = x0 / scale_x;
 	int base_cell_y = y0 / scale_y;
-	int from_x = cell_x;
-	int last_x = cell_x;
-	int from_y = cell_y;
-	int last_y = cell_y;
+	int from_x, last_x, from_y, last_y;
+	int offset;
 
+	// If a check buffer was passed along, use it to check if the primary cell was added.
+	if (check_buf != NULL && check_cnt < check_cap) {
+		offset = (cell_y - base_cell_y) * MAP_CELL_W + (cell_x - base_cell_x);
+		for (int i = 0; i < check_cnt; i++) {
+			// Don't add cells that are already in the check list
+			if (check_buf[i] == offset) {
+				return true;
+			}
+		}
+		check_buf[check_cnt++] = (short)offset;
+	}
+	// If the code arrives here, the cell was either not found, or no optimising check buffer was provided.
 	if (surround > 0) {
 		from_x = MAX(0, cell_x - surround);
 		last_x = MIN(MAP_CELL_W - 1, cell_x + surround);
 		from_y = MAX(0, cell_y - surround);
 		last_y = MIN(MAP_CELL_H - 1, cell_y + surround);
+	} else {
+		from_x = cell_x;
+		last_x = cell_x;
+		from_y = cell_y;
+		last_y = cell_y;
 	}
-
 	for (int curr_y = from_y; curr_y <= last_y; ++curr_y) {
 		for (int curr_x = from_x; curr_x <= last_x; ++curr_x) {
 			if (count >= capacity) {
@@ -781,7 +795,8 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_
  * Build_Line_Overlap_List -- Creates a refresh list for a drawn line.                         *
  *                                                                                             *
  *    This routine generates a list of points for a line drawn on the UI to know what          *
- *    area needs to be refreshed.                                                              *
+ *    area needs to be refreshed. When a surround of 1 is specified, the size of the           *
+ *    buffer needs to be approximately (8 + MAX(Max_W,Max_H) * 5).                             *
  *                                                                                             *
  * INPUT:   x1, y1    -- The map pixel coordinates of the start point of the line.             *
  *          x2, y2    -- The map pixel coordinates of the end point of the line.               *
@@ -790,7 +805,7 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_
  *          surround  -- Radius to add full square of cells for each cell, into sbuffer.       *
  *          buffer    -- The output buffer to store the relative cells into.                   *
  *          capacity  -- Maximum capacity of the buffer.                                       *
- *          count     -- Yhe current fill level of the buffer. Gets increased as it fills.     *
+ *          count     -- The current fill level of the buffer. Gets increased as it fills.     *
  *                                                                                             *
  * OUTPUT:  Returns false if the operation was aborted when the capacity was reached.          *
  *                                                                                             *
@@ -800,6 +815,42 @@ bool Add_Line_Overlap_Cell(int x, int y, int x0, int y0, int scale_x, int scale_
  *   12/20/2026 MM  : Created.                                                                 *
  *=============================================================================================*/
 bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count)
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count)");
+#endif
+	int maincount = 0;
+	return Build_Line_Overlap_List(x1, y1, x2, y2, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count, NULL, 0, maincount);
+}
+
+/***********************************************************************************************
+ * Build_Line_Overlap_List -- Creates a refresh list for a drawn line.                         *
+ *                                                                                             *
+ *    This routine generates a list of points for a line drawn on the UI to know what          *
+ *    area needs to be refreshed. When a surround of 1 is specified, the size of the           *
+ *    buffer needs to be approximately (8 + MAX(Max_W,Max_H) * 5). This overload uses an       *
+ *    extra buffer to optimise the process, which only needs to be (MAX(Max_W,Max_H) * 2)     *
+ *                                                                                             *
+ * INPUT:   x1, y1    -- The map pixel coordinates of the start point of the line.             *
+ *          x2, y2    -- The map pixel coordinates of the end point of the line.               *
+ *          scale_x, scale_y -- The amount to scale down to adjust to the larger grid.         *
+ *          base_x, base_y   -- The map pixel coordinates to make the points relative to.      *
+ *          surround  -- Radius to add full square of cells for each cell, into sbuffer.       *
+ *          buffer    -- The output buffer to store the relative cells into.                   *
+ *          capacity  -- Maximum capacity of the buffer.                                       *
+ *          count     -- The current fill level of the buffer. Gets increased as it fills.     *
+ *          check_buf -- Buffer in which to construct the primary line (for optimisation).     *
+ *          check_cap -- Maximum capacity of the check buffer.                                 *
+ *          check_cnt -- The fill level of the check buffer. Gets increased as it fills.       *
+ *                                                                                             *
+ * OUTPUT:  Returns false if the operation was aborted when the capacity was reached.          *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   12/20/2026 MM  : Created.                                                                 *
+ *=============================================================================================*/
+bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count, short* check_buf, int check_cap, int& check_cnt)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int base_y, int scale_x, int scale_y, int surround, short* buffer, int capacity, int& count)");
@@ -822,7 +873,7 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 	int x = x1;
 	int y = y1;
 
-	if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count)) {
+	if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count, check_buf, check_cap, check_cnt)) {
 		buffer[capacity - 1] = REFRESH_EOL;
 		return(false);
 	}
@@ -832,11 +883,11 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 		if (decision == 0) {
 			// The line crosses a corner.
 			// Include both adjacent cells as well.
-			if (!Add_Line_Overlap_Cell(x + sx, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count)) {
+			if (!Add_Line_Overlap_Cell(x + sx, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count, check_buf, check_cap, check_cnt)) {
 				buffer[capacity - 1] = REFRESH_EOL;
 				return(false);
 			}
-			if (!Add_Line_Overlap_Cell(x, y + sy, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count)) {
+			if (!Add_Line_Overlap_Cell(x, y + sy, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count, check_buf, check_cap, check_cnt)) {
 				buffer[capacity - 1] = REFRESH_EOL;
 				return(false);
 			}
@@ -851,7 +902,7 @@ bool Build_Line_Overlap_List(int x1, int y1, int x2, int y2, int base_x, int bas
 			y += sy;
 			iy++;
 		}
-		if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count)) {
+		if (!Add_Line_Overlap_Cell(x, y, base_x, base_y, scale_x, scale_y, surround, buffer, capacity, count, check_buf, check_cap, check_cnt)) {
 			buffer[capacity-1] = REFRESH_EOL;
 			return(false);
 		}
