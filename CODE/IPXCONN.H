@@ -80,7 +80,7 @@ class IPXConnClass : public NonSequencedConnClass
 		/*.....................................................................
 		Constructor/destructor.
 		.....................................................................*/
-		IPXConnClass(int numsend, int numrecieve, int maxlen, 
+		IPXConnClass(int numsend, int numrecieve, int maxlen,
 			unsigned short magicnum, IPXAddressClass *address, int id, char *name);
 		virtual ~IPXConnClass () {};
 
@@ -90,19 +90,19 @@ class IPXConnClass : public NonSequencedConnClass
 		virtual void Init (void);
 
 		/*.....................................................................
-		The Configure function is for configuring all connections at once.  
+		The Configure function is for configuring all connections at once.
 		It's static because it doesn't apply to any specific connection, but
 		all of them.
 		.....................................................................*/
-		static void Configure(unsigned short socket, 
-			int conn_num, ECBType *listen_ecb, ECBType *send_ecb, 
-			IPXHeaderType *listen_header, IPXHeaderType *send_header, 
+		static void Configure(unsigned short socket,
+			int conn_num, ECBType *listen_ecb, ECBType *send_ecb,
+			IPXHeaderType *listen_header, IPXHeaderType *send_header,
 			char *listen_buf, char *send_buf, long handler_rm_ptr,
 			int maxpacketlen);
 
 		/*.....................................................................
 		These routines tell IPX to start listening for packets, and to stop
-		listening for packets.  They're static because they affect all 
+		listening for packets.  They're static because they affect all
 		connections at once (there's no way to turn listening on for only one
 		connection; it's all or nothing).
 		.....................................................................*/

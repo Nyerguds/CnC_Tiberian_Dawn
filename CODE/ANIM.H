@@ -108,7 +108,7 @@ class AnimClass : public ObjectClass, private StageClass {
 		**	animation.
 		*/
 		HousesType Owner;
-		
+
 		/*
 		**	If this animation deals damage, records who sent this "present" so that
 		**	an appropriate "thank you" can be returned.

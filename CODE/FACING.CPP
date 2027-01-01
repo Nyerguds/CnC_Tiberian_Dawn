@@ -58,7 +58,7 @@
  * HISTORY:                                                                                    *
  *   03/21/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-FacingClass::FacingClass(void) 
+FacingClass::FacingClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("FacingClass::FacingClass(void)");
@@ -86,7 +86,7 @@ FacingClass::FacingClass(void)
  * HISTORY:                                                                                    *
  *   03/21/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int FacingClass::Set_Desired(DirType facing) 
+int FacingClass::Set_Desired(DirType facing)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int FacingClass::Set_Desired(DirType facing)");
@@ -115,7 +115,7 @@ int FacingClass::Set_Desired(DirType facing)
  * HISTORY:                                                                                    *
  *   03/21/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int FacingClass::Set_Current(DirType facing) 
+int FacingClass::Set_Current(DirType facing)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int FacingClass::Set_Current(DirType facing)");
@@ -165,7 +165,7 @@ int FacingClass::Rotation_Adjust(int rate)
 
 		/*
 		**	If the allowed facing change is greater than the difference between
-		**	the current facing and the desired facing, then just snap the 
+		**	the current facing and the desired facing, then just snap the
 		**	facing to the new value.
 		*/
 		if (ABS(diff) < rate) {
@@ -185,7 +185,7 @@ int FacingClass::Rotation_Adjust(int rate)
 		}
 
 		/*
-		**	If this facing adjustment caused the current facing to rotate into a 
+		**	If this facing adjustment caused the current facing to rotate into a
 		**	new 1/32 rotation zone (likely to cause a redraw), then return
 		**	this fact with a true value.
 		*/

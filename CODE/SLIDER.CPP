@@ -110,7 +110,7 @@ virtual SliderClass::~SliderClass(void)
 		delete MinusGadget;
 		MinusGadget = 0;
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -160,7 +160,7 @@ void SliderClass::Set_Thumb_Size(int value)
 	Thumb = MAX(Thumb, 1);
 	Flag_To_Redraw();
 	Recalc_Thumb();
-}	
+}
 
 
 /***********************************************************************************************
@@ -175,7 +175,7 @@ void SliderClass::Set_Thumb_Size(int value)
  * WARNINGS:  none                                                                             *
  * HISTORY:   01/15/1995 JLB : Created.                                                        *
  *=============================================================================================*/
-int SliderClass::Set_Value(int value) 
+int SliderClass::Set_Value(int value)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int SliderClass::Set_Value(int value)");
@@ -212,7 +212,7 @@ void SliderClass::Recalc_Thumb(void)
 	ThumbSize  = MAX(size, 4);
 	int start  = Fixed_To_Cardinal(length, Cardinal_To_Fixed(MaxValue, CurValue));
 	ThumbStart = MIN(start, length-ThumbSize);
-}	
+}
 
 
 /***********************************************************************************************
@@ -235,7 +235,7 @@ int SliderClass::Action(unsigned flags, KeyNumType &key)
 	CCDebugFunc("int SliderClass::Action(unsigned flags, KeyNumType &key)");
 #endif
 	/*
-	**	Handle the mouse click in a special way. If the click was not on the thumb, then 
+	**	Handle the mouse click in a special way. If the click was not on the thumb, then
 	**	jump the thumb position one "step" in the appropriate direction. Otherwise, let normal
 	**	processing take place -- the slider then "sticks" and the thumb moves according to
 	**	mouse position.
@@ -280,7 +280,7 @@ int SliderClass::Action(unsigned flags, KeyNumType &key)
 	**  CHANGE GAUGECLASS::ACTION -- REMOVE (LEFTRELEASE) FROM IF STMT
 	*/
 	return(GaugeClass::Action(flags, key));
-}	
+}
 
 
 /***********************************************************************************************
@@ -348,7 +348,7 @@ int SliderClass::StepBy(int amount)
 	CCDebugFunc("int SliderClass::StepBy(int amount)");
 #endif
 	return(Set_Value(CurValue + amount));
-}	
+}
 
 
 /***********************************************************************************************
@@ -372,7 +372,7 @@ void SliderClass::Draw_Thumb(void)
 	} else {
 		Draw_Box(X, Y+ThumbStart, Width, ThumbSize, BOXSTYLE_GREEN_RAISED, true);
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -459,6 +459,6 @@ void SliderClass::Peer_To_Peer(unsigned flags, KeyNumType & , ControlClass & who
 			Step(true);
 		}
 	}
-}	
+}
 
 

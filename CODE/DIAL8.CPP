@@ -109,7 +109,7 @@ Dial8Class::Dial8Class(int id, int x, int y, int w, int h, DirType dir) :
 
 	FacePoint[7][0] = FaceX - (w * 7 * 8 / 2) / 100;
 	FacePoint[7][1] = FaceY - (h * 7 * 8 / 2) / 100;
-	
+
 	FaceLine[0][0] = FaceX;
 	FaceLine[0][1] = FaceY - (h * 6 / 2) / 10;
 

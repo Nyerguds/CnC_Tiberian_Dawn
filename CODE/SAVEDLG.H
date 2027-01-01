@@ -40,7 +40,7 @@
 
 #include "gadget.h"
 
-class SaveOptionsClass 
+class SaveOptionsClass
 {
 	private:
 

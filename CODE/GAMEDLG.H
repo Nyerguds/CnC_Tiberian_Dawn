@@ -40,7 +40,7 @@
 
 #include "gadget.h"
 
-class GameControlsClass 
+class GameControlsClass
 {
 	public:
 		GameControlsClass(void) {};

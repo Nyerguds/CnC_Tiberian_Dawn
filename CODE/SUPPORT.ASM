@@ -167,7 +167,7 @@ INCLUDE "gbuffer.inc"
 	add	edi,eax
 
 	; Verify the the X pixel offset is legal.
-	
+
 	mov	edx,[(GraphicViewPort ebx).GVPWidth]
 	cmp	edx,[x]
 	mov	edx,ecx

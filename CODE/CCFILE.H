@@ -57,7 +57,7 @@ class CCFileClass : public CDFileClass
 		virtual ~CCFileClass(void) {};
 
 		// Delete should be overloaded here as well. Don't allow deletes of mixfiles.
-		
+
 		virtual int Open(char const *filename, int rights=READ) {Set_Name(filename);return Open(rights);};
 		virtual int Open(int rights=READ);
 		virtual int Is_Open(void) const;

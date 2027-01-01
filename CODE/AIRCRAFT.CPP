@@ -2790,7 +2790,7 @@ COORDINATE AircraftClass::Fire_Coord(int /*which*/, bool forrange, COORDINATE co
 	// normally never used for aircraft.
 	if (Class->WeaponOffset && !forrange) {
 		coord = Coord_Move(coord, DIR_N, Class->WeaponOffset);
-	}	
+	}
 	coord = Coord_Add(XYP_Coord(0, -Altitude), coord);
 	return(Coord_Move(coord, facing, 0x040));
 }
@@ -2976,7 +2976,6 @@ RadioMessageType AircraftClass::Receive_Message(RadioClass * from, RadioMessageT
 						} else {
 							param = (long)::As_Target(cell);
 
-							
 							if (!Is_Door_Open()) {
 								Open_Door(5, 4);
 							}

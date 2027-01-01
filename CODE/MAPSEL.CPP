@@ -559,7 +559,7 @@ void Map_Selection(void)
 
 	int xcoord = (isgoodguy ? 0 : 204);
 	SysMemPage.Blit(backpage, xcoord,1, 0,0, 20*6,8);
-	
+
 	if (!ControlQ) Play_Sample(text2, 255, Options.Normalize_Sound(90));
 	if (isgoodguy) {
 		Alloc_Object(new ScorePrintClass(TXT_MAP_GDI,0,2,_greenpal));

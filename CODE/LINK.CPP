@@ -67,7 +67,7 @@
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass::LinkClass(void) 
+LinkClass::LinkClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass::LinkClass(void)");
@@ -99,7 +99,7 @@ LinkClass::LinkClass(LinkClass & link)
 #endif
 	LinkClass::Zap();
 	Add(link);
-}	
+}
 
 
 /***********************************************************************************************
@@ -116,7 +116,7 @@ LinkClass::LinkClass(LinkClass & link)
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass::~LinkClass(void) 
+LinkClass::~LinkClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass::~LinkClass(void)");
@@ -149,7 +149,7 @@ void LinkClass::Zap(void)
 #endif
 	Next = 0;
 	Prev = 0;
-}	
+}
 
 
 /***********************************************************************************************
@@ -182,7 +182,7 @@ LinkClass & LinkClass::operator=(LinkClass & link)
 	Remove();
 	Add(link);
 	return(link);
-}	
+}
 
 
 /***********************************************************************************************
@@ -259,7 +259,7 @@ LinkClass const & LinkClass::Head_Of_List(void) const
 		if (link == this) break;		// Safety check
 	}
 	return(*link);
-}	
+}
 
 
 /***********************************************************************************************
@@ -288,7 +288,7 @@ LinkClass const & LinkClass::Tail_Of_List(void) const
 		if (link == this) break;		// Safety check
 	}
 	return(*link);
-}	
+}
 
 
 /***********************************************************************************************
@@ -334,7 +334,7 @@ LinkClass & LinkClass::Add(LinkClass & list)
 	}
 
 	return(Head_Of_List());
-}	
+}
 
 
 /***********************************************************************************************
@@ -350,7 +350,7 @@ LinkClass & LinkClass::Add(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass & LinkClass::Add_Head(LinkClass & list) 
+LinkClass & LinkClass::Add_Head(LinkClass & list)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass & LinkClass::Add_Head(LinkClass & list)");
@@ -386,7 +386,7 @@ LinkClass & LinkClass::Add_Head(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass & LinkClass::Add_Tail(LinkClass & list) 
+LinkClass & LinkClass::Add_Tail(LinkClass & list)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass & LinkClass::Add_Tail(LinkClass & list)");
@@ -426,7 +426,7 @@ LinkClass & LinkClass::Add_Tail(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass * LinkClass::Remove(void) 
+LinkClass * LinkClass::Remove(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass * LinkClass::Remove(void)");

@@ -102,9 +102,9 @@ class ConnManClass
 		/*.....................................................................
 		Sending & receiving data
 		.....................................................................*/
-		virtual int Send_Private_Message (void *buf, int buflen, 
+		virtual int Send_Private_Message (void *buf, int buflen,
 			int ack_req = 1, int conn_id = CONNECTION_NONE) = 0;
-		virtual int Get_Private_Message (void *buf, int *buflen, 
+		virtual int Get_Private_Message (void *buf, int *buflen,
 			int *conn_id) = 0;
 
 		/*.....................................................................
@@ -127,13 +127,13 @@ class ConnManClass
 		.....................................................................*/
 		virtual void Reset_Response_Time(void) = 0;
 		virtual unsigned long Response_Time(void) = 0;
-		virtual void Set_Timing (unsigned long retrydelta, 
+		virtual void Set_Timing (unsigned long retrydelta,
 			unsigned long maxretries, unsigned long timeout) = 0;
 
 		/*.....................................................................
 		Debugging
 		.....................................................................*/
-		virtual void Configure_Debug(int index, int type_offset, int type_size, 
+		virtual void Configure_Debug(int index, int type_offset, int type_size,
 			char **names, int maxnames) = 0;
 		virtual void Mono_Debug_Print(int index, int refresh) = 0;
 	/*

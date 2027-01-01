@@ -440,7 +440,7 @@ BuildingClass * BaseClass::Get_Building(int index, bool checkHouse)
 	if (structinfo.IsWall) {
 		return(NULL);
 	}
-	
+
 	CELL cell = Coord_Cell(node->Coord);
 	if (!Map.In_Radar(cell)) {
 		return(NULL);
@@ -492,7 +492,7 @@ BuildingClass * BaseClass::Get_Building(int index, bool checkHouse)
  * HISTORY:                                                                                    *
  *   03/24/1995 BRR : Created.                                                                 *
  *=============================================================================================*/
-CellClass * BaseClass::Get_Built_Overlay(int index, bool anywall) 
+CellClass * BaseClass::Get_Built_Overlay(int index, bool anywall)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("CellClass * BaseClass::Get_Built_Overlay(int index, bool anywall)");
@@ -622,7 +622,7 @@ BaseNodeClass * BaseClass::Next_Buildable(HousesType house, StructType type, Bas
 		if (bn->House != HOUSE_NONE && house != bn->House) {
 			continue;
 		}
-		
+
 		/*
 		** For STRUCT_NONE, return the first hole found
 		*/

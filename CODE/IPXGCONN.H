@@ -63,7 +63,7 @@
 This is the header for Global Connection messages.  It includes the usual
 "standard" header that the other connections do; but it also includes an
 IPX address field, so the application can get the address of the sender
-of this message.  This address field must be provided in by the IXP 
+of this message.  This address field must be provided in by the IXP
 Connection Manager class, when it calls this class's Receive_Packet function.
 ---------------------------------------------------------------------------*/
 typedef struct {
@@ -94,9 +94,9 @@ class IPXGlobalConnClass : public IPXConnClass
 			GLOBAL_MAGICNUM = 0x1234,
 			/*..................................................................
 			These are the values used for the ProductID field in the Global
-			Message structure.  It also should be the Magic Number used for the 
+			Message structure.  It also should be the Magic Number used for the
 			private connections within that product.
-			This list should be continually updated & kept current.  Never ever 
+			This list should be continually updated & kept current.  Never ever
 			ever use an old product ID for your product!
 			..................................................................*/
 			COMMAND_AND_CONQUER = 0xaa01,
@@ -105,14 +105,14 @@ class IPXGlobalConnClass : public IPXConnClass
 		/*.....................................................................
 		Constructor/destructor.
 		.....................................................................*/
-		IPXGlobalConnClass (int numsend, int numrecieve, int maxlen, 
+		IPXGlobalConnClass (int numsend, int numrecieve, int maxlen,
 			unsigned short product_id);
 		virtual ~IPXGlobalConnClass () {};
 
 		/*.....................................................................
 		Send/Receive routines.
 		.....................................................................*/
-		virtual int Send_Packet (void * buf, int buflen, 
+		virtual int Send_Packet (void * buf, int buflen,
 			IPXAddressClass *address, int ack_req);
 		virtual int Receive_Packet (void * buf, int buflen,
 			IPXAddressClass *address);

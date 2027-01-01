@@ -77,12 +77,12 @@ class ListClass : public ControlClass
 		virtual void Peer_To_Peer(unsigned flags, KeyNumType & key, ControlClass & whom);
 		virtual void Remove_Item(char const * text);
 		virtual int  Remove_Scroll_Bar(void);
-		virtual void Set_Selected_Index(int index);  
+		virtual void Set_Selected_Index(int index);
 		virtual void Set_Tabs(int const * tabs);
 		virtual int  Set_View_Index(int index);
 		virtual void Step(int up);
 		virtual void StepBy(int amount);
-		
+
 
 		/*
 		** These overloaded list routines handle adding/removing the scroll bar
@@ -118,7 +118,7 @@ class ListClass : public ControlClass
 		//EMSListOf<char const *> List;
 
 		/*
-		**	This is the total pixel height of a standar line of text. This is greatly 
+		**	This is the total pixel height of a standar line of text. This is greatly
 		**	influenced by the TextFlags value.
 		*/
 		int LineHeight;

@@ -2032,7 +2032,6 @@ void MapEditClass::Build_Base_To(int percent)
 				cellobj->Wall_Update(ovt);
 				cellobj->Recalc_Attributes();
 			}
-			
 		}
 	}
 

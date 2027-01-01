@@ -88,8 +88,8 @@ class SliderClass : public GaugeClass
 		unsigned BelongToList:1;
 
 		/*
-		**	This is the logical size of the thumb. This value is used when drawing 
-		**	the thumb imagery. It is also the amount that is bumped when the 
+		**	This is the logical size of the thumb. This value is used when drawing
+		**	the thumb imagery. It is also the amount that is bumped when the
 		**	Bump() function is called.  (This value is in application units.)
 		*/
 		int Thumb;

@@ -58,7 +58,7 @@ class ColorListClass : public ListClass
 			SELECT_INVERT,				// draw the string inverted
 		} SelectStyleType;
 
-		ColorListClass(int id, int x, int y, int w, int h, TextPrintType flags, 
+		ColorListClass(int id, int x, int y, int w, int h, TextPrintType flags,
 			void const * up, void const * down);
 		virtual ~ColorListClass(void);
 

@@ -64,7 +64,7 @@ int AbstractClass::Distance(TARGET target) const
 	**	Should subtract a fudge-factor distance for building targets.
 	*/
 	BuildingClass	*obj = As_Building(target);
-	
+
 	int dist = Distance(As_Coord(target));
 
 	/*

@@ -17,7 +17,7 @@
 ; 2. Remove call to "Coord_Scatter" in building debris, since the randomised crater type makes it pointless.
 ; This allows the unused crater CR6 to occasionally spawn from destroyed buildings.
 ; BUILDING.CPP -> void BuildingClass::Drop_Debris(TARGET source)
-; Find line: 
+; Find line:
 ;   new SmudgeClass(Random_Pick(SMUDGE_CRATER1, SMUDGE_CRATER6), Coord_Scatter(Cell_Coord(newcell), 0x0080, false));
 ; Replace with:
 ;   new SmudgeClass(Random_Pick(SMUDGE_CRATER1, SMUDGE_CRATER6), Cell_Coord(newcell));

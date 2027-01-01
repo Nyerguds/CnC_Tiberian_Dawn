@@ -824,8 +824,8 @@ void BuildingClass::Code_Pointers(void)
 	((BuildingTypeClass const *&)Class) = (BuildingTypeClass *)Class->Type;
 
 	/*------------------------------------------------------------------------
-	Code the Factory value; there's not target conversion routine for factories, 
-	so just use its Array ID, plus 1 so it doesn't look like a NULL value when 
+	Code the Factory value; there's not target conversion routine for factories,
+	so just use its Array ID, plus 1 so it doesn't look like a NULL value when
 	it's converted back
 	------------------------------------------------------------------------*/
 	if (Factory) {
@@ -1853,7 +1853,7 @@ bool LayerClass::Load(FileClass & file)
 		}
 		Add(ptr);
 	}
-	
+
 	return(true);
 }
 

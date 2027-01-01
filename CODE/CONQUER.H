@@ -300,7 +300,7 @@ enum TextType {
 	TXT_THATGUYS_GAME_BRACKET,  // [%s's Game]
 	TXT_NETGAME_SETUP,          // Network Game Setup
 	TXT_REJECT,                 // Reject
-	TXT_CANT_REJECT_SELF,       // You can't reject yourself! 
+	TXT_CANT_REJECT_SELF,       // You can't reject yourself!
 	TXT_SELECT_PLAYER_REJECT,   // You must select a player to
 	TXT_BASES_ON,               // Bases On
 	TXT_BASES_OFF,              // Bases Off

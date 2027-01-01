@@ -44,7 +44,7 @@
 **	Game logic processing is controlled by this class. The graphic and AI logic is handled
 **	separately so that on slower machines, the graphic display is least affected.
 */
-class LogicClass : public LayerClass 
+class LogicClass : public LayerClass
 {
 	public:
 		void AI(void);

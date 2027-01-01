@@ -49,10 +49,10 @@ class SoundControlsClass
 		OPTION_WIDTH=292,
 #endif
 		OPTION_HEIGHT=146,
-		
+
 		OPTION_X=((320 - OPTION_WIDTH) / 2),
 		OPTION_Y=(200 - OPTION_HEIGHT) / 2,
-		
+
 		LISTBOX_X=1,
 		LISTBOX_Y=54,
 		LISTBOX_W=290,
@@ -65,8 +65,8 @@ class SoundControlsClass
 		STOP_X=5,						// Stop button X.
 		STOP_Y=129,						//	Stop button Y.
 
-		PLAY_X=23,		
-		PLAY_Y=129,		
+		PLAY_X=23,
+		PLAY_Y=129,
 
 		ONOFF_WIDTH=25,
 #ifdef GERMAN
@@ -117,10 +117,10 @@ class SoundControlsClass
 
 		int	Option_Width;
 		int	Option_Height;
-		
+
 		int	Option_X;
 		int	Option_Y;
-		
+
 		int	Listbox_X;
 		int	Listbox_Y;
 		int	Listbox_W;

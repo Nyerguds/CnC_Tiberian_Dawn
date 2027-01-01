@@ -304,9 +304,9 @@ void RawFileClass::Error(int error, int canretry, char const * filename)
  * HISTORY:                                                                                    *
  *   10/17/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-RawFileClass::RawFileClass(char const *filename) : 
-	Handle(-1), 
-	Filename(filename), 
+RawFileClass::RawFileClass(char const *filename) :
+	Handle(-1),
+	Filename(filename),
 	Allocated(false)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
@@ -315,15 +315,15 @@ RawFileClass::RawFileClass(char const *filename) :
 }
 
 
-RawFileClass::~RawFileClass(void) 
+RawFileClass::~RawFileClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("RawFileClass::~RawFileClass(void)");
 #endif
 	if (Allocated && Filename) {
-		free((char *)Filename); 
+		free((char *)Filename);
 	}
-	Allocated = false; 
+	Allocated = false;
 	Filename = 0;
 }
 

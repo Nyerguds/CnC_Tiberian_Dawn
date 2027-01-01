@@ -84,14 +84,14 @@ bool Start_Scenario(char *root, int nukepieces, bool briefing)
 	// Don't play videos or show briefing screens in playback mode.
 	if (GameToPlay == GAME_NORMAL && !PlaybackGame) {
 #ifdef DEMO
-	
+
 		if (briefing) {
 			Play_Movie(BriefMovie);
 			Play_Movie(ActionMovie, TransitTheme);
 		}
 
 #else
-	
+
 		/*
 		** Install some hacks around the movie playing to account for the choose-
 		** sides introduction.  We don't want an intro movie on scenario 1, and
@@ -104,7 +104,7 @@ bool Start_Scenario(char *root, int nukepieces, bool briefing)
 			if (Scenario != 1 || ScenPlayer == SCEN_PLAYER_GDI) {
 				Play_Movie(IntroMovie);
 			}
-	
+
 			if ((Scenario > 1 || ScenPlayer == SCEN_PLAYER_NOD) && briefing) {
 				PreserveVQAScreen = (Scenario == 1);
 				Play_Movie(BriefMovie);
@@ -124,7 +124,7 @@ bool Start_Scenario(char *root, int nukepieces, bool briefing)
 		char buffer[25];
 		sprintf(buffer, "%s.VQA", BriefMovie);
 		CCFileClass file(buffer);
-		
+
 		if (ForceBriefScreen || !file.Is_Available()) {
 			VisiblePage.Clear();
 			Set_Palette(GamePalette);
@@ -532,7 +532,7 @@ void Do_Win(void)
 		Keyboard::Clear();
 	}
 	StructType sabotaged = SabotagedType;
-	
+
 	// Nyerguds's C&C Patch Project v1.04: Carryover is no longer restricted to cash money.
 	CarryOverMoney = PlayerPtr->Available_Money();
 

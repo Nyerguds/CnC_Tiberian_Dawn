@@ -48,7 +48,7 @@ class StageClass {
 
 		/*
 		**	This is the countdown timer for stage animation. When this counts down
-		**	to zero, then the stage increments by one and the time cycle starts 
+		**	to zero, then the stage increments by one and the time cycle starts
 		**	over again.
 		*/
 		unsigned char StageTimer;

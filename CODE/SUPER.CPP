@@ -86,7 +86,7 @@ SuperClass::SuperClass(int recharge, VoxType ready, VoxType charging, VoxType im
 	VoxCharging = charging;
 	VoxImpatient = impatient;
 	VoxSuspend = suspend;
-}	
+}
 
 
 /***********************************************************************************************
@@ -121,7 +121,7 @@ bool SuperClass::Suspend(bool on)
 		}
 	}
 	return(false);
-}	
+}
 
 
 /***********************************************************************************************
@@ -162,14 +162,14 @@ bool SuperClass::Enable(bool onetime, bool player, bool quiet)
 			IsOneTime = true;
 			IsPermanentPending = true;
 		} else {
-			IsOneTime = onetime;			
+			IsOneTime = onetime;
 		}
 		bool retval = addreplacestatus ? !IsReady : Recharge(player && !quiet);
 		if (quiet) Suspend(true);
 		return(retval);
 	}
 	return(false);
-}	
+}
 
 
 /***********************************************************************************************
@@ -188,7 +188,7 @@ bool SuperClass::Enable(bool onetime, bool player, bool quiet)
  * HISTORY:                                                                                    *
  *   07/28/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool SuperClass::Remove(bool forced) 
+bool SuperClass::Remove(bool forced)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool SuperClass::Remove(bool forced)");
@@ -372,7 +372,7 @@ int SuperClass::Anim_Stage(void) const
 		return(Fixed_To_Cardinal(ANIMATION_STAGES, Cardinal_To_Fixed(RechargeTime, RechargeTime-time)));
 	}
 	return(0);
-}	
+}
 
 
 /***********************************************************************************************
@@ -405,7 +405,7 @@ void SuperClass::Impatient_Click(void) const
 			Speak(VoxImpatient);
 		}
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -437,4 +437,4 @@ void SuperClass::Forced_Charge(bool player)
 			Speak(VoxRecharge);
 		}
 	}
-}	
+}

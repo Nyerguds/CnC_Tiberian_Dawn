@@ -168,6 +168,4 @@ int LayerClass::Sorted_Add(ObjectClass const * const object)
 	(*this)[index] = (ObjectClass *)object;
 	ActiveCount++;
 	return(true);
-}	
-
-
+}

@@ -1830,7 +1830,7 @@ void HouseClass::Read_INI(char *buffer)
 		p->NukePieces = 3;
 		p->NukePiecesStart = p->NukePieces;
 
-		
+
 		WWGetPrivateProfileString(hname, "ColorScheme", "", buf, sizeof(buf)-1, buffer);
 		PlayerColorType remap = PlayerColor_From_Name(buf);
 		// Explicit "None" is not supported for this.

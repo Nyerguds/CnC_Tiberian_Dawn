@@ -84,7 +84,7 @@ static BulletTypeClass const ClassBullet(
 		true,						// Is there no visual difference between projectile facings?
 		false,					// Is projectile inherently inaccurate?
 		false,					// Translucent colors are used?
-		false,					// Good against aircraft?		
+		false,					// Good against aircraft?
 		true, 					// Causes knockback on the unit firing this?
 		false,					// Causes the unit's body to kick back if it has no turret?
 	0,								// ARMING:		Time to arm projectile after launch.
@@ -581,25 +581,25 @@ BulletTypeClass const * const BulletTypeClass::Pointers[BULLET_COUNT] = {
  *   10/17/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
 BulletTypeClass::BulletTypeClass(
-	BulletType type, 
-	char const *ininame, 
+	BulletType type,
+	char const *ininame,
 	bool is_high,
-	bool is_homing, 
-	bool is_arcing, 
+	bool is_homing,
+	bool is_arcing,
 	bool is_dropping,
-	bool is_invisible, 
-	bool is_proximity_armed, 
+	bool is_invisible,
+	bool is_proximity_armed,
 	bool is_flame_equipped,
-	bool is_fueled, 
-	bool is_faceless, 
-	bool is_inaccurate, 
-	bool is_translucent, 
+	bool is_fueled,
+	bool is_faceless,
+	bool is_inaccurate,
+	bool is_translucent,
 	bool is_antiaircraft,
 	bool is_kicker,
 	bool is_body_kicker,
 	int arming, int range, MPHType maxspeed, unsigned rot,
-	WarheadType warhead, AnimType explosion) : 
-		ObjectTypeClass(true, false, false, true, false, false, true, true, TXT_NONE, ininame, ARMOR_NONE, 0) 
+	WarheadType warhead, AnimType explosion) :
+		ObjectTypeClass(true, false, false, true, false, false, true, true, TXT_NONE, ininame, ARMOR_NONE, 0)
 {
 	Explosion = explosion;
 	IsHigh = is_high;

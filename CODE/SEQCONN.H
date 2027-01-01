@@ -64,7 +64,7 @@ class SequencedConnClass : public ConnectionClass
 		/*.....................................................................
 		Constructor/destructor.
 		.....................................................................*/
-		SequencedConnClass (int numsend, int numrecieve, int maxlen, 
+		SequencedConnClass (int numsend, int numrecieve, int maxlen,
 			unsigned short magicnum, unsigned long retry_delta,
 			unsigned long max_retries, unsigned long timeout);
 		virtual ~SequencedConnClass ();
@@ -97,7 +97,7 @@ class SequencedConnClass : public ConnectionClass
 		virtual int Service_Receive_Queue (void);
 
 		/*.....................................................................
-		Running totals of # of packets we send & receive which require an ACK, 
+		Running totals of # of packets we send & receive which require an ACK,
 		and those that don't.
 		.....................................................................*/
 		unsigned long NumRecNoAck;

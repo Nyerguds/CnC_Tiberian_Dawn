@@ -1648,10 +1648,10 @@ int MapEditClass::Team_Members(HousesType house)
 	numrows = (maxclasses + numcols - 1) / numcols;
 
 	//
-	//	Dialog's height = top margin + label + picture rows + 
+	//	Dialog's height = top margin + label + picture rows +
 	// margin + label + margin + btn
 	//
-	dlg_h = (D_MARGIN + D_TXT6_H + D_MARGIN + (numrows * D_ROW_H) + 
+	dlg_h = (D_MARGIN + D_TXT6_H + D_MARGIN + (numrows * D_ROW_H) +
 		D_MARGIN + D_TXT6_H + D_MARGIN + D_OK_H + D_MARGIN);
 	if (dlg_h > 400) {
 		dlg_h = 400;
@@ -1733,7 +1733,7 @@ int MapEditClass::Team_Members(HousesType house)
 					//
 					//	Display the object along with any count value for it.
 					//
-					Draw_Member(teamclass[i], i, teamcount[i], house, 
+					Draw_Member(teamclass[i], i, teamcount[i], house,
 						D_DIALOG_X + 16, dlg_picture_top);
 				}
 
@@ -1829,7 +1829,7 @@ int MapEditClass::Team_Members(HousesType house)
 					if ((unsigned)curclass < maxclasses) {
 						Fancy_Text_Print(teamclass[curclass]->Full_Name(),
 							D_DIALOG_X + D_DIALOG_W / 2, msg_y,
-							CC_GREEN, TBLACK, 
+							CC_GREEN, TBLACK,
 							TPF_CENTER|TPF_6PT_GRAD|TPF_USE_GRAD_PAL|TPF_NOSHADOW);
 					}
 
@@ -1880,7 +1880,7 @@ int MapEditClass::Team_Members(HousesType house)
 				/*
 				**	Update number label.
 				*/
-				Draw_Member(teamclass[curclass], curclass, teamcount[curclass], 
+				Draw_Member(teamclass[curclass], curclass, teamcount[curclass],
 					house, D_DIALOG_X + 16, dlg_picture_top);
 
 			}
@@ -1915,7 +1915,7 @@ int MapEditClass::Team_Members(HousesType house)
 					/*
 					**	Update number label.
 					*/
-					Draw_Member(teamclass[curclass], curclass, teamcount[curclass], 
+					Draw_Member(teamclass[curclass], curclass, teamcount[curclass],
 						house, D_DIALOG_X + 16, dlg_picture_top);
 
 				}
@@ -1976,7 +1976,7 @@ int MapEditClass::Team_Members(HousesType house)
  * HISTORY:                                                                                    *
  *   07/02/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-void MapEditClass::Draw_Member(TechnoTypeClass const * ptr, int index, 
+void MapEditClass::Draw_Member(TechnoTypeClass const * ptr, int index,
 	int quant, HousesType house, int pic_x, int pic_y)
 {
 	int numcols = (D_DIALOG_W - 32) / D_PICTURE_W;
@@ -1997,8 +1997,8 @@ void MapEditClass::Draw_Member(TechnoTypeClass const * ptr, int index,
 	ptr->Display(x + D_PICTURE_W / 2, y + D_PICTURE_H / 2, WINDOW_EDITOR, house);
 
 	if (quant > 0) {
-		Fancy_Text_Print("%d", x + 1, y + D_PICTURE_H - 16, 
-			CC_GREEN, TBLACK, 
+		Fancy_Text_Print("%d", x + 1, y + D_PICTURE_H - 16,
+			CC_GREEN, TBLACK,
 			TPF_6PT_GRAD | TPF_USE_GRAD_PAL | TPF_DROPSHADOW, quant);
 	}
 

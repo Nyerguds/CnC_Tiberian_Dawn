@@ -241,8 +241,8 @@ class ConnectionClass
 		/*.....................................................................
 		Constructor/destructor.
 		.....................................................................*/
-		ConnectionClass (int maxlen, unsigned short magicnum, 
-			unsigned long retry_delta, unsigned long max_retries, 
+		ConnectionClass (int maxlen, unsigned short magicnum,
+			unsigned long retry_delta, unsigned long max_retries,
 			unsigned long timeout);
 		virtual ~ConnectionClass ();
 
@@ -305,13 +305,13 @@ class ConnectionClass
 		int MaxPacketLen;
 
 		/*.....................................................................
-		Packet staging area; this is where the CommHeaderType gets tacked onto 
+		Packet staging area; this is where the CommHeaderType gets tacked onto
 		the application's packet before it's sent.
 		.....................................................................*/
 		char *PacketBuf;
 
 		/*.....................................................................
-		This is the magic number assigned to this connection.  It is the first 
+		This is the magic number assigned to this connection.  It is the first
 		few bytes of any transmission.
 		.....................................................................*/
 		unsigned short MagicNum;

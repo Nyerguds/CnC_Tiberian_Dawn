@@ -41,7 +41,7 @@
 #include	<wwlib32.h>
 #include	"link.h"
 
-class MixFileClass : public LinkClass 
+class MixFileClass : public LinkClass
 {
 	public:
 		char const *Filename;			// Filename of mixfile.

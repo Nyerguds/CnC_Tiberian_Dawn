@@ -132,7 +132,7 @@ class TFixedHeapClass : public FixedHeapClass
 
 
 /**************************************************************************
-**	This is a derivative of the fixed heap class. This class adds the 
+**	This is a derivative of the fixed heap class. This class adds the
 **	ability to quickly iterate through the active (allocated) objects. Since the
 **	active array is a sequence of pointers, the overhead of this class
 **	is 4 bytes per potential allocated object (be warned).
@@ -188,5 +188,3 @@ class TFixedIHeapClass : public FixedIHeapClass
 
 
 #endif
-
-	

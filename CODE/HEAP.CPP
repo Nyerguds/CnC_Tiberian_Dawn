@@ -87,7 +87,7 @@ FixedHeapClass::FixedHeapClass(int size)
 	IsAllocated = false;
 	TotalCount = 0;
 	ActiveCount = 0;
-}	
+}
 
 
 /***********************************************************************************************
@@ -111,7 +111,7 @@ FixedHeapClass::~FixedHeapClass(void)
 	CCDebugFunc("FixedHeapClass::~FixedHeapClass(void)");
 #endif
 	FixedHeapClass::Clear();
-}	
+}
 
 
 /***********************************************************************************************
@@ -174,7 +174,7 @@ int FixedHeapClass::Set_Heap(int count, void * buffer)
 		return(true);
 	}
 	return(false);
-}	
+}
 
 
 /***********************************************************************************************
@@ -208,7 +208,7 @@ void * FixedHeapClass::Allocate(void)
 		}
 	}
 	return(0);
-}	
+}
 
 
 /***********************************************************************************************
@@ -239,12 +239,12 @@ int FixedHeapClass::Free(void * pointer)
 			if (FreeFlag[index]) {
 				ActiveCount--;
 				FreeFlag[index] = false;
-				return(true);	
+				return(true);
 			}
 		}
 	}
 	return(false);
-}	
+}
 
 
 /***********************************************************************************************
@@ -273,7 +273,7 @@ int FixedHeapClass::ID(void const * pointer)
 		return((int)(((char *)pointer - (char *)Buffer) / Size));
 	}
 	return(-1);
-}	
+}
 
 
 /***********************************************************************************************
@@ -308,7 +308,7 @@ void FixedHeapClass::Clear(void)
 	ActiveCount = 0;
 	TotalCount = 0;
 	FreeFlag.Clear();
-}	
+}
 
 
 /***********************************************************************************************
@@ -334,7 +334,7 @@ int FixedHeapClass::Free_All(void)
 	ActiveCount = 0;
 	FreeFlag.Reset();
 	return(true);
-}	
+}
 
 
 /////////////////////////////////////////////////////////////////////
@@ -372,7 +372,7 @@ void FixedIHeapClass::Clear(void)
 #endif
 	FixedHeapClass::Clear();
 	ActivePointers.Clear();
-}	
+}
 
 
 int FixedIHeapClass::Set_Heap(int count, void * buffer)
@@ -386,7 +386,7 @@ int FixedIHeapClass::Set_Heap(int count, void * buffer)
 		return(true);
 	}
 	return(false);
-}	
+}
 
 
 void * FixedIHeapClass::Allocate(void)
@@ -400,7 +400,7 @@ void * FixedIHeapClass::Allocate(void)
 		memset (ptr, 0, Size);
 	}
 	return(ptr);
-}	
+}
 
 
 /***********************************************************************************************
@@ -428,7 +428,7 @@ int FixedIHeapClass::Free(void * pointer)
 		ActivePointers.Delete(pointer);
 	}
 	return(false);
-}	
+}
 
 
 /***********************************************************************************************
@@ -481,7 +481,7 @@ int TFixedIHeapClass<T>::Save(FileClass &file)
 	}
 
 	return(true);
-}	
+}
 
 
 /***********************************************************************************************
@@ -549,7 +549,7 @@ int TFixedIHeapClass<T>::Load(FileClass &file)
 	}
 
 	return(true);
-}	
+}
 
 
 /***********************************************************************************************

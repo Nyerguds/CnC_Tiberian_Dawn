@@ -14,7 +14,7 @@
 ; English
 ; ===========================================================
 
-#eip=004B4BF8 ; void ThemeClass::Scan(void) proc near 
+#eip=004B4BF8 ; void ThemeClass::Scan(void) proc near
 ThemeClass_Scan:
 #eip=0053E4A3
 SpecialOpts_4:
@@ -37,7 +37,7 @@ jmp    .jumpback_options
 ; German
 ; ===========================================================
 
-#eip=004B5528 ; void ThemeClass::Scan(void) proc near 
+#eip=004B5528 ; void ThemeClass::Scan(void) proc near
 ThemeClass_Scan:
 #eip=0053E4A3
 SpecialOpts_4:

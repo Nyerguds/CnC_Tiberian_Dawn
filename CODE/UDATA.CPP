@@ -116,7 +116,7 @@ static UnitTypeClass const UnitVisceroid(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -183,7 +183,7 @@ static UnitTypeClass const UnitFTank(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0x30,0,										// Primary / secondary weapon barrel lengths
-	0x20,0,										// Primary / secondary weapon offset from center for double barrels 
+	0x20,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -250,7 +250,7 @@ static UnitTypeClass const UnitSTank(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -317,7 +317,7 @@ static UnitTypeClass const UnitLTank(
 	0,												// Turret center offset along body centerline.
 	0x20,											// Weapon perspective offset from body towards the north.
 	0xC0,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -384,7 +384,7 @@ static UnitTypeClass const UnitMTank(
 	0,												// Turret center offset along body centerline.
 	0x30,											// Weapon perspective offset from body towards the north.
 	0xC0,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -451,7 +451,7 @@ static UnitTypeClass const UnitHTank(
 	0,											// Turret center offset along body centerline.
 	0x40,											// Weapon perspective offset from body towards the north.
 	0xC0,0x08,								// Primary / secondary weapon barrel lengths
-	0x28,0x40,								// Primary / secondary weapon offset from center for double barrels 
+	0x28,0x40,								// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -519,7 +519,7 @@ static UnitTypeClass const UnitMHQ(
 	0,											// Turret center offset along body centerline.
 	5,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -588,7 +588,7 @@ static UnitTypeClass const UnitHover(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -656,7 +656,7 @@ static UnitTypeClass const UnitSSM(
 	0,												// Turret center offset along body centerline.
 	0,												// Weapon perspective offset from body towards the north.
 	0,0,											// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -723,7 +723,7 @@ static UnitTypeClass const UnitArty(
 	0,												// Turret center offset along body centerline.
 	0x40,											// Weapon perspective offset from body towards the north.
 	0x60,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -792,7 +792,7 @@ static UnitTypeClass const UnitHarvester(
 	0,												// Turret center offset along body centerline.
 	0,												// Weapon perspective offset from body towards the north.
 	0,0,											// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HARVEST						// ORDERS:		Default order to give new unit.
 );
 
@@ -860,7 +860,7 @@ static UnitTypeClass const UnitMCV(
 	0,												// Turret center offset along body centerline.
 	0,												// Weapon perspective offset from body towards the north.
 	0,0,											// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -927,7 +927,7 @@ static UnitTypeClass const UnitJeep(
 	0,												// Turret center offset along body centerline.
 	0x30,											// Weapon perspective offset from body towards the north.
 	0x30,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -994,7 +994,7 @@ static UnitTypeClass const UnitBuggy(
 	0,												// Turret center offset along body centerline.
 	0x30,											// Weapon perspective offset from body towards the north.
 	0x30,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -1065,7 +1065,7 @@ static UnitTypeClass const UnitBike(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -1133,7 +1133,7 @@ static UnitTypeClass const UnitMLRS(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1201,7 +1201,7 @@ static UnitTypeClass const UnitAPC(
 	0,												// Turret center offset along body centerline.
 	0x30,											// Weapon perspective offset from body towards the north.
 	0x30,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_HUNT							// ORDERS:		Default order to give new unit.
 );
 
@@ -1269,7 +1269,7 @@ static UnitTypeClass const UnitGunBoat(
 	0x95,											// Turret center offset along body centerline.
 	0,												// Weapon perspective offset from body towards the north.
 	0x60,0,										// Primary / secondary weapon barrel lengths
-	0,0,											// Primary / secondary weapon offset from center for double barrels 
+	0,0,											// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1329,7 +1329,7 @@ static UnitTypeClass const UnitTric(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1389,7 +1389,7 @@ static UnitTypeClass const UnitTrex(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1449,7 +1449,7 @@ static UnitTypeClass const UnitRapt(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1509,7 +1509,7 @@ static UnitTypeClass const UnitSteg(
 	0,											// Turret center offset along body centerline.
 	0,											// Weapon perspective offset from body towards the north.
 	0,0,										// Primary / secondary weapon barrel lengths
-	0,0,										// Primary / secondary weapon offset from center for double barrels 
+	0,0,										// Primary / secondary weapon offset from center for double barrels
 	MISSION_GUARD							// ORDERS:		Default order to give new unit.
 );
 
@@ -1977,7 +1977,7 @@ void UnitTypeClass::Init(TheaterType theater)
 				if (cameo_ptr) {
 					classptr->CameoData = cameo_ptr;
 					classptr->CameoIsTheaterShape = false;
-				}	
+				}
 			}
 		}
 		//}

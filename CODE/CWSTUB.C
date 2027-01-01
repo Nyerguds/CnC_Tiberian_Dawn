@@ -31,7 +31,7 @@ char *dos4g_path()
 	static char fullpath[80];
 	char *dos4gpath;
 	int i;
-	
+
 	/* If DOS4GPATH points to an executable file name, don't bother
 	   searching any paths for DOS4GW.EXE.
 	*/
@@ -54,7 +54,7 @@ main( int argc, char *argv[] )
 {
 	char	*av[4];
 	auto char	cmdline[128];
-	
+
 	av[0] = dos4g_path();		/* Locate the DOS/4GW loader */
 	av[1] = argv[0];			/* name of executable to run */
 	av[2] = getcmd(cmdline);	/* command line */

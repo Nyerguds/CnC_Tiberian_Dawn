@@ -69,7 +69,7 @@
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-SequencedConnClass::SequencedConnClass (int numsend, int numreceive, 
+SequencedConnClass::SequencedConnClass (int numsend, int numreceive,
 	int maxlen, unsigned short magicnum, unsigned long retry_delta,
 	unsigned long max_retries, unsigned long timeout) :
 	ConnectionClass (maxlen, magicnum, retry_delta, max_retries, timeout)
@@ -232,7 +232,7 @@ int SequencedConnClass::Receive_Packet (void * buf, int buflen)
 	SendQueueType *send_entry;				// ptr to send entry header
 	ReceiveQueueType *rec_entry;			// ptr to receive entry header
 	CommHeaderType *entry_data;			// ptr to queue entry data
-	int save_packet = 1;						// 0 = this is a resend, or 
+	int save_packet = 1;						// 0 = this is a resend, or
 													//  out-of-order packet
 
 	/*
@@ -241,7 +241,7 @@ int SequencedConnClass::Receive_Packet (void * buf, int buflen)
 	packet = (CommHeaderType *)buf;
 	if (packet->MagicNumber!=MagicNum)
 		return(false);
-	
+
 	/*------------------------------------------------------------------------
 	Process the packet based on its Code
 	------------------------------------------------------------------------*/
@@ -266,8 +266,8 @@ printf("PACKET_DATA_ACK received (%d)\n",packet->PacketID);
 				} else {
 					save_packet = 0;
 					/*...............................................................
-					If this is a resend of our next-available received message, it 
-					means the other app didn't get our ACK, so mark it as 
+					If this is a resend of our next-available received message, it
+					means the other app didn't get our ACK, so mark it as
 					non-acknowledged to tell Service_Receive_Queue to send an ACK.
 					...............................................................*/
 					rec_entry = Queue->Next_Receive();
@@ -300,9 +300,9 @@ printf("(Resend)\n");
 			break;
 
 		/*.....................................................................
-		ACK: If this ACK is for the latest-sent packet, mark that packet as 
-		acknowledged, then throw this packet away.  Otherwise, ignore the ACK 
-		(if we re-sent before we received the other system's first ACK, this 
+		ACK: If this ACK is for the latest-sent packet, mark that packet as
+		acknowledged, then throw this packet away.  Otherwise, ignore the ACK
+		(if we re-sent before we received the other system's first ACK, this
 		ACK will be a leftover)
 		.....................................................................*/
 		case PACKET_ACK:
@@ -322,13 +322,13 @@ printf("ACK received (%d)\n",packet->PacketID);
 				/*
 				.............. If ACK is for this entry, mark it ................
 				*/
-				if (packet->PacketID==entry_data->PacketID && 
+				if (packet->PacketID==entry_data->PacketID &&
 					entry_data->Code == PACKET_DATA_ACK) {
 					send_entry->IsACK = 1;
 				}
 			}
 			break;
-		
+
 		/*.....................................................................
 		Default: ignore the packet
 		.....................................................................*/
@@ -498,7 +498,7 @@ if (packet_hdr->Code == PACKET_DATA_NOACK) {
 			..................................................................*/
 			if (MaxRetries != -1 && send_entry->SendCount > MaxRetries)
 				return(false);
-			if (Timeout != -1 && send_entry->LastTime - 
+			if (Timeout != -1 && send_entry->LastTime -
 				send_entry->FirstTime > Timeout)
 				return(false);
 
@@ -565,7 +565,7 @@ printf("Sending ACK (%d)\n",packet_hdr->PacketID);
 
 		rec_entry->IsACK = 1;
 	}
-			
+
 	/*------------------------------------------------------------------------
 	If this packet has been read by the application, and has been ACK'd, and
 	there is another packet in the queue behind this one, it means the other

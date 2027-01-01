@@ -83,7 +83,7 @@ static char *ConnectionClass::Commands[PACKET_COUNT] = {
  * HISTORY:                                                                *
  *   12/20/1994 BR : Created.                                              *
  *=========================================================================*/
-ConnectionClass::ConnectionClass (int maxlen, unsigned short magicnum, 
+ConnectionClass::ConnectionClass (int maxlen, unsigned short magicnum,
 	unsigned long retry_delta, unsigned long max_retries, unsigned long timeout)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
@@ -173,7 +173,7 @@ int ConnectionClass::Service (void)
 #endif
 	/*------------------------------------------------------------------------
 	Service the Send Queue.  This [re]sends packets in the Send Queue which
-	haven't been ACK'd yet, and if their retry timeout has expired, and 
+	haven't been ACK'd yet, and if their retry timeout has expired, and
 	updates the FirstTime, LastTime & SendCount values in the Queue entry.
 	Entries that have been ACK'd should be removed.
 	------------------------------------------------------------------------*/

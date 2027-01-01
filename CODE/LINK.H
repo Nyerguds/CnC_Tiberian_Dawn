@@ -55,7 +55,7 @@ class LinkClass
 		virtual LinkClass & Add_Tail(LinkClass & object);
 		virtual LinkClass & Add_Head(LinkClass & object);
 		virtual LinkClass const & Head_Of_List(void) const;
-		virtual LinkClass & Head_Of_List(void) 
+		virtual LinkClass & Head_Of_List(void)
 		{
 			return (LinkClass &)(((LinkClass const *)this)->Head_Of_List());
 		};

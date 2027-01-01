@@ -789,7 +789,7 @@ RadioMessageType UnitClass::Receive_Message(RadioClass * from, RadioMessageType 
 
 							if (!is_busy && !IsDriving) {
 								Do_Turn(dir);
-	
+
 								/*
 								**	If it is now facing the correct direction, then open the
 								**	transport doors. Close the doors if the transport is or needs
@@ -1045,7 +1045,7 @@ ResultType UnitClass::Take_Damage(int & damage, int distance, WarheadType warhea
 						} else {
 							i->Assign_Mission(MISSION_GUARD);
 						}
-						
+
 						if (select) {
 							AllowVoice = true;
 							i->Select();
@@ -3496,7 +3496,7 @@ bool UnitClass::Scatter(COORDINATE threat, bool forced)
 	CCDebugFunc("bool UnitClass::Scatter(COORDINATE threat, bool forced)");
 #endif
 	Validate();
-	
+
 	/*
 	** Units in Sleep or Sticky mode do not scatter.
 	*/
@@ -4744,7 +4744,7 @@ bool UnitClass::No_Other_Crushers(CELL cell) const
 	TARGET crushtarget = occupant->As_Target();
 	TARGET movetarget = ::As_Target(cell);
 	COORDINATE targetpos = occupant->Center_Coord();
-	
+
 	// Check 5x5 radius around the target for others trying to crush it.
 	// The 5x5 area accounts for the "chess horse move" 2-cell skips.
 	// This check is only needed for immediate entering checks anyway.

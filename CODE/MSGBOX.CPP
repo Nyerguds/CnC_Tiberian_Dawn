@@ -219,7 +219,7 @@ int CCMessageBox::Process(const char *msg, const char *b1txt, const char *b2txt,
 	} else {
 		Dialog_Box(x, y, width, height);
 		Draw_Caption(Caption, x, y, width);
-	
+
 		/*
 		**	Draw the caption.
 		*/

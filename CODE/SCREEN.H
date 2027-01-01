@@ -55,7 +55,7 @@ class ScreenClass
 			CurrentMouseShape = SHP_NONE;
 			NormalMouseShape = SHP_MOUSE;
 		};
-		
+
 
 		Init(void);
 		Set_Default_Mouse(MouseShapeType mouse);

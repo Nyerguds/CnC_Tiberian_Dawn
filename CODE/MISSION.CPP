@@ -64,7 +64,7 @@
  * HISTORY:                                                                                    *
  *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-MissionClass::MissionClass(void) 
+MissionClass::MissionClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("MissionClass::MissionClass(void)");
@@ -195,7 +195,7 @@ void MissionClass::Set_Mission(MissionType mission)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void MissionClass::Set_Mission(MissionType mission)");
 #endif
-	Mission = mission; 
+	Mission = mission;
 	MissionQueue = MISSION_NONE;
 }
 
@@ -324,19 +324,19 @@ void MissionClass::AI(void)
 			case MISSION_ATTACK:
 				Timer = Mission_Attack();
 				break;
-			
+
 			case MISSION_RETREAT:
 				Timer = Mission_Retreat();
 				break;
-			
+
 			case MISSION_HARVEST:
 				Timer = Mission_Harvest();
 				break;
-			
+
 			case MISSION_GUARD_AREA:
 				Timer = Mission_Guard_Area();
 				break;
-			
+
 			case MISSION_RETURN:
 				Timer = Mission_Return();
 				break;
@@ -344,11 +344,11 @@ void MissionClass::AI(void)
 			case MISSION_STOP:
 				Timer = Mission_Stop();
 				break;
-			
+
 			case MISSION_AMBUSH:
 				Timer = Mission_Ambush();
 				break;
-			
+
 			case MISSION_HUNT:
 			case MISSION_RESCUE:
 				Timer = Mission_Hunt();
@@ -441,7 +441,7 @@ void MissionClass::Assign_Mission(MissionType order)
 	MissionQueue = order;
 }
 
-  
+
 /***********************************************************************************************
  * MissionClass::Mission_From_Name -- Fetch order pointer from its name.                       *
  *                                                                                             *

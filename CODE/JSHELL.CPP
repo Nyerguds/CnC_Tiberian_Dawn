@@ -95,7 +95,7 @@ void * Small_Icon(void const * iconptr, int iconnum)
 	}
 
 	return(_icon);
-}	
+}
 
 
 /***********************************************************************************************
@@ -125,11 +125,11 @@ void Set_Window(int window, int x, int y, int w, int h)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void Set_Window(int window, int x, int y, int w, int h)");
 #endif
-	WindowList[window][WINDOWWIDTH] = w >> 3; 
+	WindowList[window][WINDOWWIDTH] = w >> 3;
 	WindowList[window][WINDOWHEIGHT] = h;
 	WindowList[window][WINDOWX] = x >> 3;
 	WindowList[window][WINDOWY] = y;
-}	
+}
 
 
 /***********************************************************************************************
@@ -213,7 +213,7 @@ long Load_Uncompress(FileClass &file, BuffType &uncomp_buff, BuffType &dest_buff
 	CompHeaderType	header;
 
 	/*
-	**	The file must be opened in order to be read from. If the file 
+	**	The file must be opened in order to be read from. If the file
 	**	isn't opened, then open it. Record this fact so that it can be
 	**	restored to its closed state at the end.
 	*/

@@ -1080,7 +1080,7 @@ void InfantryClass::AI(void)
 	if (!Team && Mission == MISSION_GUARD && !Map.In_Radar(Coord_Cell(Coord))) {
 		Stun();
 		// Nyerguds's C&C Patch Project v1.04: Fix "Unable to build more" logic.
-		bool was_overflow = TechnoTypeClass::Is_Heap_Full(RTTI_INFANTRY);;
+		bool was_overflow = TechnoTypeClass::Is_Heap_Full(RTTI_INFANTRY);
 		delete this;
 		if (was_overflow) {
 			Map.Column[Map.Which_Column(RTTI_INFANTRY)].Flag_To_Redraw();

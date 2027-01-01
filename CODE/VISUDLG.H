@@ -41,7 +41,7 @@
 
 #include "gadget.h"
 
-class VisualControlsClass 
+class VisualControlsClass
 {
 	private:
 

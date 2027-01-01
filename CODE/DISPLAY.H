@@ -111,7 +111,7 @@ class DisplayClass: public MapClass
 		static unsigned char FadingBrighten[256];
 		static unsigned char FadingShade[256];
 		static unsigned char FadingLight[256];
-		
+
 #ifdef NYERPATCH_OBSOLETE
 		static unsigned char RemapTables[HOUSE_COUNT][3][256];
 #endif

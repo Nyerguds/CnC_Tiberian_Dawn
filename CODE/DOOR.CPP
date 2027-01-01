@@ -58,7 +58,7 @@
  * HISTORY:                                                                                    *
  *   06/14/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-DoorClass::DoorClass(void) 
+DoorClass::DoorClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("DoorClass::DoorClass(void)");
@@ -226,7 +226,7 @@ void DoorClass::Change_Rate(int rate) {
  * HISTORY:                                                                                    *
  *   06/14/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-int DoorClass::Door_Stage(void) const 
+int DoorClass::Door_Stage(void) const
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int DoorClass::Door_Stage(void) const");

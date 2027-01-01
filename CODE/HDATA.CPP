@@ -185,7 +185,7 @@ HouseTypeClass const * const HouseTypeClass::Pointers[HOUSE_COUNT] = {
  * HISTORY:                                                                                    *
  *   06/21/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-HouseTypeClass::HouseTypeClass(HousesType house, 
+HouseTypeClass::HouseTypeClass(HousesType house,
 				char const * ini,
 				int fullname,
 				int shortname,
@@ -288,7 +288,7 @@ void HouseTypeClass::One_Time(void)
  * HISTORY:                                                                                    *
  *   01/23/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-HouseTypeClass const & HouseTypeClass::As_Reference(HousesType house) 
+HouseTypeClass const & HouseTypeClass::As_Reference(HousesType house)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("HouseTypeClass const & HouseTypeClass::As_Reference(HousesType house)");

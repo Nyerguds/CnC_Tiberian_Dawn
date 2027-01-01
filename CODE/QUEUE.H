@@ -51,8 +51,8 @@
 #pragma warn -inl
 
 /*
-**	This class implements a classic FIFO queue (also known as - standing in line). Objects 
-**	are added to the end (tail) of the line. Objects are removed from the start (first) of 
+**	This class implements a classic FIFO queue (also known as - standing in line). Objects
+**	are added to the end (tail) of the line. Objects are removed from the start (first) of
 **	the line. A keyboard buffer is a good example of a common computer use of a queue. There
 **	is no provision for "taking cuts" or leaving the line once an object has been added.
 **
@@ -65,7 +65,7 @@
 **	The size parameter MUST be an exact power of two (2, 4, 8, 16, etc.) otherwise the internal
 **	indexing algorithm will fail.
 */
-template<class T, int size> 
+template<class T, int size>
 class QueueClass
 {
 	public:
@@ -133,11 +133,11 @@ class QueueClass
  * HISTORY:                                                                                    *
  *   12/09/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-template<class T, int size> 
+template<class T, int size>
 inline QueueClass<T,size>::QueueClass(void) : Count(0)
 {
 	Init();
-}	
+}
 
 
 /***********************************************************************************************
@@ -154,13 +154,13 @@ inline QueueClass<T,size>::QueueClass(void) : Count(0)
  * HISTORY:                                                                                    *
  *   12/09/1994 JLB : Created.                                                                 *
  *=============================================================================================*/
-template<class T, int size> 
+template<class T, int size>
 inline void QueueClass<T,size>::Init(void)
 {
 	((int &)Count) = 0;
 	Head = 0;
 	Tail = 0;
-}	
+}
 
 
 /***********************************************************************************************
@@ -218,7 +218,7 @@ inline int QueueClass<T,size>::Next(void)
 		((int &)Count) = Count - 1;
 	}
 	return (Count);
-}	
+}
 
 
 /***********************************************************************************************
@@ -245,7 +245,7 @@ template<class T, int size>
 inline T & QueueClass<T,size>::operator[](int index)
 {
 	return Array[(Head + index) & (size-1)];
-}	
+}
 
 
 /***********************************************************************************************
@@ -270,6 +270,6 @@ template<class T, int size>
 inline T & QueueClass<T,size>::First(void)
 {
 	return Array[Head];
-}	
+}
 
 #endif

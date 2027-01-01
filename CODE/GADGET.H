@@ -108,7 +108,7 @@ class GadgetClass : public LinkClass
 			RIGHTHELD     = 0x0020,	// Right mouse button is being held down.
 			RIGHTRELEASE  = 0x0040,	// Right mouse button released.
 			RIGHTUP       = 0x0080,	// Right mouse button is being held up.
-			KEYBOARD      = 0x0100,	// Keyboard input processing (maybe).			
+			KEYBOARD      = 0x0100,	// Keyboard input processing (maybe).
 			MOUSEWHEELDN  = 0x0200,  // Mouse wheel scrolling down
 			MOUSEWHEELUP  = 0x0400,  // Mouse wheel scrolling up
 			MIDDLEPRESS   = 0x0800,	// Middle mouse button press.
@@ -147,7 +147,7 @@ class GadgetClass : public LinkClass
 		virtual void Clear_Focus(void);
 		virtual bool Has_Focus(void);
 		virtual int Is_List_To_Redraw(void);
-		
+
 		/*
 		**	General render function.
 		*/
@@ -168,7 +168,7 @@ class GadgetClass : public LinkClass
 		**	Processes the event flags so that if this gadget needs to "stick" or
 		**	"unstick", it will be properly flagged. Call this function if you are
 		**	going to clear the button press flags before calling the base class
-		**	Action() function. Otherwise, calling this function manually, is 
+		**	Action() function. Otherwise, calling this function manually, is
 		**	unnecessary since the base class Action() function already does so.
 		*/
 		virtual void Sticky_Process(unsigned flags);
@@ -227,7 +227,7 @@ class GadgetClass : public LinkClass
 		unsigned IsDisabled:1;
 
 		/*
-		**	These are the action flags that are used to determine when the action function 
+		**	These are the action flags that are used to determine when the action function
 		**	should be called. Example: If this gadget only wants the action button called when
 		**	the left mouse button is pressed over the its region, then the flag will be set
 		**	to LEFTPRESS.

@@ -2203,7 +2203,6 @@ void FootClass::Sell_Back(int control)
 		Record_The_Kill(NULL, HOUSE_NONE, true);
 
 		House->Refund_Money(Refund_Amount());
-		
 
 		Stun();
 		Limbo();

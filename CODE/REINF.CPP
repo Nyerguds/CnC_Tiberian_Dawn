@@ -135,7 +135,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 		if (watertransport) {
 			source = SOURCE_BEACH;
 		} else {
-			
+
 			/*
 			**	Special case for the gunboat. It always arrives according to the shipping source.
 			*/
@@ -157,7 +157,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 	}
 
 	/*
-	**	Now that the official source for the reinforcement has been determined, the 
+	**	Now that the official source for the reinforcement has been determined, the
 	**	objects themselves must be created.
 	*/
 	TechnoClass * transport = NULL;
@@ -190,7 +190,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 				if (tclass->IsTransporter && (!airtransport || tclass->What_Am_I() == RTTI_AIRCRAFTTYPE)) {
 
 					/*
-					**	Transports are considered loaners if they are transporting 
+					**	Transports are considered loaners if they are transporting
 					**	something. They are presumed to only serve as a delivery
 					**	agent.
 					*/
@@ -299,7 +299,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 
 					/*
 					**	If this object is part of a team, then the mission for this
-					**	object will be guard. The team handler will assign the proper 
+					**	object will be guard. The team handler will assign the proper
 					**	mission that it should follow.
 					*/
 					if (object->What_Am_I() == RTTI_AIRCRAFT) {
@@ -316,7 +316,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 
 				} else {
 					ok = true;
-					
+
 					/*
 					**	Could not unlimbo at location specified so find an adjacent location that it can
 					**	be unlimboed at. If this fails, then abort the whole placement process.
@@ -385,7 +385,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 					}
 					if (building) {
 						newcell = XY_Cell(Map.MapCellX+Map.MapCellWidth, Coord_YCell(building->Docking_Coord()+2));
-					} 
+					}
 				}
 				thisone->Next = 0;
 
@@ -458,7 +458,7 @@ bool Do_Reinforcements(TeamTypeClass *teamtype)
 	}
 
 	return(true);
-}			
+}
 
 
 /***********************************************************************************************
@@ -521,7 +521,7 @@ bool Create_Special_Reinforcement(HouseClass * house, TechnoTypeClass const * ty
 					/*
 					**	No land route was found for the reinforcement to drive itself onto the
 					**	map. Assign it a hover lander. This presumes that if the south edge is
-					**	non drivable, it will have water there instead. Risky, but is not a 
+					**	non drivable, it will have water there instead. Risky, but is not a
 					**	problem with the current C&C maps.
 					*/
 					if (!found) {

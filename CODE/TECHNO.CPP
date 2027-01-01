@@ -1735,7 +1735,7 @@ bool TechnoClass::Evaluate_Cell(ThreatType method, int mask, CELL cell, int rang
 		if (tentative->Is_Techno() && !House->Is_Ally(tentative)) break;
 		tentative = (TechnoClass const *)tentative->Next;
 	}
-	
+
 	// Nyerguds's C&C Patch Project v1.04: Threat scan on overlappers to not miss buildings.
 	/*
 	** Buildings give extra range inside their bounds. To compensate, check if any are present in the overlaps of the cell.
@@ -3905,7 +3905,7 @@ void TechnoClass::Dump_Cargo(int damage, bool select, TechnoClass * source, Hous
 	bool had_overflow = false;
 	while (Is_Something_Attached()) {
 		FootClass * foot = Detach_Object();
-		if (!foot) continue; // Not sure how this can happen		
+		if (!foot) continue; // Not sure how this can happen
 		bool exited = false;
 		COORDINATE spawncoord = Coord;
 		CELL newcell = 0;
@@ -4901,7 +4901,7 @@ void TechnoClass::Draw_Pips(int x, int y, WindowNumberType window)
 	if (SmallScoreFontPtr && IsOwnedByPlayer
 		&& (tp == RTTI_INFANTRY || tp == RTTI_UNIT || tp == RTTI_AIRCRAFT)
 		&& ((FootClass *)this)->Group != (unsigned char)-1) {
-	
+
 		int group_x = x + 2;
 		int group_y = y - 3 + offset_y;
 
@@ -4934,7 +4934,7 @@ void TechnoClass::Draw_Pips(int x, int y, WindowNumberType window)
 		*/
 		int group_x_end = group_x + char_w + 1;
 		int group_y_end = group_y + char_h + 1;
-		
+
 		/*
 		**	Only draw the number if it guaranteed not to overlap any edges.
 		*/

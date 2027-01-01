@@ -257,9 +257,9 @@ void Choose_Side(void)
 	if (Special.IsJurassic && AreThingiesEnabled) {
 		ScenPlayer = SCEN_PLAYER_JP;
 	}
-	
+
 	/* dispose the videos that will not be played */
-	
+
 	if (nodbrief && ScenPlayer != SCEN_PLAYER_NOD) {
 		VQA_Close(nodbrief);
 		VQA_Free(nodbrief);
@@ -272,7 +272,7 @@ void Choose_Side(void)
 	}
 
 	/* play the scenario 1 briefing movie */
-	
+
 	if (gdibrief && ScenPlayer == SCEN_PLAYER_GDI) {
 		PaletteCounter = gdi_start_palette;
 		VQA_Play(gdibrief, VQAMODE_RUN);

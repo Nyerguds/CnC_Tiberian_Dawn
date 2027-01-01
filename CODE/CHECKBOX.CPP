@@ -72,4 +72,4 @@ int CheckBoxClass::Draw_Me(int forced)
 		return(true);
 	}
 	return(false);
-}	
+}

@@ -845,7 +845,7 @@ LinkClass & ListClass::Add(LinkClass & list)
 	**	Add myself to the list, then return.
 	*/
 	return(ControlClass::Add(list));
-}	
+}
 
 
 /***********************************************************************************************
@@ -861,7 +861,7 @@ LinkClass & ListClass::Add(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass & ListClass::Add_Head(LinkClass & list) 
+LinkClass & ListClass::Add_Head(LinkClass & list)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass & ListClass::Add_Head(LinkClass & list)");
@@ -901,7 +901,7 @@ LinkClass & ListClass::Add_Head(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-LinkClass & ListClass::Add_Tail(LinkClass & list) 
+LinkClass & ListClass::Add_Tail(LinkClass & list)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("LinkClass & ListClass::Add_Tail(LinkClass & list)");
@@ -941,7 +941,7 @@ LinkClass & ListClass::Add_Tail(LinkClass & list)
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-GadgetClass * ListClass::Remove(void) 
+GadgetClass * ListClass::Remove(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("GadgetClass * ListClass::Remove(void)");
@@ -981,8 +981,8 @@ void ListClass::Set_Selected_Index(int index)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void ListClass::Set_Selected_Index(int index)");
 #endif
- 
-	SelectedIndex = Bound(index, 0, List.Count() -1);; 
+
+	SelectedIndex = Bound(index, 0, List.Count() -1);
 	Flag_To_Redraw();
 	if (SelectedIndex < CurrentTopIndex) {
 		Set_View_Index(SelectedIndex);
@@ -1017,4 +1017,4 @@ int ListClass::Step_Selected_Index(int step)
 
 	Set_Selected_Index(old + step);
 	return(old);
-}	
+}

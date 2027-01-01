@@ -57,7 +57,7 @@ class DOSSegmentClass {
 
 		/*
 		**	These are C equivalents for pushing and popping the DS segment register. By using
-		**	these, it is possible to create very small code that uses a segment and 
+		**	these, it is possible to create very small code that uses a segment and
 		**	offset without damaging the DS register. These are especially useful in protected
 		**	mode, but they are legal in real mode as well.
 		*/
@@ -146,7 +146,7 @@ inline void DOSSegmentClass::Copy_From(void *dest, int source, int size)
 {
 	memmove(dest, (void*)(Selector+source), size);
 }
-		
+
 inline void DOSSegmentClass::Copy(DOSSegmentClass &src, int soffset, DOSSegmentClass &dest, int doffset, int size) {
 	memmove((void*)(dest.Selector+doffset), (void*)(src.Selector+soffset), size);
 }

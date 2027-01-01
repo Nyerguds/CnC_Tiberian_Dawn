@@ -728,7 +728,7 @@ void BuildingClass::Draw_Production(int x, int y, WindowNumberType window) {
 
 	/*
 	**	Draw completion bar at the bottom of the cameo.
-	*/	
+	*/
 	int completion = (w-1) * fact->Completion() / fact->Final();
 	GraphicViewPortClass draw_window(	LogicPage->Get_Graphic_Buffer(),
 													WindowList[window][WINDOWX] << 3 + LogicPage->Get_XPos(),
@@ -941,7 +941,7 @@ BulletClass * BuildingClass::Fire_At(TARGET target, int which)
 
 	bullet = TechnoClass::Fire_At(target, which);
 	if (bullet) {
-	
+
 		/*
 		**	Flash the muzzle, play sound, and perform any firing animation.
 		*/
@@ -2102,7 +2102,7 @@ void BuildingClass::Drop_Debris(TARGET source)
 					ScenarioInit--;
 				}
 			}
-	
+
 			/*
 			**	Possibly add some smoke rising from the ashes of the building.
 			*/
@@ -2112,11 +2112,11 @@ void BuildingClass::Drop_Debris(TARGET source)
 				case 2:
 					new AnimClass(ANIM_SMOKE_M, Coord_Scatter(Cell_Coord(newcell), 0x0050, false), Random_Pick(0, 5), Random_Pick(1, 2));
 					break;
-	
+
 				default:
 					break;
 			}
-	
+
 			/*
 			**	The building always scars the ground in some fashion.
 			*/
@@ -4282,7 +4282,7 @@ int BuildingClass::Mission_Deconstruction(void)
 				if (IsOwnedByPlayer) {
 					Sound_Effect(VOC_CASHTURN, Coord);
 				}
-				
+
 				/*
 				**	Destroy all attached objects. ST - 4/24/2020 9:38PM
 				*/
@@ -4296,7 +4296,7 @@ int BuildingClass::Mission_Deconstruction(void)
 				Status = DURING;
 				Begin_Mode(BSTATE_CONSTRUCTION);
 				IsReadyToCommence = false;
-				IsSurvivorless = true;				
+				IsSurvivorless = true;
 				break;
 			}
 			Transmit_Message(RADIO_RUN_AWAY);
@@ -4349,7 +4349,7 @@ int BuildingClass::Mission_Deconstruction(void)
 					} else {
 						House->Refund_Money(money);
 						Limbo();
-						
+
 						delete this;
 					}
 

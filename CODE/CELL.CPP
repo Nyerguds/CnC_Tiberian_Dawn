@@ -1181,7 +1181,7 @@ void CellClass::Draw_It(int x, int y, int draw_type) const
 						icon = 1;
 					}
 				}
-				LogicPage->Draw_Stamp(Map.TransIconset, icon, x, y, NULL, WINDOW_TACTICAL);	
+				LogicPage->Draw_Stamp(Map.TransIconset, icon, x, y, NULL, WINDOW_TACTICAL);
 
 	#ifdef SCENARIO_EDITOR
 				if (Debug_Map && Map.PendingObject) {
@@ -1210,7 +1210,7 @@ void CellClass::Draw_It(int x, int y, int draw_type) const
 						**	Draw a building that is a wall.
 						*/
 						case RTTI_BUILDINGTYPE:
-							
+
 							if (((BuildingTypeClass *)Map.PendingObject)->IsWall) {
 								OverlayType ovl = OverlayTypeClass::From_Name(Map.PendingObject->IniName);
 								if (ovl) {
@@ -1288,7 +1288,7 @@ bool CellClass:: Adjacent_Is_Valid(FacingType face, bool foroverlay)
 	CCDebugFunc("bool CellClass:: Adjacent_Is_Valid(FacingType face, bool foroverlay)");
 #endif
 	int cell = Cell_Number();
-	
+
 	switch (face) {
 		case FACING_NONE:
 			if (!foroverlay) {
@@ -1841,7 +1841,7 @@ void CellClass::Wall_Update(OverlayType overlay)
 		if (newcell->Overlay != overlay) {
 			continue;
 		}
-			
+
 		int	icon = 0;
 
 		/*
@@ -2278,7 +2278,7 @@ CellClass const & CellClass::Adjacent_Cell(FacingType face) const
 
 	CellClass const * ptr = this + AdjacentCell[face];
 	int cell = ptr->Cell_Number();
-	
+
 	if ((unsigned)cell >= MAP_CELL_TOTAL) return(*this);
 
 	// prevent wraparound

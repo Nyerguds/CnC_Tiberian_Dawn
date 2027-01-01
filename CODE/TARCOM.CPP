@@ -55,7 +55,7 @@
  * HISTORY:                                                                                    *
  *   07/19/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-TarComClass::~TarComClass(void) 
+TarComClass::~TarComClass(void)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("TarComClass::~TarComClass(void)");
@@ -112,7 +112,7 @@ void TarComClass::AI(void)
 	if (Class->Primary != WEAPON_NONE) {
 
 		/*
-		**	Determine which weapon can fire. First check for the primary weapon. If that weapon 
+		**	Determine which weapon can fire. First check for the primary weapon. If that weapon
 		**	cannot fire, then check any secondary weapon. If neither weapon can fire, then the
 		**	failure code returned is that from the primary weapon.
 		*/
@@ -171,7 +171,7 @@ void TarComClass::AI(void)
 		if (Class->IsTurretEquipped) {
 			SecondaryFacing.Set_Desired(dir);
 		} else {
-			
+
 			/*
 			**	Non turret equipped vehicles will rotate their body to face the target only
 			**	if the vehicle isn't currently moving or facing the correct direction. This

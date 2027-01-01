@@ -2153,7 +2153,7 @@ void InfantryTypeClass::Init(TheaterType theater)
 				cameo_ptr = (void *)MixFileClass::Retrieve(fullname);
 				if (cameo_ptr) {
 					classptr->CameoData = cameo_ptr;
-				}	
+				}
 			}
 		}
 		//}

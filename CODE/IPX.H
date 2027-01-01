@@ -115,10 +115,10 @@ typedef struct {
 ********************************** Defines **********************************
 */
 /*---------------------------------------------------------------------------
-These defines are for the IPX functions.  The function number is specified 
-by placing it in BX when IPX is called.  There are two ways to invoke IPX: 
-use interrupt 0x7a, or use a function whose address is obtained by calling 
-interrupt 0x2f with AX=0x7a00; the function address is returned in ES:DI.  
+These defines are for the IPX functions.  The function number is specified
+by placing it in BX when IPX is called.  There are two ways to invoke IPX:
+use interrupt 0x7a, or use a function whose address is obtained by calling
+interrupt 0x2f with AX=0x7a00; the function address is returned in ES:DI.
 This is the preferred method, since other apps are known to use int 0x7a.
 ---------------------------------------------------------------------------*/
 #define	IPX_OPEN_SOCKET						0x0000
@@ -175,7 +175,7 @@ int IPX_Open_Socket(unsigned short socket);
 int IPX_Close_Socket(unsigned short socket);
 int IPX_Get_Connection_Number(void);
 int IPX_Get_1st_Connection_Num (char *username);
-int IPX_Get_Internet_Address(int connection_number, 
+int IPX_Get_Internet_Address(int connection_number,
 	unsigned char *network_number, unsigned char *physical_node);
 int IPX_Get_User_ID(int connection_number, char *user_id);
 int IPX_Listen_For_Packet(struct ECB *ecb_ptr);

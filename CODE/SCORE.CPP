@@ -690,7 +690,7 @@ void ScoreClass::Presentation(void)
 	bool youvsthem = house > HOUSE_BAD;
 	int housescrn = youvsthem ? HOUSE_BAD : house;
 	int housepos = youvsthem ? 2 : house;
-	
+
 	char inter_pal[15];
 
 	/*
@@ -711,7 +711,7 @@ void ScoreClass::Presentation(void)
 	ControlQ = 0;
 	FontXSpacing = 0;
 	Map.Override_Mouse_Shape(MOUSE_NORMAL);
-	
+
 	ThemeType music = house != HOUSE_BAD || Options.NoNodSceneMusic ? THEME_WIN1 : THEME_NOD_WIN1;
 	Theme.Queue_Song(music);
 
@@ -752,7 +752,7 @@ void ScoreClass::Presentation(void)
 	int elost=0;
 	int pblost=PlayerPtr->BuildingsLost;
 	int eblost=0;
-	
+
 	HouseClass *houses[HOUSE_COUNT];
 	for (index = HOUSE_FIRST; index < HOUSE_COUNT; index++) {
 		houses[index] = (HouseClass::As_Pointer((HousesType)(index)));

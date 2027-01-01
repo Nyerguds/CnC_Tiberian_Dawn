@@ -39,14 +39,14 @@
 #define FTIMER_H
 
 /*
-**	This timer class is based around an external tick system. As such, it is inherently 
+**	This timer class is based around an external tick system. As such, it is inherently
 **	in sync with any connected system (through network or modem) that also keeps the external
 **	tick system in sync. The game frame number is a good sync value.
 */
 class TCountDownTimerClass {
 	public:
 		// Constructor.  Timers set before low level init has been done will not
-		// be able to be 'Started' or 'on' until timer system is in place.	
+		// be able to be 'Started' or 'on' until timer system is in place.
 		TCountDownTimerClass(long set=0) {
 			Set(set);
 		};

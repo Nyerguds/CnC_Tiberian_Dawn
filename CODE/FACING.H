@@ -44,7 +44,7 @@
 **	is supposed to transition to the desired state over time. Using this class facilitates this
 **	processing as well as isolating the rest of the code from the internals.
 */
-class FacingClass 
+class FacingClass
 {
 	public:
 		FacingClass(void);

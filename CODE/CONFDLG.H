@@ -39,7 +39,7 @@
 
 #include "gadget.h"
 
-class ConfirmationClass 
+class ConfirmationClass
 {
 	private:
 		enum ConfirmationClassEnum {

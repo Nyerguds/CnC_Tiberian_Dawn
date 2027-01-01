@@ -632,7 +632,7 @@ class TechnoTypeClass : public ObjectTypeClass
 		**	for the secondary weapon will spawn. This distance is in leptons.
 		*/
 		int BarrelLengthSecondary;
-		
+
 		/*
 		**	True if projectiles fired by this unit are not simed straight forward,
 		**	but slightly upwards.
@@ -1507,7 +1507,7 @@ class BulletTypeClass : public ObjectTypeClass
 		**	If this bullet can be fired on aircraft, then this flag will be true.
 		*/
 		unsigned IsAntiAircraft:1;
-		
+
 		/*
 		**	If firing this bullet type will cause recoil, then this flag will be true.
 		**	Nyerguds's C&C Patch Project v1.04: Added specific recoil properties to bullets.
@@ -1863,7 +1863,7 @@ class AnimTypeClass : public ObjectTypeClass
 		**	Added by Nyerguds's C&C Patch Project v1.04.
 		**	If this animation is part of a directional series of eight, this indicates
 		**	that it needs to refresh a large area in a specific direction.
-		*/		
+		*/
 		unsigned IsDirectionalRefresh:1;
 
 		/*

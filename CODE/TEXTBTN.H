@@ -60,7 +60,7 @@ class TextButtonClass : public ToggleClass
 		unsigned IsBlackBorder:1;
 
 		/*
-		**	This points to a constant string that is used for the button's text. 
+		**	This points to a constant string that is used for the button's text.
 		*/
 		char const * String;
 

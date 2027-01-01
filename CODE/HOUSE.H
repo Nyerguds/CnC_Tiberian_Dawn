@@ -366,12 +366,12 @@ class HouseClass {
 
 		/*
 		** Base Color for this House. Used for painting buildings on the minimap.
-		*/		
+		*/
 		unsigned char Color;
 
 		/*
 		** Brighter Color for this House. Used for painting units on the minimap.
-		*/		
+		*/
 		unsigned char BrightColor;
 
 		char Name[MPLAYER_NAME_MAX];

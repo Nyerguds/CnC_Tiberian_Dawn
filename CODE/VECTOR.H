@@ -77,7 +77,7 @@ inline void * operator new[](size_t , void * pointer) {return(pointer);}
 **	This efficiency can be implemented by deriving an integral vector template
 **	from this one in order to supply more efficient routines.
 */
-template<class T> 
+template<class T>
 class VectorClass
 {
 	public:
@@ -124,7 +124,7 @@ class VectorClass
 **	The growth rate is controlled by setting the growth step rate. A growth
 **	step rate of zero disallows growing.
 */
-template<class T> 
+template<class T>
 class DynamicVectorClass : public VectorClass<T>
 {
 	public:
@@ -186,9 +186,9 @@ class DynamicVectorClass : public VectorClass<T>
 **	array of boolean flags into an array of bytes containing 8 boolean values
 **	each. For large boolean arrays, this results in an 87.5% savings. Although
 **	the indexing "[]" operator is supported, DO NOT pass pointers to sub elements
-**	of this bit vector class. A pointer derived from the indexing operator is 
+**	of this bit vector class. A pointer derived from the indexing operator is
 **	only valid until the next call. Because of this, only simple
-**	direct use of the "[]" operator is allowed. 
+**	direct use of the "[]" operator is allowed.
 */
 class BooleanVectorClass
 {
@@ -245,7 +245,7 @@ class BooleanVectorClass
 			**	fact in the form of an invalid index number.
 			*/
 			return(-1);
-		}	
+		}
 
 		// Find first index that is true.
 		int First_True(void) const {
@@ -259,7 +259,7 @@ class BooleanVectorClass
 			**	fact in the form of an invalid index number.
 			*/
 			return(-1);
-		}	
+		}
 
 	private:
 		void Fixup(int index=-1) const;

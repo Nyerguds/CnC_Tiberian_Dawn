@@ -62,7 +62,7 @@
  * HISTORY:                                                                                    *
  *   01/15/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-ToggleClass::ToggleClass(unsigned id, int x, int y, int w, int h) 
+ToggleClass::ToggleClass(unsigned id, int x, int y, int w, int h)
 	: ControlClass(id, x, y, w, h, LEFTPRESS|LEFTRELEASE, true)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
@@ -71,7 +71,7 @@ ToggleClass::ToggleClass(unsigned id, int x, int y, int w, int h)
 	IsPressed = false;
 	IsOn = false;
 	IsToggleType = false;
-}	
+}
 
 
 /***********************************************************************************************
@@ -96,7 +96,7 @@ void ToggleClass::Turn_On(void)
 #endif
 	IsOn = true;
 	Flag_To_Redraw();
-}	
+}
 
 
 /***********************************************************************************************
@@ -119,9 +119,9 @@ void ToggleClass::Turn_Off(void)
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("void ToggleClass::Turn_Off(void)");
 #endif
-	IsOn = false;	
+	IsOn = false;
 	Flag_To_Redraw();
-}	
+}
 
 
 /***********************************************************************************************
@@ -168,7 +168,7 @@ int ToggleClass::Action(unsigned flags, KeyNumType &key)
 				Flag_To_Redraw();
 			}
 		}
-	} 
+	}
 
 	/*
 	**	Handle the sticky state for this gadget. It must be processed here
@@ -206,6 +206,6 @@ int ToggleClass::Action(unsigned flags, KeyNumType &key)
 	**	be returned from the controlling Input() function.
 	*/
 	return(ControlClass::Action(flags, key));
-}	
+}
 
 

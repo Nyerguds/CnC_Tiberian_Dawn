@@ -66,13 +66,13 @@ class AudioClass {
 
 inline AudioClass::AudioClass(void)
 {
-	Name = 0; 
-	Data = 0; 
+	Name = 0;
+	Data = 0;
 	Mem = 0;
 	Handle = -1;
 };
 
-inline AudioClass::AudioClass(char const *name, MemoryClass &mem) 
+inline AudioClass::AudioClass(char const *name, MemoryClass &mem)
 {
 	if (mem) {
 		Mem = &mem;

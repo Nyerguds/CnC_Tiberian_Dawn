@@ -159,7 +159,7 @@ RadioMessageType RadioClass::Receive_Message(RadioClass * from, RadioMessageType
 
 	/*
 	**	The "hello" message is an attempt to establish contact. If this radio
-	**	is already in an established conversation with another object, then 
+	**	is already in an established conversation with another object, then
 	**	return with "negative". If all is well, return with "roger".
 	*/
 	if (message == RADIO_HELLO && Strength) {

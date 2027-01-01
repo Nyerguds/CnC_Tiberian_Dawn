@@ -39,7 +39,7 @@
 
 #include "gadget.h"
 
-class DescriptionClass 
+class DescriptionClass
 {
 	private:
 
@@ -51,11 +51,11 @@ class DescriptionClass
 			TEXT_X=OPTION_X+32,			 			// Title's x pos
 			TEXT_Y=OPTION_Y+32,  					// Add 11 for each following line
 			BUTTON_OPTIONS=1,							// Button number for "Ok"
-			BUTTON_CANCEL,							
+			BUTTON_CANCEL,
 			BUTTON_EDIT,
 			BUTTON_X=OPTION_X+63,	 				// Options button x pos
 			BUTTON_Y=OPTION_Y+102, 					// Options button y pos
-			EDIT_Y  =OPTION_Y+50, 					
+			EDIT_Y  =OPTION_Y+50,
 			EDIT_W  =180   //204,
 		};
 

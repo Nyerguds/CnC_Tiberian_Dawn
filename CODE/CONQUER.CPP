@@ -998,7 +998,7 @@ void ShowUIMessageDebug(char* message, ...) {
 	va_list	va;
 	va_start(va, message);
 	ShowUIMessageV(true, false, message, va);
-	va_end(va);	
+	va_end(va);
 }
 
 
@@ -1009,7 +1009,7 @@ void ShowUIMessage(char* message, ...) {
 	va_list	va;
 	va_start(va, message);
 	ShowUIMessageV(false, true, message, va);
-	va_end(va);	
+	va_end(va);
 }
 
 

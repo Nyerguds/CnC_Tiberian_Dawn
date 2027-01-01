@@ -282,7 +282,7 @@ class BuildingClass : public TechnoClass
 		// Nyerguds's C&C Patch Project v1.04: Oil derrick flame functions.
 		void  Flame_Spout(void);
 		void  Flame_Out(void);
-		
+
 		/*
 		**	File I/O.
 		*/

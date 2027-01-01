@@ -113,7 +113,7 @@ void Add_List_Items(EListClass * list, ScenarioPlayerType player, int start, int
 		Set_Scenario_Name(namebuffer, index, player, SCEN_DIR_EAST, SCEN_VAR_A);
 		strcat(namebuffer, ".INI");
 		file.Set_Name(namebuffer);
-		
+
 		if (!file.Is_Available()) {
 			continue;
 		}

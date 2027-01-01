@@ -43,7 +43,7 @@
 **	notable being the return values are declared as "int" in the library whereas C&C
 **	expects it to be of KeyNumType.
 */
-class Keyboard 
+class Keyboard
 {
 	public:
 		static KeyNumType Get(void) {return (KeyNumType)Get_Key_Num();};
@@ -58,7 +58,7 @@ class Keyboard
 
 
 #ifdef NEVER
-inline void * operator delete(void * data) 
+inline void * operator delete(void * data)
 {
 	Free(data);
 }
@@ -85,7 +85,7 @@ template<class T> inline T operator ++(T & a, int)
 	T aa = a;
 	a = (T)((int)a + (int)1);
 	return(aa);
-}	
+}
 template<class T> inline T operator --(T & a)
 {
 	a = (T)((int)a - (int)1);

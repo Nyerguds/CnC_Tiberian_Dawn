@@ -25,7 +25,7 @@ MixFileClass_MixFileClass:
 OptionsClass_Load_Settings:
 #eip=004717C8
 MixFileClass_Cache:
-#eip=004B4BF8 ; void ThemeClass::Scan(void) proc near 
+#eip=004B4BF8 ; void ThemeClass::Scan(void) proc near
 ThemeClass_Scan:
 #eip=004C6980
 operator_new:
@@ -104,7 +104,7 @@ MixFileClass_MixFileClass:
 OptionsClass_Load_Settings:
 #eip=00471F38
 MixFileClass_Cache:
-#eip=004B5528 ; void ThemeClass::Scan(void) proc near 
+#eip=004B5528 ; void ThemeClass::Scan(void) proc near
 ThemeClass_Scan:
 #eip=004C7360
 operator_new:

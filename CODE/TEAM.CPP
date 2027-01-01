@@ -138,7 +138,7 @@ void TeamClass::Init(void)
 	ptr = new TeamClass();
 	VTable = ((void **)(((char *)ptr) + sizeof(AbstractClass) - 4))[0];
 	delete ptr;
-}	
+}
 
 
 void * TeamClass::operator new (size_t)
@@ -151,7 +151,7 @@ void * TeamClass::operator new (size_t)
 		((TeamClass *)ptr)->IsActive = true;
 	}
 	return(ptr);
-}	
+}
 
 
 void TeamClass::operator delete(void * ptr)
@@ -163,7 +163,7 @@ void TeamClass::operator delete(void * ptr)
 		((TeamClass *)ptr)->IsActive = false;
 	}
 	Teams.Free((TeamClass *)ptr);
-}	
+}
 
 
 TeamClass::~TeamClass(void)
@@ -181,7 +181,7 @@ TeamClass::~TeamClass(void)
 			delete (TeamTypeClass *)Class;
 		}
 	}
-}	
+}
 
 
 TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
@@ -204,7 +204,7 @@ TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
 	Target = TARGET_NONE;
 	ObjectiveCenter = 0;
 	MissionTarget = TARGET_NONE;
-	Member = 0;	
+	Member = 0;
 	Total = 0;
 	Risk = 0;
 	CurrentMission = -1;
@@ -213,7 +213,7 @@ TeamClass::TeamClass(TeamTypeClass const * type, HouseClass * owner) :
 	SuspendTimer.Clear();
 	Suspended = false;
 	Number[TeamTypes.ID(Class)]++;
-}	
+}
 
 
 /***************************************************************************
@@ -275,7 +275,7 @@ void TeamClass::Assign_Mission_Target(TARGET new_target)
 	** then assign both MissionTarget and Target to the new target.  If
 	** there is an overide, allow the team to keep fighting the overide but
 	** make sure they pick up on the new mission when they are ready.
-	*/ 
+	*/
 	if (Target == MissionTarget || !Target_Legal(Target)) {
 		MissionTarget = Target = new_target;
 	} else {
@@ -332,7 +332,7 @@ void TeamClass::AI(void)
 		for (int index = 0; index < Class->ClassCount; index++) {
 			desired += Class->DesiredNum[index];
 		}
-		
+
 		if (Total) {
 			IsFullStrength = (Total == desired);
 
@@ -355,7 +355,7 @@ void TeamClass::AI(void)
 
 					/*
 					**	Teams that are not flagged as reinforcable are never considered under
-					**	strength if the team has already started its main mission. This 
+					**	strength if the team has already started its main mission. This
 					**	ensures that once the team has started, it won't dally to pick up
 					**	new members.
 					*/
@@ -370,7 +370,7 @@ void TeamClass::AI(void)
 
 			/*
 			**	A team that exists on the player's side is automatically destroyed
-			**	when there are no team members left. This team was created as a 
+			**	when there are no team members left. This team was created as a
 			**	result of reinforcement logic and no longer needs to exist when there
 			**	are no more team members.
 			*/
@@ -402,7 +402,7 @@ void TeamClass::AI(void)
 			** When a team is badly damaged and needs to regroup it should
 			** pick a friendly building to go and regroup at.  Its first preference
 			** should be somewhere near repair factory.  If it cannot find a repair
-			** factory then it should pick another structure that is friendly to 
+			** factory then it should pick another structure that is friendly to
 			** its side.
 			*/
 			CELL 	dest	= Center;
@@ -410,7 +410,7 @@ void TeamClass::AI(void)
 
 			for (int index = 0; index < Buildings.Count(); index++) {
 				BuildingClass * b = Buildings.Ptr(index);
-		
+
 				if (b && !b->IsInLimbo && b->House == House && b->Class->Primary == WEAPON_NONE) {
 					CELL cell = Coord_Cell(b->Center_Coord());
 					int dist = Map.Cell_Distance(cell, Center) * (Map.Cell_Threat(cell, House->Class->House) + 1);
@@ -462,7 +462,7 @@ void TeamClass::AI(void)
 			}
 
 			techno = techno->Member;
-		}	
+		}
 		CurrentMission	= -1;
 		IsNextMission	= true;
 		IsForcedActive = false;
@@ -716,7 +716,7 @@ bool TeamClass::Add(FootClass * obj, int typeindex)
 	**	is permitted to leave the other team in order to join this one. If not,
 	**	then no further processing is allowed -- bail.
 	*/
-	if (team && 
+	if (team &&
 			(/*team->Total >= Total || team->IsMoving ||*/
 			team->Class->RecruitPriority >= Class->RecruitPriority)) {
 		return(false);
@@ -770,7 +770,7 @@ bool TeamClass::Add(FootClass * obj, int typeindex)
 	*/
 	IsAltered = true;
 	return(true);
-}	
+}
 
 
 /***********************************************************************************************
@@ -831,7 +831,7 @@ bool TeamClass::Remove(FootClass * obj, int typeindex)
 	/*
 	**	Actually remove the object from the team. Scan through the team members
 	**	looking for the one that matches the one specified. If it is found, it
-	**	is unlinked from the member chain. During this scan, a check is made to 
+	**	is unlinked from the member chain. During this scan, a check is made to
 	**	ensure that at least one remaining member is still initiated. If not, then
 	**	a new team captain must be chosen.
 	*/
@@ -882,7 +882,7 @@ bool TeamClass::Remove(FootClass * obj, int typeindex)
 	*/
 	IsAltered = true;
 	return(true);
-}	
+}
 
 
 /***********************************************************************************************
@@ -975,7 +975,7 @@ int TeamClass::Recruit(int typeindex)
 	}
 
 	return(added);
-}	
+}
 
 
 /***********************************************************************************************
@@ -1014,7 +1014,7 @@ void TeamClass::Detach(TARGET target, bool )
 		MissionTarget = TARGET_NONE;
 	}
 
-}	
+}
 
 
 /***********************************************************************************************
@@ -1094,7 +1094,7 @@ void TeamClass::Calc_Center(CELL &center, CELL &obj_center) const
 		CELL cell = XY_Cell((int)x, (int)y);
 		center = cell;
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -1152,7 +1152,7 @@ void TeamClass::Took_Damage(FootClass * foot, ResultType result, TechnoClass * s
 			}
 		}
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -1204,9 +1204,9 @@ void TeamClass::Coordinate_Attack(void)
 			}
 
 			unit = unit->Member;
-		}	
+		}
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -1272,7 +1272,7 @@ bool TeamClass::Coordinate_Regroup(void)
 		unit = unit->Member;
 	}
 	return(retval);
-}	
+}
 
 
 /***********************************************************************************************
@@ -1319,9 +1319,9 @@ void TeamClass::Coordinate_Move(void)
 						finished = false;
 					} else {
 
-						if ((unit->Distance(Target)/ICON_LEPTON_W) > STRAY_DISTANCE || 
-							(unit->What_Am_I() == RTTI_AIRCRAFT && 
-							((AircraftClass *)unit)->Altitude > 0 && 
+						if ((unit->Distance(Target)/ICON_LEPTON_W) > STRAY_DISTANCE ||
+							(unit->What_Am_I() == RTTI_AIRCRAFT &&
+							((AircraftClass *)unit)->Altitude > 0 &&
 							Class->MissionList[CurrentMission+1].Mission != TMISSION_MOVE)) {
 
 							if (unit->Mission != MISSION_MOVE) {
@@ -1353,7 +1353,7 @@ void TeamClass::Coordinate_Move(void)
 	if (finished && IsMoving) {
 		IsNextMission = true;
 	}
-}	
+}
 
 
 /***************************************************************************
@@ -1382,9 +1382,9 @@ bool TeamClass::Lagging_Units(void)
 	if (!IsLagging) return(false);
 
 	/*
-	**	Scan through all of the units, searching for units who are having 
+	**	Scan through all of the units, searching for units who are having
 	** trouble keeping up with the pack.
-	*/ 
+	*/
 	while (unit) {
 
 		if (!unit->IsInLimbo) {
@@ -1412,7 +1412,7 @@ bool TeamClass::Lagging_Units(void)
 	}
 
 	/*
-	** Once we have handled the loop we know whether there are any lagging 
+	** Once we have handled the loop we know whether there are any lagging
 	** units or not.
 	*/
 	IsLagging = lag;
@@ -1479,7 +1479,7 @@ void TeamClass::Coordinate_Unload(void)
 	if (finished) {
 		IsNextMission = true;
 	}
-}	
+}
 
 
 /***********************************************************************************************
@@ -1520,7 +1520,7 @@ void TeamClass::Coordinate_Conscript(FootClass * unit)
 			unit->IsInitiated = true;
 		}
 	}
-}	
+}
 
 
 /***************************************************************************

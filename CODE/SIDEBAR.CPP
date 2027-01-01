@@ -2559,7 +2559,7 @@ int SidebarClass::StripClass::SelectClass::Action(unsigned flags, KeyNumType & k
 				**	on the icon that has the attached factory, then say that the factory is busy and
 				**	ignore the click.
 				*/
-			
+
 				if (fnumber == -1 && genfactory != NULL) {
 					// Nyerguds's C&C Patch Project v1.04: No scroll needed to resume / place.
 					// If an item was clicked that was not in production but which is

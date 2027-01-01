@@ -265,7 +265,7 @@ void const * MixFileClass::Retrieve(char const *filename, long *size) {
 //		errno = ENOENT;
 //		File_Fatal(filename);
 //	}
-	return(ptr); 
+	return(ptr);
 };
 
 /***********************************************************************************************
@@ -447,8 +447,8 @@ void MixFileClass::Free(void)
  *=============================================================================================*/
 //int _USERENTRY Compare(MixFileClass::SubBlock const *, MixFileClass::SubBlock const *);
 
-// int _USERENTRY compfunc(void const *ptr1, void const *ptr2) 
-int compfunc(void const *ptr1, void const *ptr2) 
+// int _USERENTRY compfunc(void const *ptr1, void const *ptr2)
+int compfunc(void const *ptr1, void const *ptr2)
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("int compfunc(void const *ptr1, void const *ptr2)");

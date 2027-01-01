@@ -68,7 +68,7 @@ class NonSequencedConnClass : public ConnectionClass
 		/*.....................................................................
 		Constructor/destructor.
 		.....................................................................*/
-		NonSequencedConnClass (int numsend, int numrecieve, int maxlen, 
+		NonSequencedConnClass (int numsend, int numrecieve, int maxlen,
 			unsigned short magicnum, unsigned long retry_delta,
 			unsigned long max_retries, unsigned long timeout);
 		virtual ~NonSequencedConnClass ();
@@ -102,7 +102,7 @@ class NonSequencedConnClass : public ConnectionClass
 		virtual int Service_Receive_Queue (void);
 
 		/*.....................................................................
-		Running totals of # of packets we send & receive which require an ACK, 
+		Running totals of # of packets we send & receive which require an ACK,
 		and those that don't.
 		.....................................................................*/
 		unsigned long NumRecNoAck;
@@ -111,8 +111,8 @@ class NonSequencedConnClass : public ConnectionClass
 		unsigned long NumSendAck;
 
 		/*.....................................................................
-		This is the ID of the last consecutively-received packet; anything older 
-		than this, we know is a resend.  Anything newer than this MUST be lying 
+		This is the ID of the last consecutively-received packet; anything older
+		than this, we know is a resend.  Anything newer than this MUST be lying
 		around in the Queue for us to detect it as a resend.
 		.....................................................................*/
 		unsigned long LastSeqID;
