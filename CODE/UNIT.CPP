@@ -649,10 +649,10 @@ BulletClass * UnitClass::Fire_At(TARGET target, int which)
 }
 
 
-#ifdef NYERPATCH_OBSOLETE
 // Nyerguds's C&C Patch Project v1.04: Clean up UnitClass::Can_Fire mess.
 // This violates "const" requirements to start a firing anim.
 // Migrated the code to a new Fire_At override instead.
+#ifdef NYERPATCH_OBSOLETE
 /***********************************************************************************************
  * UnitClass::Can_Fire -- Determines if this unit can fire.                                    *
  *                                                                                             *
