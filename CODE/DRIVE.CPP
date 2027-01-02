@@ -1709,7 +1709,7 @@ int DriveClass::Offload_Tiberium_Bail(void)
  * HISTORY:                                                                                    *
  *   07/29/1995 JLB : Created.                                                                 *
  *=============================================================================================*/
-bool DriveClass::Ok_To_Move(DirType ) const
+bool DriveClass::Ok_To_Move(DirType /*facing*/) const
 {
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("bool DriveClass::Ok_To_Move(DirType ) const");

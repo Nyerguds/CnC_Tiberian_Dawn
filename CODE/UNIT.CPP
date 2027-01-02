@@ -595,6 +595,65 @@ void UnitClass::AI(void)
 
 
 /***********************************************************************************************
+ * UnitClass::Fire_At -- Try to fire upon the target specified.                                *
+ *                                                                                             *
+ *    This routine is the auto-fire logic for the unit. It will check                          *
+ *    to see if firing is technically legal given the specified target.                        *
+ *    If it is legal to fire, it does so. It is safe to call this routine                      *
+ *    every game tick.                                                                         *
+ *                                                                                             *
+ * INPUT:   target   -- The target to fire upon.                                               *
+ *                                                                                             *
+ *          which    -- Which weapon to use when firing. 0=primary, 1=secondary.               *
+ *                                                                                             *
+ * OUTPUT:  Returns with a pointer to the projectile object that was fired. If no projectile   *
+ *          could be created or there was some other illegality detected, the return value     *
+ *          will be NULL.                                                                      *
+ *                                                                                             *
+ * WARNINGS:   none                                                                            *
+ *                                                                                             *
+ * HISTORY:                                                                                    *
+ *   05/08/1995 JLB : Created (as UnitClass::Can_Fire)                                         *
+ *   01/02/2026 MM  : Migrated UnitClass::Can_Fire code to new UnitClass::Fire_At.             *
+ *=============================================================================================*/
+BulletClass * UnitClass::Fire_At(TARGET target, int which)
+{
+#ifdef INCLUDE_FUNCTION_NAMES
+	CCDebugFunc("BulletClass * UnitClass::Fire_At(TARGET target, int which)");
+#endif
+	BulletClass * bullet = NULL;
+	FireErrorType cf = Can_Fire(target, which);
+
+	// Nyerguds's C&C Patch Project v1.04: Clean up UnitClass::Can_Fire mess.
+	if (cf == FIRE_OK && Class->IsFireAnim) {
+		/*
+		** If it's a dinosaur, when it's OK to fire we should start the firing
+		** animation, but wait for the proper attack stage before starting the
+		** bullet, so things won't die prematurely.
+		*/
+		if (!IsFiring) {
+			Set_Rate(2);// Options.Normalize_Delay(2));
+			Set_Stage(0);
+			IsFiring = true;
+			cf = FIRE_BUSY;
+		} else {
+			if (Fetch_Stage() < 4) cf = FIRE_BUSY;
+		}
+	}
+
+	if (cf == FIRE_OK) {
+		bullet = TarComClass::Fire_At(target, which);
+	}
+
+	return(bullet);
+}
+
+
+#ifdef NYERPATCH_OBSOLETE
+// Nyerguds's C&C Patch Project v1.04: Clean up UnitClass::Can_Fire mess.
+// This violates "const" requirements to start a firing anim.
+// Migrated the code to a new Fire_At override instead.
+/***********************************************************************************************
  * UnitClass::Can_Fire -- Determines if this unit can fire.                                    *
  *                                                                                             *
  * INPUT:   target   -- The target that is desired to fire upon.                               *
@@ -640,6 +699,7 @@ FireErrorType UnitClass::Can_Fire(TARGET target, int which) const
 	}
 	return(cf);
 }
+#endif
 
 
 /***********************************************************************************************

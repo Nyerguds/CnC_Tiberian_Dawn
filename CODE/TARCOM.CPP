@@ -136,8 +136,8 @@ void TarComClass::AI(void)
 						IsFiring = false;
 					}
 				}
-
-				if (TurretClass::Fire_At(TarCom, primary)) {
+				// Nyerguds's C&C Patch Project v1.04: Clean up UnitClass::Can_Fire mess.
+				if (Fire_At(TarCom, primary)) {
 					Sound_Effect(weapon->Sound, Coord);
 				}
 				break;

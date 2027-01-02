@@ -136,6 +136,10 @@ class UnitClass :	public TarComClass
 		virtual COORDINATE Target_Coord() const;
 		virtual ResultType Take_Damage(int & damage, int distance, WarheadType warhead, TechnoClass * source=0, HousesType house=HOUSE_NONE, bool fromburn = false);
 		virtual void Death_Announcement(TechnoClass const * source=0) const;
+		#ifdef NYERPATCH_OBSOLETE
+		virtual FireErrorType Can_Fire(TARGET, int which) const;
+		#endif
+		virtual BulletClass * Fire_At(TARGET target, int which);
 		virtual TARGET As_Target(void) const;
 		virtual void Stun(void);
 
@@ -160,7 +164,6 @@ class UnitClass :	public TarComClass
 		virtual int Mission_Harvest(void);
 		virtual int Mission_Hunt(void);
 		virtual int Mission_Move(void);
-		virtual FireErrorType Can_Fire(TARGET, int which) const;
 
 		/*
 		**	Scenario and debug support.

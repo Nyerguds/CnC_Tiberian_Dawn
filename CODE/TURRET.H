@@ -56,29 +56,53 @@ class TurretClass : public DriveClass
 		*/
 		FacingClass SecondaryFacing;
 
+		/*---------------------------------------------------------------------
+		**	Constructors, Destructors, and overloaded operators.
+		*/
+		TurretClass(UnitType classid, HousesType house);
+		TurretClass(void);
+		virtual ~TurretClass(void);
+
+		/*
+		**	Query functions.
+		*/
+		virtual DirType Fire_Direction(void) const;
+		virtual bool Ok_To_Move(DirType facing);
+
+		/*
+		**	Object entry and exit from the game system.
+		*/
+		virtual bool Unlimbo(COORDINATE , DirType facing=DIR_N);
+
+		/*
+		**	Coordinate inquiry functions. These are used for both display and
+		**	combat purposes.
+		*/
+		virtual COORDINATE Fire_Coord(int which, bool forrange = false, COORDINATE coords = 0l) const;
+
+		/*
+		**	Combat related.
+		*/
+		virtual FireErrorType Can_Fire(TARGET target, int which) const;
+		virtual BulletClass * Fire_At(TARGET target, int which);
+		
+		/*
+		**	AI.
+		*/
+		virtual void AI(void);
+
+		/*
+		**	Scenario and debug support.
+		*/
 		#ifdef CHEAT_KEYS
 		virtual void Debug_Dump(MonoClass *mono) const;
 		#endif
-		virtual bool Unlimbo(COORDINATE , DirType facing=DIR_N);
 
 		/*
 		**	File I/O.
 		*/
 		virtual void Code_Pointers(void);
 		virtual void Decode_Pointers(void);
-
-	protected:
-		TurretClass(UnitType classid, HousesType house);
-		TurretClass(void);
-		virtual ~TurretClass(void);
-
-		BulletClass * Fire_At(TARGET target, int which);
-
-		virtual DirType Fire_Direction(void) const;
-		virtual FireErrorType Can_Fire(TARGET target, int which) const;
-		virtual bool Ok_To_Move(DirType facing);
-		virtual void AI(void);
-		virtual COORDINATE Fire_Coord(int which, bool forrange = false, COORDINATE coords = 0l) const;
 };
 
 

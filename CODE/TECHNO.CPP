@@ -1663,19 +1663,21 @@ bool TechnoClass::Evaluate_Object(ThreatType method, int mask, int range, Techno
 	*/
 	// Nyerguds's C&C Patch Project v1.04: Fixed threat scan code.
 	// * Fixed this code to not simply reduce everything to zero.
-	// * Added old "dumb" airstrike override
-	// * Made A-10s ignore range when picking targets.
+	// * Added old "dumb" airstrike override.
+	// * Added "THREAT_MAPWIDE" to disable range balancing.
 	if ((method & THREAT_MAPWIDE) != THREAT_MAPWIDE) {
 		if ((method & THREAT_DUMB) == THREAT_DUMB) {
 			value = 0;
 		} else if (value) {
-			int lrange = range;
-			if (lrange == -1) {
+			int lrange;
+			if (range == -1) {
 				// Full map scan. Set "range" to full map times 2.
 				lrange = MAP_CELL_W * 2 * CELL_LEPTON_W;
-			} else if (lrange == 0) {
+			} else if (range == 0) {
 				// Scan in weapons range.
 				lrange = MAX(Weapon_Range(0, true), Weapon_Range(1, true));
+			} else {
+				lrange = range;
 			}
 			if (lrange != 0 && dist != 0) {
 				value = value * lrange / dist;
@@ -1817,6 +1819,15 @@ TARGET TechnoClass::Greatest_Threat(ThreatType method) const
 #ifdef INCLUDE_FUNCTION_NAMES
 	CCDebugFunc("TARGET TechnoClass::Greatest_Threat(ThreatType method) const");
 #endif
+
+	/*
+	**	If no target types are given, don't bother doing a scan, because the
+	**	RTTI mask will always be empty and Evaluate_Object will find nothing.
+	*/
+	if ((method & THREAT_OBJECTTYPE_MASK) == 0) {
+		return(TARGET_NONE);
+	}
+
 	ObjectClass const * bestobject = NULL;
 	int bestval = -1;
 
@@ -1838,6 +1849,8 @@ TARGET TechnoClass::Greatest_Threat(ThreatType method) const
 	**	best target within the area is returned as a target.
 	*/
 	if (method & (THREAT_AREA|THREAT_RANGE)) {
+		// If THREAT_RANGE, pass 0, otherwise 1. Result for 0 is 0, result for 1 is the
+		// guard range: 2 * weapon range, limited to 10 cells.
 		int range = Threat_Range((method & THREAT_RANGE) ? 0 : 1);
 
 //		int range = MAX(Weapon_Range(0), Weapon_Range(1));
@@ -2327,7 +2340,7 @@ FireErrorType TechnoClass::Can_Fire(TARGET target, int which) const
 //Mono_Printf("Aircraft[0]=%p.\n", Aircraft.Raw_Ptr(0));
 //Mono_Printf("object=%p, Strength=%d, IsActive=%d, IsInLimbo=%d.\n", object, (long)object->Strength, object->IsActive, object->IsInLimbo);Get_Key();
 	if (object && /*(object->IsActive || GameToPlay != GAME_NORMAL) &&*/ object->Is_Techno() && ((TechnoClass *)object)->Cloak == CLOAKED) {
-		return(FIRE_CANT);
+		return(FIRE_BLINDED);
 	}
 
 	/*
@@ -2514,18 +2527,19 @@ BulletClass * TechnoClass::Fire_At(TARGET target, int which)
 #endif
 	BulletClass		*bullet;				// Projectile.
 	DirType			dir;					// The facing to impart upon the projectile.
-	COORDINATE				target_coord;		// Coordinate of the target.
-	COORDINATE				fire_coord;			// Coordinate of firing position.
+	COORDINATE		target_coord;			// Coordinate of the target.
+	COORDINATE		fire_coord;				// Coordinate of firing position.
 	TechnoTypeClass const & tclass = *Techno_Type_Class();
 	ObjectClass		*object;
 
 	// Nyerguds's C&C Patch Project v1.04: Block Fire_At if techno is unarmed.
 	// [from Remaster] Completely block this logic if techno is unarmed.
-	if ((which == 0 && tclass.Primary == WEAPON_NONE) || (which == 1 && tclass.Secondary == WEAPON_NONE)) {
+	WeaponType weapon_type = (which == 0) ? tclass.Primary : tclass.Secondary;
+	if (weapon_type == WEAPON_NONE) {
 		return(NULL);
 	}
 
-	WeaponTypeClass const *weapon = (which == 0) ? &Weapons[tclass.Primary] : &Weapons[tclass.Secondary];
+	WeaponTypeClass const *weapon = &Weapons[weapon_type];
 	BulletTypeClass const &btype = BulletTypeClass::As_Reference(weapon->Fires);
 
 	/*

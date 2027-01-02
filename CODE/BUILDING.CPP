@@ -922,9 +922,9 @@ bool BuildingClass::Mark(MarkType mark)
  *                                                                                             *
  *          which    -- Which weapon to use for firing. 0=primary, 1=secondary.                *
  *                                                                                             *
- * OUTPUT:  Returns with a pointer to the projectile just launched. This                       *
- *          may come in handy if additional adjustments to the projectile                      *
- *          are required.                                                                      *
+ * OUTPUT:  Returns with a pointer to the projectile object that was fired. If no projectile   *
+ *          could be created or there was some other illegality detected, the return value     *
+ *          will be NULL.                                                                      *
  *                                                                                             *
  * WARNINGS:   none                                                                            *
  *                                                                                             *
@@ -4428,7 +4428,6 @@ int BuildingClass::Mission_Attack(void)
 					Set_Rate(2);
 					Set_Stage(0);
 					// Nyerguds's C&C Patch Project v1.04: SAMs use Ammo to manage their reload.
-					// Should already be set, but just to be sure.
 					Ammo = Class->MaxAmmo;
 					Status = SAM_RISING;
 					return(1);
@@ -4462,7 +4461,8 @@ int BuildingClass::Mission_Attack(void)
 				if (Ammo == 0) {
 					Assign_Target(TARGET_NONE);
 					Status = SAM_LOCKING;
-					return(TICKS_PER_SECOND);
+					// Locking for "out of ammo" always gives a 3 second delay.
+					return(TICKS_PER_SECOND*3);
 				} else if (!Target_Legal(TarCom) || !Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0)) {
 					// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 					Status = SAM_SEEKING;
@@ -4488,6 +4488,8 @@ int BuildingClass::Mission_Attack(void)
 				if (Ammo == 0) {
 					Assign_Target(TARGET_NONE);
 					Status = SAM_LOCKING;
+					// Locking for "out of ammo" always gives a 3 second delay.
+					return(TICKS_PER_SECOND*3);
 				} else if (!Target_Legal(TarCom) || !Is_Target_Aircraft(TarCom) || As_Aircraft(TarCom)->Altitude == 0 || !In_Range(TarCom, 0)) {
 					// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 					Status = SAM_SEEKING;
@@ -4498,11 +4500,17 @@ int BuildingClass::Mission_Attack(void)
 					// switch it back to status READY, where it will correct its aim and switch
 					// back to this. This loop will continue until the rearm delay is over.
 					switch (error) {
+						case FIRE_REARM:
+							// Waiting for rearm delay to end. Just pass through and wait longer.
+							break;
 						case FIRE_OK:
+							// Rearm delay passed, target in range. Ready to go.
 							Fire_At(TarCom, 0);
 							// If no ammo remains, prepare to pop down.
 							if (Ammo == 0) {
 								Status = SAM_LOCKING;
+								// Locking for "out of ammo" always gives a 3 second delay.
+								return(TICKS_PER_SECOND*3);
 							}
 							break;
 						case FIRE_FACING:
@@ -4511,6 +4519,7 @@ int BuildingClass::Mission_Attack(void)
 							break;
 						case FIRE_ILLEGAL:
 						case FIRE_CANT:
+						case FIRE_BLINDED:
 						case FIRE_RANGE:
 							// Nyerguds's C&C Patch Project v1.04: SAMs seek new target before popping down.
 							// Target lost. Find new target.
@@ -4615,9 +4624,9 @@ int BuildingClass::Mission_Attack(void)
 					Set_Rate(0);
 					Set_Stage(0);
 					Status = SAM_UNDERGROUND;
-					Ammo = Class->MaxAmmo;
-					// needs at a full second to reload.
-					return(TICKS_PER_SECOND);
+					// Nyerguds's C&C Patch Project v1.04: No SAM reload delay if it didn't fire.
+					// Needs a full second to reload. If still fully loaded, there's no delay.
+					return(Ammo == Class->MaxAmmo ? 1 : TICKS_PER_SECOND);
 				}
 				if (Fetch_Rate() == 0) {
 					Set_Rate(2);
@@ -4671,6 +4680,8 @@ int BuildingClass::Mission_Attack(void)
 				if (Ammo == 0) {
 					Assign_Target(TARGET_NONE);
 					Status = SAM_LOCKING;
+					// Locking for "out of ammo" always gives a 3 second delay.
+					return(TICKS_PER_SECOND*3);
 				} else {
 					Assign_Target(Greatest_Threat(THREAT_RANGE));
 					if (Target_Legal(TarCom) && Is_Target_Aircraft(TarCom) && As_Aircraft(TarCom)->Altitude > 0 && In_Range(TarCom, 0)) {
@@ -4681,7 +4692,6 @@ int BuildingClass::Mission_Attack(void)
 						return(TICKS_PER_SECOND);
 					}
 				}
-				break;
 
 			default:
 				break;
@@ -4692,6 +4702,7 @@ int BuildingClass::Mission_Attack(void)
 		switch (Can_Fire(TarCom, 0)) {
 			case FIRE_ILLEGAL:
 			case FIRE_CANT:
+			case FIRE_BLINDED:
 			case FIRE_RANGE:
 			case FIRE_AMMO:
 				Assign_Target(TARGET_NONE);

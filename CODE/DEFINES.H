@@ -441,54 +441,53 @@ typedef enum MoveType {
 **	same order as specified in the CONQUER.TXT file as well as the filename
 **	list located in the ThemeClass.
 */
-typedef enum ThemeType {
+enum ThemeType {
 	THEME_PICK_ANOTHER=-2,
 	THEME_NONE=-1,
-	THEME_AIRSTRIKE,
-	THEME_80MX,
-	THEME_CHRG,
-	THEME_CREP,
-	THEME_DRIL,
-	THEME_DRON,
-	THEME_FIST,
-	THEME_RECON,
-	THEME_VOICE,
-	THEME_HEAVYG,
-	THEME_J1,
-	THEME_JDI_V2,
-	THEME_RADIO,
-	THEME_RAIN,
-	THEME_AOI,							// Act On Instinct
-	THEME_CCTHANG,						//	C&C Thang
-	THEME_DIE,							//	Die!!
-	THEME_FWP,							//	Fight, Win, Prevail
-	THEME_IND,							//	Industrial
-	THEME_IND2,							//	Industrial2
-	THEME_JUSTDOIT,					//	Just Do It!
-	THEME_LINEFIRE,					//	In The Line Of Fire
-	THEME_MARCH,						//	March To Your Doom
-	THEME_MECHMAN,						// Mechanical Man
-	THEME_NOMERCY,						//	No Mercy
-	THEME_OTP,							//	On The Prowl
-	THEME_PRP,							//	Prepare For Battle
-	THEME_ROUT,							//	Reaching Out
-	THEME_HEART,						//
-	THEME_STOPTHEM,					//	Stop Them
-	THEME_TROUBLE,						//	Looks Like Trouble
-	THEME_WARFARE,						//	Warfare
-	THEME_BFEARED,						//	Enemies To Be Feared
-	THEME_IAM,							// I Am
-	THEME_WIN1,							//	Great Shot!
-	THEME_MAP1,							// Map subliminal techno "theme".
-	THEME_VALKYRIE,					// Ride of the valkyries.
-	THEME_NOD_WIN1,					// Nod score
-	THEME_NOD_MAP1,					// Nod Map theme.
-
+	THEME_AIRSTRIKE,       // Air Strike
+	THEME_80MX,            // C&C 80's Mix
+	THEME_CHRG,            // Depth Charge
+	THEME_CREP,            // Creeping Upon
+	THEME_DRIL,            // Drill
+	THEME_DRON,            // Drone
+	THEME_FIST,            // Iron Fist
+	THEME_RECON,           // Recon
+	THEME_VOICE,           // Voice Rhythm
+	THEME_HEAVYG,          // Demolition
+	THEME_J1,              // Untamed Land
+	THEME_JDI_V2,          // Take 'em Out
+	THEME_RADIO,           // Radio
+	THEME_RAIN,            // Rain In The Night
+	THEME_AOI,             // Act On Instinct
+	THEME_CCTHANG,         // C&C Thang
+	THEME_DIE,             // Die!!
+	THEME_FWP,             // Fight, Win, Prevail
+	THEME_IND,             // Industrial
+	THEME_IND2,            // Industrial2
+	THEME_JUSTDOIT,        // Just Do It!
+	THEME_LINEFIRE,        // In The Line Of Fire
+	THEME_MARCH,           // March To Your Doom
+	THEME_MECHMAN,         // Mechanical Man
+	THEME_NOMERCY,         // No Mercy
+	THEME_OTP,             // On The Prowl
+	THEME_PRP,             // Prepare For Battle
+	THEME_ROUT,            // Reaching Out
+	THEME_HEART,           // Heartbreak
+	THEME_STOPTHEM,        // Stop Them
+	THEME_TROUBLE,         // Looks Like Trouble
+	THEME_WARFARE,         // Warfare
+	THEME_BFEARED,         // Enemies To Be Feared
+	THEME_IAM,             // I Am
+	THEME_WIN1,            // Great Shot!
+	THEME_MAP1,            // Map subliminal techno "theme".
+	THEME_VALKYRIE,        // Ride of the valkyries.
+	THEME_NOD_WIN1,        // Nod score
+	THEME_NOD_MAP1,        // Nod Map theme.
 
 	THEME_COUNT,
 	THEME_LAST=THEME_BFEARED,
 	THEME_FIRST=0
-} ThemeType;
+};
 
 inline ThemeType operator++(ThemeType &, int);
 
@@ -497,26 +496,36 @@ inline ThemeType operator++(ThemeType &, int);
 **	This is the various threat scan methods that can be used when looking
 **	for targets.
 */
-typedef enum ThreatType {
-	THREAT_NORMAL=0x0000,		// Any distance threat scan?
-THREAT_RANGE=0x0001,			// Limit scan to weapon range?
-	THREAT_AREA=0x0002,			// Limit scan to general area (twice weapon range)?
-	THREAT_AIR=0x0004,			// Scan for air units?
-	THREAT_INFANTRY=0x0008,		// Scan for infantry units?
-	THREAT_VEHICLES=0x0010,		// Scan for vehicles?
-	THREAT_BUILDINGS=0x0020,	// Scan for buildings?
-	THREAT_TIBERIUM=0x0040,		// Limit scan to Tiberium processing objects?
-	THREAT_BOATS=0x0080,		// Scan for gunboats?
-	THREAT_CIVILIANS=0x0100,	// Consider civilians to be primary target?
-	THREAT_CAPTURE=0x0200,		// Consider capturable buildings only?
-	THREAT_DUMB=0x0400,			// Emulate old broken scan logic, for Airstrikes.
-	THREAT_MAPWIDE=0x0800,		// Any distance scan that does not rebalance threat to distance?
-} ThreatType;
+enum ThreatType {
+// Range type flags
+	THREAT_NORMAL    = 0x0000,      // Any distance threat scan?
+	THREAT_RANGE     = 1 << 0,      // Limit scan to weapon range?
+	THREAT_AREA      = 1 << 1,      // Limit scan to general area (twice weapon range)?
+	THREAT_DUMB      = 1 << 2,      // Emulate old broken scan logic, for Airstrikes.
+	THREAT_MAPWIDE   = 1 << 3,      // Any distance scan that does not rebalance threat to distance?
+	THREAT_RANGETYPE_LAST = THREAT_MAPWIDE,
+// Object type flags
+	THREAT_AIR       = 1 << 4,      // Scan for air units?
+	THREAT_INFANTRY  = 1 << 5,      // Scan for infantry units?
+	THREAT_VEHICLES  = 1 << 6,      // Scan for vehicles?
+	THREAT_BUILDINGS = 1 << 7,      // Scan for buildings?
+// Special object type scan flags
+	THREAT_TIBERIUM  = 1 << 8,      // Limit scan to Tiberium processing objects?
+	THREAT_BOATS     = 1 << 9,      // Scan for gunboats?
+	THREAT_CIVILIANS = 1 << 10,     // Consider civilians to be primary target?
+	THREAT_CAPTURE   = 1 << 11,     // Consider capturable buildings only?
+	THREAT_OBJECTTYPE_LAST = THREAT_CAPTURE,
+};
 inline ThreatType operator |(ThreatType, ThreatType);
 inline ThreatType operator &(ThreatType, ThreatType);
 inline ThreatType operator ~(ThreatType);
 
+// Quick alias for ground threats.
 #define THREAT_GROUND	(THREAT_VEHICLES|THREAT_BUILDINGS|THREAT_INFANTRY)
+// Mask to check if any range scan types are included.
+#define THREAT_RANGETYPE_MASK	((THREAT_RANGETYPE_LAST << 1)-1)
+// Mask to check if any object scan types are included.
+#define THREAT_OBJECTTYPE_MASK	(((THREAT_OBJECTTYPE_LAST << 1)-1) & (~THREAT_RANGETYPE_MASK))
 
 
 /**********************************************************************
@@ -535,6 +544,7 @@ typedef enum FireErrorType {
 	FIRE_MOVING,		// Is it moving and not allowed to fire while moving?
 	FIRE_RANGE,			// Is the target out of range?
 	FIRE_CLOAKED,		// Is the shooter currently cloaked?
+	FIRE_BLINDED,		// Is the shooter prevented from seeing the target? (e.g. target is cloaked)
 	FIRE_BUSY			// Is shooter currently doing something else?
 } FireErrorType;
 

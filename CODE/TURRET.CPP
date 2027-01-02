@@ -259,7 +259,9 @@ void TurretClass::AI(void)
  *                                                                                             *
  *          which    -- Which weapon to use when firing. 0=primary, 1=secondary.               *
  *                                                                                             *
- * OUTPUT:  bool; Did firing occur?                                                            *
+ * OUTPUT:  Returns with a pointer to the projectile object that was fired. If no projectile   *
+ *          could be created or there was some other illegality detected, the return value     *
+ *          will be NULL.                                                                      *
  *                                                                                             *
  * WARNINGS:   none                                                                            *
  *                                                                                             *
@@ -272,7 +274,6 @@ BulletClass * TurretClass::Fire_At(TARGET target, int which)
 	CCDebugFunc("BulletClass * TurretClass::Fire_At(TARGET target, int which)");
 #endif
 	BulletClass * bullet = NULL;
-	WeaponTypeClass const * weapon = (which == 0) ? &Weapons[Class->Primary] : &Weapons[Class->Secondary];
 
 	if (Can_Fire(target, which) == FIRE_OK) {
 		bullet = DriveClass::Fire_At(target, which);
@@ -415,21 +416,24 @@ COORDINATE TurretClass::Fire_Coord(int which, bool forrange, COORDINATE coords) 
 		barreldir = SecondaryFacing.Current();
 	}
 
-	// Nyerguds's visual representation of coordinate adjustments, to give clarity to this mess.
-	// In this example, the unit is facing to the east, with its turret aimed towards the north-east.
-	// C = Coord (unit center coords)
-	// S = TurretShift (shift of turret coords towards front facing of unit; special case for the Gunboat)
-	// O = WeaponOffset (perspective shift of turret towards the north. The cause of all South Advantage bugs!)
-	// B = BarrelLength (barrel length; shift towards facing)
-	// L = BarrelLateral (adjustment to the left/right for double barreled units)
-	//      L
-	//     / \
-	//    /   B
-	//    \  / \
-	//     \/   L
-	//     O\  /
-	//     | \/
-	//  C--S
+	/*
+	**	Nyerguds's visual representation of coordinate adjustments, to give clarity to this mess.
+	**	In this example, the unit is facing to the east, with its turret aimed towards the north-east.
+	**	C = Coord (unit center coords)
+	**	S = TurretShift (shift of turret coords towards front facing of unit; special case for the Gunboat)
+	**	O = WeaponOffset (perspective shift of turret towards the north. The cause of all South Advantage bugs!)
+	**	B = BarrelLength (barrel length; shift towards facing)
+	**	L = BarrelLateral (adjustment to the left/right for double barreled units)
+	**
+	**	     L
+	**	    / \
+	**	   /   B
+	**	   \  / \
+	**	    \/   L
+	**	    O\  /
+	**	    | \/
+	**	 C--S
+	*/
 
 	if (Class->TurretShift) {
 		// Chunky units are typically not rotatable. Only apply shift in optimal direction if unit can rotate.
@@ -459,10 +463,12 @@ COORDINATE TurretClass::Fire_Coord(int which, bool forrange, COORDINATE coords) 
 		}
 		int xval2 = Coord_X(coord);
 		int yval2 = Coord_Y(coord);
-		// Adjustment to perspective, by multiplying with the cosine of 45 degrees.
-		// These values are never more than an entire cell, so the cosine is 16 bit.
-		// This value is adjusted to the 5/6 height flattening caused by Tall Pixels.
-		// The real value is 0.7071, resulting in 0xB505. The flattened one is 0.5892.
+		/*
+		**	Adjustment to perspective, by multiplying with the cosine of 45 degrees.
+		**	These values are never more than an entire cell, so the cosine is 16 bit.
+		**	This value is adjusted to the 5/6 height flattening caused by Tall Pixels.
+		**	The real value is 0.7071, resulting in 0xB505. The flattened one is 0.5892.
+		*/
 		int yvalpersp = yval1 + ((((yval2 - yval1) * 0x96D9) + 0x8000) >> 16);
 		coord = XY_Coord(xval2, yvalpersp);
 	}

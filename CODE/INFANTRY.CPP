@@ -2398,9 +2398,9 @@ bool InfantryClass::Limbo(void)
  *                                                                                             *
  *          which    -- Which weapon to use for firing. 0=primary, 1=secondary.                *
  *                                                                                             *
- * OUTPUT:  Returns with pointer to the projectile launched. If none could be launched, then   *
- *          NULL is returned. If there is already the maximum bullet objects in play, then     *
- *          this could happen.                                                                 *
+ * OUTPUT:  Returns with a pointer to the projectile object that was fired. If no projectile   *
+ *          could be created or there was some other illegality detected, the return value     *
+ *          will be NULL.                                                                      *
  *                                                                                             *
  * WARNINGS:   none                                                                            *
  *                                                                                             *

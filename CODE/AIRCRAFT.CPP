@@ -676,7 +676,7 @@ int AircraftClass::Mission_Hunt(void)
 					ThreatType method = THREAT_NORMAL;
 					// Nyerguds's C&C Patch Project v1.04: Original dumb airstrikes.
 					// Allow old dumb airstrikes in the campaigns.
-					if (GameToPlay == GAME_NORMAL && Options.NoSmartAirstrikes ) {
+					if (GameToPlay == GAME_NORMAL && Options.NoSmartAirstrikes) {
 						method = method | THREAT_DUMB;
 					}
 					Assign_Target(Greatest_Threat(method));
@@ -1661,7 +1661,9 @@ ObjExitResultType AircraftClass::Exit_Object(TechnoClass * unit)
  *                                                                                             *
  *          which    -- Which weapon to use in the attack. 0=primary, 1=secondary.             *
  *                                                                                             *
- * OUTPUT:  Returns with a pointer to the bullet that was created as a result of this attack.  *
+ * OUTPUT:  Returns with a pointer to the projectile object that was fired. If no projectile   *
+ *          could be created or there was some other illegality detected, the return value     *
+ *          will be NULL.                                                                      *
  *                                                                                             *
  * WARNINGS:   none                                                                            *
  *                                                                                             *

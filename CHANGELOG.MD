@@ -342,10 +342,12 @@ Changes that reflect internal behavior but which have no gameplay impact are mar
 * Dialogs that only have one button can now be closed using the Escape key.
 * \[Internal\] For showing startup error message messages, the game will now read CCMENU.PAL as alternative to TEMPERAT.PAL, allowing the Temperate palette to be modded normally.
 * Added boundary checking on the strength values in all mission ini reading.
-* Fixed bug where SAM Sites pop up and look around again after a target moves out of its range. The target validity is now checked at every step of the popup / popdown process.
-* \[Internal\] The SAM Site now uses the game's general "remaining ammo" system rather than having an cloned firing stage in its popup logic for the second shot.
-* Removing the mentioned cloned firing stage fixed a bug where the SAM Site aims straight north while aiming its second shot.
+* The SAM Site's target validity is now checked at every step of the popup / popdown process, not just at the firing stage. This fixes the bug where SAM Sites pop up and look around again after a target moves out of range.
+* The SAM Site now uses the game's general "remaining ammo" system rather than having a cloned firing stage in its popup logic for the second shot. This fixes a bug where the SAM Site aims straight north while aiming its second shot.
 * When a SAM Site loses its target before it manages to get all its shots off, but other targets are in range, it will immediately pick a new target instead of going down into its bunker.
+* If a SAM Site still has ammo left, it will remain out of its bunker slightly longer to scan for new targets.
+* If a SAM Site still has ammo, and a new target comes into its range while it is in the process of popping down, it can immediately start popping back up to fire, without waiting for the full pop-down to finish.
+* If a SAM Site popped up but never fired, and pops down after that, it can now pop back up immediately without its normal reload delay.
 * Fixed the volume setting scale being logarithmic rather than linear. It now uses the Tiberian Sun logic for this.
 * Reactivated the game's panning audio feature, which plays sound effects from the left or right speaker when they happen outside of the viewport.
 * Fixed the audio fade volume for sound effects that happen outside of the viewport; it was calculated as distance from the top left corner, making sounds that happen on the east or south side of the viewport much too faint.

@@ -105,7 +105,7 @@ class DriveClass : public FootClass
 		virtual void Overrun_Square(CELL cell, bool threaten=true);
 		virtual void Assign_Destination(TARGET target);
 		virtual void Per_Cell_Process(bool center);
-		virtual bool Ok_To_Move(DirType ) const;
+		virtual bool Ok_To_Move(DirType /*facing*/) const;
 		virtual void AI(void);
 		#ifdef CHEAT_KEYS
 		virtual void Debug_Dump(MonoClass *mono) const;
